@@ -5,3 +5,7 @@ nuxt.d.ts
 .output
 .vscode
 .env
+data/
+bin/
+.env.*
+!.env.example
