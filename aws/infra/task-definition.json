@@ -1,0 +1,41 @@
+{
+  "family": "alsun-task",
+  "requiresCompatibilities": ["EC2"],
+  "networkMode": "host",
+  "runtimePlatform": {
+    "cpuArchitecture": "ARM64",
+    "operatingSystemFamily": "LINUX"
+  },
+  "executionRoleArn": "arn:aws:iam::__ACCOUNT__:role/ecsTaskExecutionRole",
+  "containerDefinitions": [
+    {
+      "name": "alsun-container",
+      "image": "__IMAGE__",
+      "essential": true,
+      "memoryReservation": 64,
+      "stopTimeout": 30,
+      "environment": [
+        { "name": "APP_ENV", "value": "production" },
+        { "name": "ADDR", "value": "127.0.0.1:3100" },
+        { "name": "DB_PATH", "value": "/app/data/alsun.db" },
+        { "name": "IMAGES_DIR", "value": "/app/data/images" },
+        { "name": "TOKEN_EXPIRES_IN", "value": "30d" },
+        { "name": "GA_ID", "value": "G-4FW3ZNP50P" },
+        { "name": "GOMEMLIMIT", "value": "60MiB" }
+      ],
+      "secrets": [
+        { "name": "JWT_SECRET", "valueFrom": "arn:aws:ssm:__REGION__:__ACCOUNT__:parameter/alsun/JWT_SECRET" }
+      ],
+      "mountPoints": [{ "sourceVolume": "data", "containerPath": "/app/data" }],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/alsun",
+          "awslogs-region": "__REGION__",
+          "awslogs-stream-prefix": "ecs"
+        }
+      }
+    }
+  ],
+  "volumes": [{ "name": "data", "host": { "sourcePath": "/srv/pantheon/alsun/data" } }]
+}

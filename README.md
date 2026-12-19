@@ -4,45 +4,51 @@ An online yearbook created for my college, Alsun, Ain Shams. Includes a display
 of students and professors, a messaging system, a dashboard to manage the users
 and track the data.
 
-![Yearbook Heading](/public//images/heading.png)
+![Yearbook Heading](/web/static/images/heading.png)
+
+It's a single Go binary at [alsun.omareloui.com](https://alsun.omareloui.com): stdlib `net/http`, [templ](https://templ.guide) components with [htmx](https://htmx.org), and SQLite ([modernc.org/sqlite](https://pkg.go.dev/modernc.org/sqlite), no cgo). The users' pictures are stored next to the database.
 
 ---
 
 ## Set up
 
-After cloning the code you need to install the dependencies. You can use `npm` but it's advisable to use `pnpm`.
+You need Go and the templ CLI (`go install github.com/a-h/templ/cmd/templ@v0.3.1020`, the same version as in `go.mod`).
 
 ```bash
-pnpm i # or npm i
+cp .env.example .env
+openssl rand -hex 32      # put the output in JWT_SECRET
+make dev                  # http://localhost:3100 (live reload proxy on :7332)
 ```
 
-Create [`.env`](#env) file in the root directory to configure the project.
-
-Build and start the app
-
-```bash
-pnpm build # or npm run build
-pnpm start # or npm start
-```
+The database is created and migrated on first start at `DB_PATH`, and the pictures go to `IMAGES_DIR`.
 
 ### Env
 
-#### It should include
+- `JWT_SECRET` signs the session cookies (at least 16 characters).
+- `DB_PATH` (`./data/alsun.db`) and `IMAGES_DIR` (`./data/images`).
+- `TOKEN_EXPIRES_IN` (`30d`), `PORT` (`3100`) or `ADDR`, `APP_ENV` (`development` or `production`).
+- `GA_ID`, the Google Analytics id, used in production only.
+- `MONGO_URI`, only for `make import`.
 
-- `DB_URI` to configure the db. Expects a mongodb database link.
-- `JWT_SECRET` access token secret.
-- `REFRESH_TOKEN_SECRET` refresh token secret.
-- `CLOUDINARY_NAME` cloudinary name for the images.
-- `CLOUDINARY_KEY` cloudinary key.
-- `CLOUDINARY_SECRET` cloudinary secret.
+## Commands
 
-```env
-DB_URI=
-
-JWT_SECRET=
-REFRESH_TOKEN_SECRET=
-
-CLOUDINARY_NAME=
-CLOUDINARY_KEY=
-CLOUDINARY_SECRET=
+```bash
+make dev        # templ watch + go run
+make build      # bin/alsun (static, CGO disabled)
+make test       # go test ./...
+make css        # web/styles/*.scss -> web/static/css/app.css (needs npx)
+make import     # copy the old MongoDB data and the Cloudinary images into ./data
+docker build -t alsun .   # data volume at /app/data
 ```
+
+## Migrating from MongoDB
+
+The app used to run on Nuxt with MongoDB and Cloudinary. `cmd/import-mongo` only reads from MongoDB: it copies the users (their bcrypt passwords keep working), messages, close friends and the dashboard's action log into SQLite, and downloads every picture into `IMAGES_DIR`.
+
+```bash
+# MONGO_URI in .env
+make import                 # refuses a database that already has users
+make import ARGS=-force     # replaces the data
+```
+
+Deployment (the pantheon AWS host) is in [`aws/README.md`](aws/README.md).
