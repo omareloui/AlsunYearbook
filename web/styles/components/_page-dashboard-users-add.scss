@@ -1,0 +1,19 @@
+// pages/dashboard/users/add.vue <style scoped lang="scss">
+@use "../mixins" as *;
+
+.heading {
+  @include center-text;
+}
+
+form {
+  --line-margin: 20px;
+
+  @include mt(20px);
+  @include mb(40px);
+
+  h2 {
+    @include center-text;
+    @include fs-4xl;
+  }
+}
+

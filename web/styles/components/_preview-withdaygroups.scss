@@ -1,0 +1,18 @@
+// components/Preview/WithDayGroups.vue <style scoped lang="scss">
+@use "../mixins" as *;
+
+.preview-with-day {
+  @include grid($gap: 30px);
+  @include pb(30px);
+
+  .day {
+    &__date {
+      @include mb(10px);
+    }
+
+    &__elements {
+      @include grid($gap: 15px);
+    }
+  }
+}
+

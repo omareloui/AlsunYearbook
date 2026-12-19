@@ -1,0 +1,159 @@
+package templates
+
+templ LandingPage(p Page) {
+	@LandingLayout(p) {
+		<div class="s-page-landing">
+			<h1 class="heading">Alsun's Yearbook</h1>
+			<div class="subheading">
+				<div class="subheading__department">Spanish Department</div>
+				<div class="subheading__class">Class of 2017/2021</div>
+			</div>
+			@Image(ImageOpts{Class: "s-image-landingpage image alsun-image", Src: "/static/images/homepage.jpg", Alt: "Class image", BorderRadius: "lg", Eager: true}) {
+				<div class="fade-overlay" data-shown-class="fade-overlay--shown"></div>
+				<div class="text" data-shown-class="text--shown">
+					<div class="line-1">Class of 2021</div>
+					<div class="line-2">Spanish Department</div>
+				</div>
+			}
+			<div class="about-us">
+				This is for the journey we all shared together. We made a lot of memories
+				in those short 4 years, which changed a lot of us. This quarantine made us
+				realize how much we could miss that place; not for the studying and
+				lectures rather for the friends we made there, at least for the most of
+				us.
+			</div>
+			<div class="action-links">
+				if p.Me != nil {
+					@LinkButton("/yearbook", "action-links__link action-links__link--cta", true, true) {
+						To The Yearbook
+					}
+				} else {
+					@LinkButton("/signup", "action-links__link action-links__link--cta", true, true) {
+						Signup
+					}
+					@LinkButton("/signin", "action-links__link", false, true) {
+						Signin
+					}
+				}
+			</div>
+		</div>
+	}
+}
+
+// SignForm holds the sign in/up form state.
+type SignForm struct {
+	Up bool
+	// ConfirmedFB is set once the signup's Facebook check passed (second step).
+	ConfirmedFB string
+	FBInput     string
+	Username    string
+	Errors      map[string]string
+}
+
+func (f SignForm) err(field string) string { return f.Errors[field] }
+
+templ SignPage(p Page, f SignForm) {
+	@LandingLayout(p) {
+		@Container("main", "s-page-signin s-page-signup sign", false) {
+			if f.Up {
+				<h1>Signup</h1>
+			} else {
+				<h1>Signin</h1>
+			}
+			@signForm(f)
+			<article class="description">
+				if f.Up {
+					<p>
+						You should be part of the yearbook to be able to browse it. If you're one
+						of Alsun's Spanish department, class 2017/2021 and you can't reach the
+						yearbook feel free to contact
+						<a href="https://t.me/omareloui">Omar Eloui</a>.
+					</p>
+					<p>
+						If you're interested in having a visitor account you can contact him
+						too.
+					</p>
+				} else {
+					If you forgot your password you can contact
+					<a href="https://t.me/omareloui">Omar Eloui</a>.
+				}
+			</article>
+		}
+	}
+}
+
+templ signForm(f SignForm) {
+	<div class="s-auth-signform" id="sign-form">
+		if f.Up && f.ConfirmedFB == "" {
+			<div class="form-container">
+				@Form("", templ.Attributes{"method": "post", "action": "/signup/check-fb", "hx-post": "/signup/check-fb",
+					"hx-target": "#sign-form", "hx-select": "#sign-form", "hx-swap": "outerHTML"}, submitText("Check link")) {
+					@InputText(Field{Name: "facebookId", Label: "Facebook profile", Value: f.FBInput,
+						Placeholder: "Enter your Facebook profile link", Autofocus: true, Error: f.err("facebookId")})
+					<p>
+						First we need to check if you're part of the yearbook or not.
+						Please, enter your Facebook profile link.
+					</p>
+				}
+			</div>
+		} else {
+			@Form("", signAttrs(f), submitText(signLabel(f))) {
+				if f.Up {
+					<input type="hidden" name="fbId" value={ f.ConfirmedFB }/>
+				}
+				@InputText(Field{Name: "username", Label: "Username", Value: f.Username,
+					Placeholder: "Enter username", Autofocus: true, Error: f.err("username")})
+				@InputText(Field{Name: "password", Label: "Password", Type: "password",
+					Placeholder: "Enter password", MinLength: 8, Error: f.err("password")})
+			}
+		}
+		<div class="sign-instead">
+			if f.Up {
+				<a href="/signin">Signin instead?</a>
+			} else {
+				<a href="/signup">Signup instead?</a>
+			}
+		</div>
+	</div>
+}
+
+func signLabel(f SignForm) string {
+	if f.Up {
+		return "Signup"
+	}
+	return "Signin"
+}
+
+func signAttrs(f SignForm) templ.Attributes {
+	action := "/signin"
+	if f.Up {
+		action = "/signup"
+	}
+	return templ.Attributes{"method": "post", "action": action, "hx-post": action,
+		"hx-target": "#sign-form", "hx-select": "#sign-form", "hx-swap": "outerHTML"}
+}
+
+// ProfileForm is the edit-profile form state.
+type ProfileForm struct {
+	Username string
+	Errors   map[string]string
+}
+
+templ ProfilePage(p Page, f ProfileForm) {
+	@Layout(p) {
+		@Container("div", "s-page-profile-edit", false) {
+			<h1 class="heading">Update my profile</h1>
+			<div id="profile-form">
+				@Form("", templ.Attributes{"method": "post", "action": "/profile/edit", "hx-post": "/profile/edit",
+					"hx-target": "#profile-form", "hx-select": "#profile-form", "hx-swap": "outerHTML"}, submitText("Update")) {
+					@InputText(Field{Name: "username", Label: "Username", Value: f.Username,
+						Placeholder: "Enter username", Autofocus: true, Error: f.Errors["username"]})
+					@InputText(Field{Name: "oldPassword", Label: "Old Password", Type: "password",
+						Placeholder: "Enter old password", NotRequired: true, Error: f.Errors["oldPassword"]})
+					@InputText(Field{Name: "newPassword", Label: "New Password", Type: "password",
+						Placeholder: "Enter new password", MinLength: 8, NotRequired: true, Error: f.Errors["newPassword"]})
+				}
+			</div>
+		}
+	}
+}

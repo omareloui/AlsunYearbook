@@ -1,0 +1,84 @@
+// components/Image/Base.vue <style scoped lang="scss">
+@use "../mixins" as *;
+
+.image-container {
+  @include pos-r;
+  @include tran(background);
+  overflow: hidden;
+
+  &--square {
+    aspect-ratio: 1;
+  }
+
+  &--br-sm {
+    @include br-sm;
+  }
+
+  &--br-md {
+    @include br-md;
+  }
+
+  &--br-lg {
+    @include br-lg;
+  }
+
+  &--br-xl {
+    @include br-xl;
+  }
+
+  &--br-cr {
+    @include br-cr;
+  }
+
+  &--br-bl {
+    @include br-bl;
+  }
+
+  .skeleton-overlay {
+    @include pos-a(top 0 left 0);
+    @include size(100%);
+    opacity: 0.4;
+    animation: skeleton-loading 1s linear infinite alternate;
+  }
+
+  .not-found-icon {
+    @include center;
+    @include size(20%);
+    opacity: 0.9;
+  }
+
+  .anonymous {
+    @include center;
+    @include size(60%);
+  }
+
+  .image {
+    object-fit: cover;
+
+    @include block;
+    @include size(100%);
+    @include tran(opacity);
+  }
+
+  &--not-found .image,
+  .image--hidden {
+    opacity: 0;
+  }
+
+  &--not-found {
+    @include clr-bg(error, 0.8);
+  }
+
+  &--anonymous {
+    @include clr-bg(tertiary, 0.8);
+  }
+}
+
+
+// Go port: the not-found icon is always rendered, and shown by the container's class.
+.image-container:not(.image-container--not-found) > .not-found-icon {
+  display: none;
+}
+.image-container:not(.is-loading) > .skeleton-overlay {
+  display: none;
+}

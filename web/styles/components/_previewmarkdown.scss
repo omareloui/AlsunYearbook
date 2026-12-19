@@ -1,0 +1,62 @@
+// components/PreviewMarkDown/index.vue <style scoped lang="scss">
+@use "../mixins" as *;
+
+.skeleton-loading {
+  display: grid;
+  gap: 8px;
+
+  > div {
+    opacity: 0.4;
+    animation: skeleton-loading 1s linear infinite alternate;
+    @include h(25px);
+
+    &:nth-child(1) {
+      @include w(20%);
+    }
+    &:nth-child(2) {
+      @include w(70%);
+    }
+    &:nth-child(4) {
+      @include w(95%);
+    }
+    &:nth-child(5) {
+      @include w(80%);
+    }
+  }
+}
+
+.content {
+  @include break-word;
+
+  :is(h1, h2, h3, h4, h5, h6, p, pre, blockquote, q:not(:last-child)) {
+    @include mb(5px);
+  }
+
+  ul, ol {
+    @include pl(20px);
+  }
+
+  hr {
+    @include my(10px);
+  }
+
+  img {
+    @include w(max 100%);
+    object-fit: cover;
+    @include br-md;
+  }
+
+  p code {
+    @include clr-bg;
+    @include pa(2px 3px);
+    @include ma(-2px -3px);
+    @include br-sm;
+  }
+
+  pre {
+    @include clr-bg;
+    @include pa(10px 20px);
+    @include br-sm;
+  }
+}
+

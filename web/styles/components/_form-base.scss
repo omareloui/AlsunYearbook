@@ -1,0 +1,24 @@
+// components/Form/Base.vue <style scoped lang="scss">
+@use "../mixins" as *;
+
+form {
+  @include grid($gap: 10px);
+  @include w(max 600px);
+  @include mx(auto);
+
+  @include clr-bg(secondary);
+  @include float(3);
+
+  @include br-lg;
+  @include pa(20px 15px);
+
+  @include lt-mobile {
+    @include px(30px);
+  }
+
+  .submit {
+    @include mt(20px);
+    @include clr-txt(dark);
+  }
+}
+

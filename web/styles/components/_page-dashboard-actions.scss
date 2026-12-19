@@ -1,0 +1,8 @@
+// pages/dashboard/actions/index.vue <style scoped lang="scss">
+@use "../mixins" as *;
+
+.heading {
+  @include center-text;
+  @include mb(20px);
+}
+

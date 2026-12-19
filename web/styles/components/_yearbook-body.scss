@@ -1,0 +1,39 @@
+// components/Yearbook/Body.vue <style scoped lang="scss">
+@use "../mixins" as *;
+
+.yearbook {
+  @include clr-bg(secondary);
+  @include h(min calc(100vh - 300px));
+  @include float(2);
+  @include py(40px);
+
+  &__search {
+    @include mx(auto);
+    @include w(280px);
+    @include w(max 100%);
+  }
+
+  &__cards {
+    @include py(25px);
+    @include grid($gap: 20px, $center: true, $columns: 1fr);
+
+    @include lt-mobile {
+      @include grid-cols(repeat(2, 1fr));
+    }
+
+    @include lt-tablet {
+      @include grid-cols(repeat(3, 1fr));
+    }
+  }
+
+  &__no-result {
+    @include grid($center: true);
+    @include mt(30px);
+
+    > span {
+      @include fw-semibold;
+      @include fs-3xl;
+    }
+  }
+}
+

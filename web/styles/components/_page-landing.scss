@@ -1,0 +1,52 @@
+// pages/index.vue <style scoped lang="scss">
+@use "../mixins" as *;
+
+.heading,
+.subheading,
+.about-us,
+.action-links {
+  text-align: center;
+}
+
+.heading,
+.subheading :last-child,
+.alsun-image,
+.about-us {
+  @include mb(20px);
+}
+
+.alsun-image {
+  width: 80%;
+  @include mx(auto);
+}
+
+.heading {
+  line-height: 100%;
+}
+
+.subheading {
+  @include fs-xl;
+  @include fw-bold;
+  @include clr-txt(fade);
+
+  :first-child {
+    @include mb(5px);
+  }
+
+  &__class {
+    @include fix-numbers;
+  }
+}
+
+.about-us {
+  @include mx(auto);
+  @include fw-bold;
+  @include fix-numbers;
+
+  max-width: 80%;
+}
+
+.action-links {
+  @include flex($gap: 10px, $center-v: true);
+}
+

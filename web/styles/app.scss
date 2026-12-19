@@ -1,0 +1,78 @@
+// Entry point: the global styles (as nuxt.config.ts loaded them), then every component's
+// styles, each in @scope (.s-<name>), rewritten by tools/scopecss into Vue-like scoped rules. The templ
+// components put the s-<name> class on their root element.
+@use "sass:meta";
+@use "core";
+@use "variables";
+@use "base";
+@use "utilities";
+
+@scope (.s-auth-signform) { @include meta.load-css("components/auth-signform"); }
+@scope (.s-button-base) { @include meta.load-css("components/button-base"); }
+@scope (.s-container) { @include meta.load-css("components/container"); }
+@scope (.s-dashboard-actioncard) { @include meta.load-css("components/dashboard-actioncard"); }
+@scope (.s-dashboard-actions) { @include meta.load-css("components/dashboard-actions"); }
+@scope (.s-dashboard-card) { @include meta.load-css("components/dashboard-card"); }
+@scope (.s-dashboard-roles) { @include meta.load-css("components/dashboard-roles"); }
+@scope (.s-dashboard-socialmedia) { @include meta.load-css("components/dashboard-socialmedia"); }
+@scope (.s-dashboard-useractivities) { @include meta.load-css("components/dashboard-useractivities"); }
+@scope (.s-dashboard-usercard) { @include meta.load-css("components/dashboard-usercard"); }
+@scope (.s-dashboard-userform) { @include meta.load-css("components/dashboard-userform"); }
+@scope (.s-date-chip) { @include meta.load-css("components/date-chip"); }
+@scope (.s-dropimage) { @include meta.load-css("components/dropimage"); }
+@scope (.s-form-base) { @include meta.load-css("components/form-base"); }
+@scope (.s-image-base) { @include meta.load-css("components/image-base"); }
+@scope (.s-image-landingpage) { @include meta.load-css("components/image-landingpage"); }
+@scope (.s-image-withoverlay) { @include meta.load-css("components/image-withoverlay"); }
+@scope (.s-input-base) { @include meta.load-css("components/input-base"); }
+@scope (.s-input-checkbox) { @include meta.load-css("components/input-checkbox"); }
+@scope (.s-input-image) { @include meta.load-css("components/input-image"); }
+@scope (.s-input-select) { @include meta.load-css("components/input-select"); }
+@scope (.s-input-submit) { @include meta.load-css("components/input-submit"); }
+@scope (.s-input-text) { @include meta.load-css("components/input-text"); }
+@scope (.s-input-textarea) { @include meta.load-css("components/input-textarea"); }
+@scope (.s-linebreak) { @include meta.load-css("components/linebreak"); }
+@scope (.s-link-button) { @include meta.load-css("components/link-button"); }
+@scope (.s-link-buttonwithicon) { @include meta.load-css("components/link-buttonwithicon"); }
+@scope (.s-logo-landingpage) { @include meta.load-css("components/logo-landingpage"); }
+@scope (.s-mesection-card) { @include meta.load-css("components/mesection-card"); }
+@scope (.s-mesection) { @include meta.load-css("components/mesection"); }
+@scope (.s-message-inboxcard) { @include meta.load-css("components/message-inboxcard"); }
+@scope (.s-message-sentcard) { @include meta.load-css("components/message-sentcard"); }
+@scope (.s-navbar-burgerbutton) { @include meta.load-css("components/navbar-burgerbutton"); }
+@scope (.s-navbar) { @include meta.load-css("components/navbar"); }
+@scope (.s-notify) { @include meta.load-css("components/notify"); }
+@scope (.s-preview-withdaygroups) { @include meta.load-css("components/preview-withdaygroups"); }
+@scope (.s-previewmarkdown) { @include meta.load-css("components/previewmarkdown"); }
+@scope (.s-spinner) { @include meta.load-css("components/spinner"); }
+@scope (.s-statistics-previewclosefriends) { @include meta.load-css("components/statistics-previewclosefriends"); }
+@scope (.s-statistics-previewmessages) { @include meta.load-css("components/statistics-previewmessages"); }
+@scope (.s-statistics-previewusers) { @include meta.load-css("components/statistics-previewusers"); }
+@scope (.s-statistics-section) { @include meta.load-css("components/statistics-section"); }
+@scope (.s-yearbook-body) { @include meta.load-css("components/yearbook-body"); }
+@scope (.s-yearbook-card) { @include meta.load-css("components/yearbook-card"); }
+@scope (.s-yearbook-interactionsbuttons) { @include meta.load-css("components/yearbook-interactionsbuttons"); }
+@scope (.s-yearbook-jobblock) { @include meta.load-css("components/yearbook-jobblock"); }
+@scope (.s-yearbook-leavemessage) { @include meta.load-css("components/yearbook-leavemessage"); }
+@scope (.s-yearbook-navigationbuttons) { @include meta.load-css("components/yearbook-navigationbuttons"); }
+@scope (.s-yearbook-patch) { @include meta.load-css("components/yearbook-patch"); }
+@scope (.s-yearbook-quoteblock) { @include meta.load-css("components/yearbook-quoteblock"); }
+@scope (.s-yearbook-scrollup) { @include meta.load-css("components/yearbook-scrollup"); }
+@scope (.s-yearbook-sectionsselection) { @include meta.load-css("components/yearbook-sectionsselection"); }
+@scope (.s-yearbook-socialmedia) { @include meta.load-css("components/yearbook-socialmedia"); }
+@scope (.s-layouts-landing) { @include meta.load-css("components/layouts-landing"); }
+@scope (.s-page-dashboard-actions) { @include meta.load-css("components/page-dashboard-actions"); }
+@scope (.s-page-dashboard) { @include meta.load-css("components/page-dashboard"); }
+@scope (.s-page-dashboard-statistics) { @include meta.load-css("components/page-dashboard-statistics"); }
+@scope (.s-page-dashboard-users-add) { @include meta.load-css("components/page-dashboard-users-add"); }
+@scope (.s-page-dashboard-users-id-edit) { @include meta.load-css("components/page-dashboard-users-id-edit"); }
+@scope (.s-page-dashboard-users-id) { @include meta.load-css("components/page-dashboard-users-id"); }
+@scope (.s-page-dashboard-users) { @include meta.load-css("components/page-dashboard-users"); }
+@scope (.s-page-inbox) { @include meta.load-css("components/page-inbox"); }
+@scope (.s-page-landing) { @include meta.load-css("components/page-landing"); }
+@scope (.s-page-profile-edit) { @include meta.load-css("components/page-profile-edit"); }
+@scope (.s-page-sent-messages) { @include meta.load-css("components/page-sent-messages"); }
+@scope (.s-page-signin) { @include meta.load-css("components/page-signin"); }
+@scope (.s-page-signup) { @include meta.load-css("components/page-signup"); }
+@scope (.s-page-yearbook) { @include meta.load-css("components/page-yearbook"); }
+@scope (.s-page-yearbook-userid) { @include meta.load-css("components/page-yearbook-userid"); }

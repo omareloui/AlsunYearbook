@@ -1,0 +1,13 @@
+// components/LineBreak/index.vue <style scoped lang="scss">
+@use "../mixins" as *;
+
+hr {
+  border: none;
+  @include h(1px);
+  @include br-bl;
+  @include clr-bg(text-main);
+  @include mx(auto);
+
+  opacity: 0.1;
+}
+

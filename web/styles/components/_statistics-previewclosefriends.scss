@@ -1,0 +1,41 @@
+// components/Statistics/PreviewCloseFriends.vue <style scoped lang="scss">
+@use "../mixins" as *;
+
+.top-close-friends {
+  display: grid;
+  gap: 40px 80px;
+  @include w(max 600px);
+  @include mx(auto);
+  @include my(50px);
+
+  @include lt-mobile {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .top-role {
+    display: grid;
+    place-items: center;
+
+    &__icon > :first-child {
+      @include h(60px);
+      @include mb(30px);
+    }
+
+    &__users {
+      .user {
+        @include center-text;
+        @include mb(20px);
+
+        &__name {
+          @include fs-lg;
+        }
+
+        &__count {
+          @include clr-txt(fade);
+          @include fs-sm;
+        }
+      }
+    }
+  }
+}
+

@@ -1,0 +1,16 @@
+// pages/signin/index.vue <style scoped lang="scss">
+@use "../mixins" as *;
+
+h1,
+.description {
+  @include center-text;
+}
+
+h1 {
+  @include mb(30px);
+}
+
+.description {
+  @include mt(40px);
+}
+

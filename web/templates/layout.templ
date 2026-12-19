@@ -1,0 +1,124 @@
+package templates
+
+templ head(p Page) {
+	<head>
+		<meta charset="utf-8"/>
+		<meta name="viewport" content="width=device-width, initial-scale=1"/>
+		<title>{ p.fullTitle() }</title>
+		<meta name="theme-color" content="#ffee57"/>
+		<meta name="description" content="A yearbook for University of Ain Shams' Alsun's class of 2017/2021."/>
+		<meta property="og:url" content="https://alsun.omareloui.com"/>
+		<meta property="og:title" content="Alsun Yearbook"/>
+		<meta property="og:type" content="website"/>
+		<meta property="og:site_name" content="Alsun Yearbook"/>
+		<meta property="og:description" content="A yearbook for University of Ain Shams' Alsun's class of 2017/2021."/>
+		<meta property="og:image" content="https://alsun.omareloui.com/static/images/heading.png"/>
+		<meta property="og:image:type" content="image/png"/>
+		<meta property="og:image:width" content="1280"/>
+		<meta property="og:image:height" content="640"/>
+		<meta name="twitter:card" content="summary_large_image"/>
+		<meta property="twitter:domain" content="alsun.omareloui.com"/>
+		<meta property="twitter:url" content="https://alsun.omareloui.com"/>
+		<meta name="twitter:title" content="Alsun Yearbook"/>
+		<meta name="twitter:description" content="A yearbook for University of Ain Shams' Alsun's class of 2017/2021."/>
+		<meta name="twitter:image" content="https://alsun.omareloui.com/static/images/heading.png"/>
+		<link rel="apple-touch-icon" href="/static/icons/logo_x180.png"/>
+		<link rel="icon" type="image/x-icon" href="/favicon.ico"/>
+		<link rel="manifest" href="/site.webmanifest"/>
+		<link rel="preconnect" href="https://fonts.googleapis.com"/>
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600&family=Noto+Emoji&family=Raleway:wght@600;700;800;900&display=swap"/>
+		<link rel="stylesheet" href={ static("css/app.css") }/>
+		<script src={ static("js/htmx.min.js") } defer></script>
+		<script src={ static("js/app.js") } defer></script>
+		if p.GAID != "" {
+			<script async src={ "https://www.googletagmanager.com/gtag/js?id=" + p.GAID }></script>
+			@templ.JSONScript("ga-id", p.GAID)
+			<script src={ static("js/ga.js") } defer></script>
+		}
+		if p.Flash != nil {
+			@templ.JSONScript("flash", p.Flash)
+		}
+	</head>
+}
+
+// Notifications is the toast stack (Notify); app.js fills it.
+templ Notifications() {
+	<div class="s-notify">
+		<div class="notifications" id="notifications" aria-live="polite"></div>
+	</div>
+}
+
+// Layout is the default layout: the navbar, then the page.
+templ Layout(p Page) {
+	<!DOCTYPE html>
+	<html lang="en">
+		@head(p)
+		<body>
+			@Navbar(p)
+			{ children... }
+			@Notifications()
+		</body>
+	</html>
+}
+
+// LandingLayout is the logo, then the page (landing, sign in/up).
+templ LandingLayout(p Page) {
+	<!DOCTYPE html>
+	<html lang="en">
+		@head(p)
+		<body>
+			@Container("main", "s-layouts-landing", false) {
+				<a href="/" aria-label="Home">
+					<div class="s-logo-landingpage logo">
+						@Logo("", "var(--clr-text-dark)")
+					</div>
+				</a>
+				{ children... }
+				@Notifications()
+			}
+		</body>
+	</html>
+}
+
+templ Navbar(p Page) {
+	@Container("div", "s-navbar navbar", false) {
+		<div class="head">
+			<a href="/" class="logo-link logo-link--wide" aria-label="Home">
+				@Logo("logo", "var(--clr-text-dark)")
+			</a>
+			<a href="/yearbook" class="logo-link logo-link--narrow" aria-label="Yearbook">
+				@Logo("logo", "var(--clr-text-dark)")
+			</a>
+			<button type="button" class="s-button-base s-navbar-burgerbutton burger-button" data-burger aria-label="Menu" aria-expanded="false">
+				<div class="line"></div>
+				<div class="line"></div>
+				<div class="line"></div>
+			</button>
+		</div>
+		<nav class="body" data-nav>
+			<ul>
+				<div class="links-block links-block--nav">
+					<li><a href="/yearbook">Yearbook</a></li>
+					<li><a href="/profile/edit">Edit profile</a></li>
+					if p.hasAuthority() {
+						<li><a href="/dashboard">Dashboard</a></li>
+					}
+				</div>
+				<div class="nav-line">
+					@LineBreak("0px", "80%")
+				</div>
+				<div class="links-block links-block--auth">
+					<li>
+						<form method="post" action="/signout">
+							<button type="submit" class="s-button-base normalized">Logout</button>
+						</form>
+					</li>
+				</div>
+			</ul>
+		</nav>
+	}
+	<div class="s-navbar">
+		<div class="nav-overlay" data-nav-overlay></div>
+	</div>
+}

@@ -1,0 +1,23 @@
+// components/Yearbook/SocialMedia.vue <style scoped lang="scss">
+@use "../mixins" as *;
+
+.social-media {
+  @include flex($center: true, $gap: 20px, $space-around: true, $wrap: true);
+  @include w(fit-content);
+  @include mx(auto);
+
+  &__link {
+    @include inline-block;
+    @include clr-bg(primary);
+    @include br-lg;
+
+    @include size(45px);
+    @include pa(8px);
+
+    @include lt-tablet {
+      @include size(60px);
+      @include pa(12px);
+    }
+  }
+}
+

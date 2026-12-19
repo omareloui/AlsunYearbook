@@ -1,0 +1,26 @@
+// pages/dashboard/users/index.vue <style scoped lang="scss">
+@use "../mixins" as *;
+
+.users-dashboard {
+  &__search {
+    @include mx(auto);
+    @include w(280px);
+    @include w(max 100%);
+  }
+
+  &__heading {
+    @include center-text;
+  }
+
+  &__add-user-link {
+    @include mt(20px);
+    @include mx(auto);
+    @include clr-txt(dark);
+  }
+
+  &__cards {
+    @include py(25px);
+    @include grid($gap: 20px, $center: true, $columns: 1fr);
+  }
+}
+

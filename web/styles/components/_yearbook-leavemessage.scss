@@ -1,0 +1,45 @@
+// components/Yearbook/LeaveMessage.vue <style scoped lang="scss">
+@use "../mixins" as *;
+
+.leave-message {
+  z-index: 1001;
+  @include grid($center: true);
+  @include pos-f(top 0 left 0);
+  @include size(100% 100vh);
+
+  .body {
+    @include w(100%);
+  }
+
+  .close {
+    @include size(20px);
+    @include pos-a(top 20px right 10px);
+  }
+
+  .overlay {
+    z-index: -1;
+    @include clr-bg(primary, 0.5);
+    @include size(100%);
+    @include pos-f(top 0 left 0);
+
+    backdrop-filter: blur(8px);
+  }
+}
+
+
+// Go port: the modal is a native <dialog>.
+.leave-message {
+  &:not([open]) {
+    display: none;
+  }
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  &::backdrop {
+    background: transparent;
+  }
+}

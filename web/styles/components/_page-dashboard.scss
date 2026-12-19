@@ -1,0 +1,16 @@
+// pages/dashboard/index.vue <style scoped lang="scss">
+@use "../mixins" as *;
+
+.heading {
+  @include center-text;
+}
+
+section.dashboard-cards {
+  @include mt(20px);
+  @include w(fit-content);
+  @include mx(auto);
+  @include flex($gap: 30px, $wrap: true);
+  justify-content: center;
+  align-items: center;
+}
+

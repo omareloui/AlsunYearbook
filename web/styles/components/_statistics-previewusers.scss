@@ -1,0 +1,44 @@
+// components/Statistics/PreviewUsers.vue <style scoped lang="scss">
+@use "../mixins" as *;
+
+.canvases {
+  @include flex($wrap: true, $gap: 40px);
+
+  .canvas-container {
+    @include mx(auto);
+    @include w(100%);
+    @include w(max 400px);
+    @include pa(25px 15px);
+    @include clr-bg(secondary);
+    @include br-lg;
+
+    &__title {
+      @include center-text;
+      @include mt(10px);
+      @include mb(20px);
+      @include clr-txt(fade);
+      @include fs-lg;
+    }
+
+    &__body {
+      @include pos-r;
+      aspect-ratio: 1 / 1;
+    }
+
+    &__skeleton-load {
+      @include center;
+
+      opacity: 0.4;
+      animation: skeleton-loading 0.5s linear infinite alternate;
+      @include size(100%);
+      @include br-md;
+      @include tran(opacity);
+
+      &--loaded {
+        opacity: 0;
+        animation: none;
+      }
+    }
+  }
+}
+

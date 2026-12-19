@@ -1,0 +1,19 @@
+// components/Auth/SignForm.vue <style scoped lang="scss">
+@use "../mixins" as *;
+
+.form-container {
+  p {
+    @include center-text;
+  }
+}
+
+.sign-instead {
+  @include center-text;
+  @include mt(20px);
+
+  a {
+    @include clr-txt;
+    @include fs-sm;
+  }
+}
+

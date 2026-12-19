@@ -1,0 +1,13 @@
+// components/MeSection/index.vue <style scoped lang="scss">
+@use "../mixins" as *;
+
+.me {
+  @include grid($center: true, $columns: repeat(3, 1fr), $gap: 20px);
+  @include w(max 400px);
+  @include mx(auto);
+
+  @include lt-tablet {
+    gap: 40px;
+  }
+}
+

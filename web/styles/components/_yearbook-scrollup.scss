@@ -1,0 +1,26 @@
+// components/Yearbook/ScrollUp.vue <style scoped lang="scss">
+@use "../mixins" as *;
+
+.scroll-up {
+  @include pos-f(bottom 30px right 20px);
+
+  @include size(70px);
+  @include pa(15px);
+
+  @include brdr(none);
+  @include br-cr;
+
+  @include clr-bg(primary, 0.3);
+  @include remove-android-highlight;
+  backdrop-filter: blur(4px);
+
+  @include lt-mobile {
+    @include size(80px);
+    @include pa(20px);
+  }
+
+  svg {
+    @include size(100%);
+  }
+}
+

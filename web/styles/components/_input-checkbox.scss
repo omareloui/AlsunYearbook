@@ -1,0 +1,7 @@
+// components/Input/Checkbox.vue <style scoped lang="scss">
+@use "../mixins" as *;
+
+input {
+  @include mr(5px);
+}
+

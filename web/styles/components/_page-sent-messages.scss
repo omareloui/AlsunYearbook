@@ -1,0 +1,13 @@
+// pages/sent-messages/index.vue <style scoped lang="scss">
+@use "../mixins" as *;
+
+.heading {
+  @include center-text;
+  @include mb(20px);
+}
+
+.body {
+  @include grid($gap: 30px);
+  @include pb(30px);
+}
+

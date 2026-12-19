@@ -1,0 +1,23 @@
+// components/Link/Button.vue <style scoped lang="scss">
+@use "../mixins" as *;
+
+.link-button {
+  text-decoration: none;
+  @include inline-block;
+  @include fw-bold;
+  @include clr-txt;
+  @include pa(10px);
+  @include br-md;
+
+  &--cta {
+    @include clr-bg(primary);
+    @include clr-txt(dark);
+  }
+
+  &--large {
+    @include fs-lg;
+    @include pa(15px 20px);
+    @include br-lg;
+  }
+}
+

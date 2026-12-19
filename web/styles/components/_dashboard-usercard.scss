@@ -1,0 +1,52 @@
+// components/Dashboard/UserCard.vue <style scoped lang="scss">
+@use "../mixins" as *;
+
+.card {
+  @include clr-bg(secondary);
+  @include br-lg;
+  @include pa(10px);
+  @include w(100%);
+  @include grid($columns: 70px 1fr auto, $gap: 10px);
+  @include tran;
+
+  &__info {
+    overflow: hidden;
+
+    > :not(:first-child) {
+      @include mb(5px);
+    }
+
+    .full-name {
+      @include fw-bold;
+      @include fs-2xl;
+      @include clr-txt;
+      @include no-underline;
+    }
+    .username {
+      @include fw-semibold;
+
+      &--not-registered {
+        @include clr-txt(error);
+      }
+    }
+
+    .role {
+      @include fs-sm;
+      @include clr-txt(fade);
+    }
+  }
+
+  &__actions {
+    @include h(max 80px);
+    @include flex($invert-dir: true, $gap: 8px, $center: true);
+
+    .action {
+      @include clr-bg(primary);
+      @include brdr(none);
+      @include size(35px);
+      @include pa(5px);
+      @include br-md;
+    }
+  }
+}
+

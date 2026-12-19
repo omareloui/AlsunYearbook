@@ -1,0 +1,32 @@
+// components/Input/Textarea.vue <style scoped lang="scss">
+@use "../mixins" as *;
+
+.textarea-field {
+  @include pos-r;
+
+  textarea {
+    @include brdr(none);
+    @include clr-bg(input-bg);
+    @include br-lg;
+    @include pa(8px 10px);
+    @include block;
+    @include w(100%);
+
+    resize: vertical;
+  }
+
+  label {
+    @include mb(4px);
+    @include block;
+    @include fw-semibold;
+    @include fs-lg;
+  }
+
+  &__required-patch {
+    @include pos-a(right 15px top 3em);
+    @include clr-bg(danger);
+    @include size(8px);
+    @include br-cr;
+  }
+}
+

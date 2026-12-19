@@ -1,0 +1,37 @@
+// components/DropImage/index.vue <style scoped lang="scss">
+@use "../mixins" as *;
+
+.drop {
+  --height: 100px;
+  @include center-text;
+  @include h(var(--height));
+  @include my(20px);
+  @include br-lg;
+  @include tran;
+
+  @include float(1);
+  @include brdr(primary);
+
+  display: none;
+
+  @include lt-mobile {
+    @include grid($center: true);
+  }
+
+  &--highlighted {
+    @include clr-bg(primary);
+    @include brdr(text-main, $style: dashed);
+  }
+
+  &__content {
+    @include block;
+    @include fw-semibold;
+    @include fs-lg;
+    @include size(calc(var(--height) / 2));
+
+    svg {
+      @include size(100%);
+    }
+  }
+}
+

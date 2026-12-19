@@ -1,0 +1,48 @@
+// components/Yearbook/SectionsSelection.vue <style scoped lang="scss">
+@use "../mixins" as *;
+
+.section-selection {
+  @include clr-bg(secondary);
+  @include br-bl;
+  @include pa(15px);
+  @include ma(25px auto);
+  @include w(max 580px);
+
+  @include grid($gap: 20px, $center: true, $columns: repeat(2, 1fr));
+
+  @include float(2);
+
+  .section-button {
+    @include clr-bg(secondary);
+    @include capitalize;
+    @include br-bl;
+    @include pa(8px 10px);
+
+    @include w(100%);
+
+    @include fs-base;
+    @include fw-extrabold;
+
+    @include tran;
+
+    @include remove-android-highlight;
+
+    &--current {
+      @include clr-bg(primary);
+      @include clr-txt(dark);
+    }
+
+    @include lt-mobile {
+      @include fs-lg;
+    }
+  }
+}
+
+
+// Go port: the tabs are links (?section=…) instead of buttons.
+.section-selection .section-button {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  color: var(--clr-text-main);
+}

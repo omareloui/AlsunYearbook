@@ -1,0 +1,12 @@
+// components/Button/Base.vue <style scoped lang="scss">
+@use "../mixins" as *;
+
+button {
+  @include clickable;
+
+  &.normalized {
+    @include brdr(none);
+    @include clr-bg(none);
+  }
+}
+

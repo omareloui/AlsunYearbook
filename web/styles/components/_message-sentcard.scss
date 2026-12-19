@@ -1,0 +1,80 @@
+// components/Message/SentCard.vue <style scoped lang="scss">
+@use "../mixins" as *;
+
+.sent-message {
+  @include clr-bg(secondary);
+  @include br-lg;
+  @include pa(10px);
+
+  @include grid($columns: 50px 1fr auto);
+  column-gap: 10px;
+  grid-template-areas:
+    "image sent-to read-status"
+    "image content content"
+    "image time time";
+
+  @include lt-tablet {
+    @include pa(15px);
+    @include grid-cols(80px 1fr auto);
+  }
+
+  .image {
+    grid-area: image;
+  }
+
+  .read-status {
+    grid-area: read-status;
+    @include size(20px);
+  }
+
+  .sent-to {
+    grid-area: sent-to;
+    @include mb(3px);
+
+    &__anonymous-icon {
+      @include size(15px);
+      @include mr(3px);
+
+      @include lt-tablet {
+        @include size(20px);
+      }
+    }
+
+    &__to {
+      @include fs-lg;
+      @include clr-txt(fade);
+      @include mr(5px);
+
+      @include lt-tablet {
+        @include fs-xl;
+      }
+    }
+
+    &__name {
+      @include fs-xl;
+      @include fw-bold;
+
+      @include lt-tablet {
+        @include fs-2xl;
+      }
+    }
+  }
+
+  .content {
+    grid-area: content;
+    @include clr-txt(main, 0.85);
+  }
+
+  .time {
+    grid-area: time;
+    @include clr-txt(fade);
+    @include fs-xs;
+    @include fix-numbers;
+    text-align: end;
+
+    @include lt-tablet {
+      @include fs-sm;
+    }
+  }
+}
+

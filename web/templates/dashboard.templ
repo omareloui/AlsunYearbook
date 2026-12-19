@@ -1,0 +1,512 @@
+package templates
+
+import (
+	"time"
+
+	"github.com/omareloui/AlsunYearbook/internal/perm"
+	"github.com/omareloui/AlsunYearbook/internal/store"
+)
+
+templ DashboardPage(p Page) {
+	@Layout(p) {
+		@Container("main", "s-page-dashboard", false) {
+			<h1 class="heading">Dashboard</h1>
+			<section class="dashboard-cards">
+				@dashboardCard("/dashboard/users", "users") {
+					@IconUsers("", "var(--clr-text-dark)")
+				}
+				@dashboardCard("/dashboard/statistics", "statistics") {
+					@IconStatistics("", "var(--clr-text-dark)")
+				}
+				if perm.HasAccess(perm.AssistantToAdmin, p.Me.AuthorityRole) {
+					@dashboardCard("/dashboard/actions", "actions") {
+						@IconActions("", "var(--clr-text-dark)")
+					}
+				}
+			</section>
+		}
+	}
+}
+
+templ dashboardCard(href, title string) {
+	<a href={ templ.SafeURL(href) } class="s-dashboard-card dashboard-card">
+		{ children... }
+		<h2>{ title }</h2>
+	</a>
+}
+
+templ UsersPage(p Page, users []store.User, query string) {
+	@Layout(p) {
+		@Container("main", "s-page-dashboard-users users-dashboard", true) {
+			<h1 class="users-dashboard__heading">Users</h1>
+			@LinkButtonWithIcon("/dashboard/users/add", "users-dashboard__add-user-link", true) {
+				@IconAddUser("", "var(--clr-text-dark)")
+				Add a user
+			}
+			@LineBreak("20px", "80%")
+			@SearchInput("users-dashboard__yearbook__search", query, "/dashboard/users", "#users-results", nil)
+			<div id="users-results" class="users-dashboard__cards">
+				for _, u := range users {
+					@UserCard(u)
+				}
+			</div>
+			@ScrollUp()
+		}
+	}
+}
+
+// UserCard is a user in the dashboard's list; its buttons swap it with the updated card.
+templ UserCard(u store.User) {
+	<div class="s-dashboard-usercard card" id={ "user-" + u.ID }>
+		@Image(ImageOpts{Class: "card__image", Src: when(inYearbook(u), thumb(u)), Alt: u.FirstName + "'s image",
+			Square: true, BorderRadius: "lg", Anonymous: !inYearbook(u)})
+		<div class="card__info">
+			<a class="full-name" href={ templ.SafeURL(dashUserURL(u)) }>{ fullName(u) }</a>
+			<div class={ "username", when(u.Username == "", "username--not-registered") }>{ username(u) }</div>
+			<div class="role">{ capitalize(u.AuthorityRole) } — { capitalize(u.Role) }</div>
+		</div>
+		<div class="card__actions">
+			@userActions(u, "#user-"+u.ID, "card")
+		</div>
+	</div>
+}
+
+// userActions are the show/hide and reset buttons. They post with htmx and swap target
+// with its updated version.
+templ userActions(u store.User, target, view string) {
+	if inYearbook(u) {
+		<button type="button" class="s-button-base action action--show" title={ showTitle(u) }
+			hx-post={ dashUserURL(u) + "/toggle-show" } hx-vals={ `{"view": "` + view + `"}` }
+			hx-target={ target } hx-select={ target } hx-swap="outerHTML">
+			if u.IsShown {
+				@IconHide("", "var(--clr-text-dark)")
+			} else {
+				@IconShow("", "var(--clr-text-dark)")
+			}
+		</button>
+	}
+	if u.IsRegistered() {
+		<button type="button" class="s-button-base action action--reset" title="Reset sign in"
+			hx-post={ dashUserURL(u) + "/reset" } hx-vals={ `{"view": "` + view + `"}` }
+			hx-confirm={ "Are you sure you want to reset " + u.FB + "?" }
+			hx-target={ target } hx-select={ target } hx-swap="outerHTML">
+			@IconReset("", "var(--clr-text-dark)")
+		</button>
+	}
+}
+
+func showTitle(u store.User) string {
+	if u.IsShown {
+		return "Hide user"
+	}
+	return "Show user"
+}
+
+// DashUserData is a /dashboard/users/{fb} page.
+type DashUserData struct {
+	User       store.User
+	Activity   store.Activity
+	Prev, Next store.User
+}
+
+templ DashUserPage(p Page, d DashUserData) {
+	@Layout(p) {
+		@Container("div", "s-page-dashboard-users-id user", false) {
+			if inYearbook(d.User) {
+				@Image(ImageOpts{Class: "user__image", Src: original(d.User), Alt: d.User.FirstName + "'s image.",
+					Square: true, BorderRadius: "lg", Eager: true})
+			}
+			<h1 class="user__name">{ fullNameThird(d.User) }</h1>
+			<div class="user__username-gender">
+				<div class="gender">
+					if d.User.Gender == perm.Female {
+						@IconFemale("", "var(--clr-text-fade)")
+					} else {
+						@IconMale("", "var(--clr-text-fade)")
+					}
+				</div>
+				if d.User.Username != "" {
+					<div class="username">{ d.User.Username }</div>
+				}
+			</div>
+			<div class="user__id">{ d.User.ID }</div>
+			@dashSocialMedia(d.User)
+			@roles(d.User)
+			if d.User.Quote != "" {
+				@QuoteBlock(d.User.Quote)
+			}
+			if d.User.CurrentJob != "" {
+				@JobBlock(d.User.CurrentJob)
+			}
+			@LineBreak("25px", "60%")
+			@activities(d.Activity)
+			@LineBreak("25px", "60%")
+			<div class="s-dashboard-actions actions" id="user-actions">
+				@userActions(d.User, "#user-actions", "page")
+				<a class="action action--edit" href={ templ.SafeURL(dashUserURL(d.User) + "/edit") } aria-label="Edit">
+					@IconSettings("", "var(--clr-text-dark)")
+				</a>
+			</div>
+			@LineBreak("25px", "60%")
+			@NavButtons("", dashUserURL(d.Prev), "/dashboard/users", dashUserURL(d.Next), "users")
+		}
+	}
+}
+
+templ dashSocialMedia(u store.User) {
+	<div class="s-dashboard-socialmedia social-media">
+		<div class="social-media__link">
+			<span class="icon">
+				@IconFaceBook("", "")
+			</span>
+			<a class="link" href={ templ.SafeURL("https://facebook.com/" + u.FB) }>/{ u.FB }</a>
+		</div>
+		if u.IG != "" {
+			<div class="social-media__link">
+				<span class="icon">
+					@IconInstagram("", "")
+				</span>
+				<a class="link" href={ templ.SafeURL("https://instagram.com/" + u.IG) }>/{ u.IG }</a>
+			</div>
+		}
+		if u.TWT != "" {
+			<div class="social-media__link">
+				<span class="icon">
+					@IconTwitter("", "")
+				</span>
+				<a class="link" href={ templ.SafeURL("https://twitter.com/" + u.TWT) }>/{ u.TWT }</a>
+			</div>
+		}
+		if u.YT != "" {
+			<div class="social-media__link">
+				<span class="icon">
+					@IconYouTube("", "")
+				</span>
+				<a class="link" href={ templ.SafeURL("https://youtube.com/channel/" + u.YT) }>/channel/{ u.YT }</a>
+			</div>
+		}
+	</div>
+}
+
+templ roles(u store.User) {
+	<div class="s-dashboard-roles roles">
+		<div class="roles__role roles__role--auth">
+			if hasAuthority(u) {
+				@IconAdmin("icon", "var(--clr-text-dark)")
+			} else {
+				@IconUser("icon", "var(--clr-text-dark)")
+			}
+			<span class="text">{ capitalize(u.AuthorityRole) }</span>
+		</div>
+		<div class="roles__role roles__role--uni">
+			switch u.Role {
+				case perm.Student:
+					@IconGraduationHat("icon", "var(--clr-dark-text)")
+				case perm.Professor:
+					@IconProfessor("icon", "var(--clr-dark-text)")
+				case perm.SpecialMention:
+					@IconSpecial("icon", "var(--clr-dark-text)")
+				default:
+					@IconVisitor("icon", "var(--clr-dark-text)")
+			}
+			<span class="text">{ capitalize(u.Role) }</span>
+		</div>
+	</div>
+}
+
+templ activities(a store.Activity) {
+	<div class="s-dashboard-useractivities activities">
+		<div class="section">
+			<div class="activity" title="Received messages">
+				@IconIncomingMessages("activity__icon", "")
+				<span class="activity__counter">{ pad2(a.IncomingMessages) }</span>
+			</div>
+			<div class="activity" title="Sent messages">
+				@IconOutgoingMessages("activity__icon", "")
+				<span class="activity__counter">{ pad2(a.OutgoingMessages) }</span>
+			</div>
+		</div>
+		<div class="section">
+			<div class="activity" title="Made a close friend by">
+				@IconIncomingCloseFriend("activity__icon", "")
+				<span class="activity__counter">{ pad2(a.IncomingCloseFriends) }</span>
+			</div>
+			<div class="activity" title="Close friends">
+				@IconOutgoingCloseFriend("activity__icon", "")
+				<span class="activity__counter">{ pad2(a.OutgoingCloseFriends) }</span>
+			</div>
+		</div>
+	</div>
+}
+
+// UserForm is the add/edit user form state.
+type UserForm struct {
+	// Editing is the user being edited (nil when adding one).
+	Editing                                     *store.User
+	FirstName, SecondName, ThirdName, Nickname string
+	Gender, Role, AuthorityRole                string
+	FB, IG, TWT, YT                            string
+	Quote, CurrentJob                          string
+	// Errors maps a field name to its message.
+	Errors map[string]string
+}
+
+func (f UserForm) action() string {
+	if f.Editing != nil {
+		return dashUserURL(*f.Editing) + "/edit"
+	}
+	return "/dashboard/users/add"
+}
+
+// imageRequired: adding a yearbook user, or turning someone into one who has no image.
+func (f UserForm) imageRequired() bool {
+	if f.Editing == nil {
+		return true
+	}
+	return f.Editing.Thumbnail == ""
+}
+
+templ AddUserPage(p Page, f UserForm) {
+	@Layout(p) {
+		@Container("div", "s-page-dashboard-users-add", false) {
+			<h1 class="heading">Add User</h1>
+			@userForm(f)
+		}
+	}
+}
+
+templ EditUserPage(p Page, f UserForm) {
+	@Layout(p) {
+		@Container("div", "s-page-dashboard-users-id-edit edit-user", false) {
+			<h1 class="edit-user__heading">Edit { fullName(*f.Editing) }</h1>
+			@userForm(f)
+		}
+	}
+}
+
+templ userFormSubmit(f UserForm) {
+	if f.Editing == nil {
+		@IconAddUser("", "")
+		<span>Add User</span>
+	} else {
+		@IconSettings("", "")
+		<span>Submit editing { f.FirstName }</span>
+	}
+}
+
+templ userForm(f UserForm) {
+	<div id="user-form" class="s-dashboard-userform">
+		@Form("", templ.Attributes{"method": "post", "action": f.action(), "enctype": "multipart/form-data",
+			"hx-post": f.action(), "hx-encoding": "multipart/form-data", "hx-target": "#user-form",
+			"hx-select": "#user-form", "hx-swap": "outerHTML", "hx-disabled-elt": "find button[type=submit]",
+			"data-user-form": true}, userFormSubmit(f)) {
+			<h2>Name</h2>
+			@InputText(Field{Name: "firstName", Label: "First name", Placeholder: "Enter first name", Value: f.FirstName, Error: f.Errors["firstName"]})
+			@InputText(Field{Name: "secondName", Label: "Second name", Placeholder: "Enter second name", Value: f.SecondName, Error: f.Errors["secondName"]})
+			@InputText(Field{Name: "thirdName", Label: "Third name", Placeholder: "Enter third name", Value: f.ThirdName, NotRequired: true})
+			@InputText(Field{Name: "nickname", Label: "Nickname", Placeholder: "Enter nickname", Value: f.Nickname, NotRequired: true})
+			@LineBreak("var(--line-margin)", "80%")
+			<h2>Gender and Role</h2>
+			@InputSelect(Field{Name: "gender", Label: "Gender", Value: f.Gender}, perm.Genders)
+			@InputSelect(Field{Name: "role", Label: "Role", Value: f.Role}, perm.Roles)
+			if f.Editing != nil {
+				@InputSelect(Field{Name: "authorityRole", Label: "Authority Role", Value: f.AuthorityRole, Error: f.Errors["authorityRole"]}, perm.Authorities)
+			}
+			@LineBreak("var(--line-margin)", "80%")
+			<h2>Social Media</h2>
+			@InputText(Field{Name: "facebook", Label: "Facebook", Placeholder: "Enter FaceBook's link or id", Value: f.FB, Error: f.Errors["facebook"]})
+			<div data-yearbook-only>
+				@InputText(Field{Name: "instagram", Label: "Instagram", Placeholder: "Enter Instagram's link or id", Value: f.IG, NotRequired: true, Error: f.Errors["instagram"]})
+				@InputText(Field{Name: "twitter", Label: "Twitter", Placeholder: "Enter Twitter's link or id", Value: f.TWT, NotRequired: true, Error: f.Errors["twitter"]})
+				@InputText(Field{Name: "youtube", Label: "YouTube", Placeholder: "Enter YouTube's channel link or id", Value: f.YT, NotRequired: true, Error: f.Errors["youtube"]})
+				@LineBreak("var(--line-margin)", "80%")
+				<h2>Image, Quote and Job</h2>
+				@imageInput(f)
+				@InputTextarea(Field{Name: "quote", Label: "Quote", Placeholder: "Enter a quote", Value: f.Quote, Error: f.Errors["quote"]})
+				@InputTextarea(Field{Name: "job", Label: "Current job", Placeholder: "Enter the current job", Value: f.CurrentJob, NotRequired: true})
+			</div>
+		}
+	</div>
+}
+
+templ imageInput(f UserForm) {
+	<div class={ "s-input-image image-input", when(f.Errors["image"] != "", "image-input--has-error") } data-image-input>
+		<div class="preview" data-preview hidden>
+			@Image(ImageOpts{Class: "preview__image", Alt: "Preview image", Square: true})
+			<div class="preview__upload-overlay">
+				@IconUpload("", "")
+			</div>
+		</div>
+		<div class="s-dropimage drop" data-drop>
+			<span class="drop__content">
+				@IconDrop("", "")
+			</span>
+		</div>
+		<div class="image-input__input-container">
+			<label for="image">Select image</label>
+			<input id="image" name="image" type="file" accept="image/png,image/jpeg,image/webp,image/gif"
+				required?={ f.imageRequired() }/>
+			if f.imageRequired() {
+				<span class="image-input__required-patch"></span>
+			}
+		</div>
+		if f.Errors["image"] != "" {
+			<div class="input-field__error">{ f.Errors["image"] }</div>
+		}
+	</div>
+}
+
+// ActionView is a log entry with its users (nil when deleted).
+type ActionView struct {
+	store.Action
+	Signature, Affected *store.User
+}
+
+templ ActionsPage(p Page, actions []ActionView) {
+	@Layout(p) {
+		@Container("div", "s-page-dashboard-actions", true) {
+			<h1 class="heading">Actions</h1>
+			@DayGroups(cardsByDay(actions, func(a ActionView) time.Time { return a.CreatedAt }, actionCard))
+			@ScrollUp()
+		}
+	}
+}
+
+templ actionCard(a ActionView) {
+	<div class={ "s-dashboard-actioncard action", when(a.Affected != nil, "action--has-affected") }>
+		if a.Affected != nil {
+			<div class="action__affected">
+				<a href={ templ.SafeURL(dashUserURL(*a.Affected)) }>{ fullName(*a.Affected) }</a>
+			</div>
+		}
+		<div class="action__body">
+			{ a.Action.Action }
+			if len(a.Fields) > 0 {
+				<ul class="affected-fields">
+					for _, f := range a.Fields {
+						<li>Changed field "{ f.Field }" from "{ f.From }" to "{ f.To }".</li>
+					}
+				</ul>
+			}
+		</div>
+		<div class="action__signature">
+			if a.Signature != nil {
+				<a href={ templ.SafeURL(dashUserURL(*a.Signature)) }>{ fullName(*a.Signature) }</a>
+			} else {
+				A deleted user
+			}
+		</div>
+		<div class="action__time">{ clock(a.CreatedAt) }</div>
+	</div>
+}
+
+// ChartData feeds the statistics doughnuts (read by static/js/statistics.js).
+type ChartData struct {
+	Registrations []int `json:"registrations"`
+	Roles         []int `json:"roles"`
+	Authorities   []int `json:"authorities"`
+}
+
+templ StatisticsPage(p Page, st store.Stats, charts ChartData) {
+	@Layout(p) {
+		@Container("main", "s-page-dashboard-statistics", false) {
+			<h1 class="heading">Statistics</h1>
+			@statSection("Users", st.TotalUsers, nil) {
+				<div class="s-statistics-previewusers">
+					<div class="canvases">
+						@canvas("Registrations", "registrations")
+						@canvas("Roles", "roles")
+						@canvas("Authorities", "authorities")
+					</div>
+				</div>
+			}
+			@LineBreak("50px", "80%")
+			@statSection("Close Friends", st.TotalCloseFrnds, nil) {
+				<div class="s-statistics-previewclosefriends">
+					<div class="top-close-friends">
+						@topList(st.TopIsCloseFrnd, "friends", true)
+						@topList(st.TopHasCloseFrnd, "friends", false)
+					</div>
+				</div>
+			}
+			@LineBreak("50px", "80%")
+			@statSection("Messages", st.TotalMessages, messageSubtitle(st)) {
+				<div class="s-statistics-previewmessages">
+					<div class="top-messengers">
+						@topList(st.TopReceivers, "messages", true)
+						@topList(st.TopSenders, "messages", false)
+					</div>
+				</div>
+			}
+			@templ.JSONScript("chart-data", charts)
+			<script src={ static("js/chart.umd.min.js") } defer></script>
+			<script src={ static("js/statistics.js") } defer></script>
+		}
+	}
+}
+
+templ messageSubtitle(st store.Stats) {
+	<p>{ itoa(st.Unread) } unread messages</p>
+	<p>{ itoa(st.Anonymous) } anonymous messages</p>
+}
+
+templ statSection(title string, count int, subtitle templ.Component) {
+	<section class="s-statistics-section">
+		<h2 class="statistics-section__title">{ title }</h2>
+		<div class="statistics-section__subtitle">
+			<p class="statistics-section__count">{ itoa(count) } records</p>
+			if subtitle != nil {
+				@subtitle
+			}
+		</div>
+		{ children... }
+	</section>
+}
+
+templ canvas(title, id string) {
+	<div class="canvas-container">
+		<h3 class="canvas-container__title">{ title }</h3>
+		<div class="canvas-container__body">
+			<div class="canvas-container__skeleton-load"></div>
+			<canvas id={ "chart-" + id }></canvas>
+		</div>
+	</div>
+}
+
+// topList is a top 10; incoming picks the "incoming" icon.
+templ topList(list []store.UserCount, unit string, incoming bool) {
+	<div class="top-role">
+		<div class="top-role__icon">
+			if unit == "friends" {
+				if incoming {
+					@IconIncomingCloseFriend("", "")
+				} else {
+					@IconOutgoingCloseFriend("", "")
+				}
+			} else {
+				if incoming {
+					@IconIncomingMessages("", "")
+				} else {
+					@IconOutgoingMessages("", "")
+				}
+			}
+		</div>
+		<div class="top-role__users">
+			for _, uc := range list {
+				<div class="user">
+					<p class="user__name">{ fullName(uc.User) }</p>
+					<p class="user__count">{ itoa(uc.Count) } { unit }</p>
+				</div>
+			}
+		</div>
+	</div>
+}
+
+templ NotFoundPage(p Page, message string) {
+	@Layout(p) {
+		@Container("main", "s-page-not-found", false) {
+			<h1 class="heading">{ message }</h1>
+			<p><a href="/yearbook">Back to the yearbook</a></p>
+		}
+	}
+}

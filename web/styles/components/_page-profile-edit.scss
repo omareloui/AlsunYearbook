@@ -1,0 +1,8 @@
+// pages/profile/edit.vue <style scoped lang="scss">
+@use "../mixins" as *;
+
+.heading {
+  @include center-text;
+  @include mb(30px);
+}
+

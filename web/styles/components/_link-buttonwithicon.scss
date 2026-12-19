@@ -1,0 +1,26 @@
+// components/Link/ButtonWithIcon.vue <style scoped lang="scss">
+@use "../mixins" as *;
+
+.link-with-icon {
+  @include flex($gap: 10px, $center: true);
+  @include clr-bg(primary);
+  @include brdr(none);
+  @include br-lg;
+  @include pa(8px 10px);
+  @include fw-bold;
+  @include w(fit-content);
+
+  svg {
+    @include size(25px);
+  }
+
+  &--large {
+    @include fs-xl;
+    @include pa(10px 15px);
+
+    svg {
+      @include size(35px);
+    }
+  }
+}
+

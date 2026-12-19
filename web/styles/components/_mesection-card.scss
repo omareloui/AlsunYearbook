@@ -1,0 +1,17 @@
+// components/MeSection/Card.vue <style scoped lang="scss">
+@use "../mixins" as *;
+
+.card {
+  @include clr-bg(primary);
+  @include pa(25%);
+  @include br-xl;
+  @include grid($center: true);
+  @include float(2);
+
+  aspect-ratio: 1;
+
+  svg {
+    @include size(100%);
+  }
+}
+

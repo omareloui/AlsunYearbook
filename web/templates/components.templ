@@ -1,0 +1,296 @@
+package templates
+
+// Ports of the small shared Vue components. A component's root element carries its
+// scope class (s-<name>, see web/styles/app.scss) plus whatever classes the caller passes,
+// like Vue did for the root of a child component.
+
+templ Container(tag, cls string, hasScrollButton bool) {
+	switch tag {
+		case "main":
+			<main class={ "s-container container", when(hasScrollButton, "container--has-scroll-button"), cls }>
+				{ children... }
+			</main>
+		case "section":
+			<section class={ "s-container container", when(hasScrollButton, "container--has-scroll-button"), cls }>
+				{ children... }
+			</section>
+		default:
+			<div class={ "s-container container", when(hasScrollButton, "container--has-scroll-button"), cls }>
+				{ children... }
+			</div>
+	}
+}
+
+// Button is ButtonBase.
+templ Button(cls string, normalized bool, attrs templ.Attributes) {
+	<button type="button" class={ "s-button-base", when(normalized, "normalized"), cls } { attrs... }>
+		{ children... }
+	</button>
+}
+
+templ LineBreak(margin, width string) {
+	<hr class="s-linebreak" style={ templ.SafeCSS("margin-top:" + margin + ";margin-bottom:" + margin + ";width:" + width) }/>
+}
+
+// LinkButton is Link/Button.
+templ LinkButton(href, cls string, cta, large bool) {
+	<a href={ templ.SafeURL(href) } class={ "s-link-button link-button", when(cta, "link-button--cta"), when(large, "link-button--large"), cls }>
+		{ children... }
+	</a>
+}
+
+// LinkButtonWithIcon is Link/ButtonWithIcon; the icon goes first in the children.
+templ LinkButtonWithIcon(href, cls string, large bool) {
+	@LinkButton(href, classes("s-link-buttonwithicon link-with-icon", when(large, "link-with-icon--large"), cls), false, false) {
+		{ children... }
+	}
+}
+
+// ImageOpts are ImageBase's props.
+type ImageOpts struct {
+	Class        string
+	Src          string
+	Alt          string
+	BorderRadius string // none | sm | md (default) | lg | xl | cr | bl
+	Square       bool
+	Anonymous    bool
+	// Eager loads the image at once (the yearbook page's main picture).
+	Eager bool
+}
+
+func (o ImageOpts) containerClass() string {
+	br := o.BorderRadius
+	if br == "" {
+		br = "md"
+	}
+	return classes("s-image-base image-container",
+		when(br != "none", "image-container--br-"+br),
+		when(o.Square, "image-container--square"),
+		when(o.Anonymous, "image-container--anonymous"),
+		when(o.Src == "" && !o.Anonymous, "image-container--not-found"),
+		when(o.Src != "", "is-loading"),
+		o.Class)
+}
+
+func (o ImageOpts) loading() string {
+	if o.Eager {
+		return "eager"
+	}
+	return "lazy"
+}
+
+// Image is ImageBase. The children are the overlay/text slots. app.js drops the skeleton
+// once the image has loaded (or marks it not found).
+templ Image(o ImageOpts) {
+	<div class={ o.containerClass() } data-image>
+		if o.Src != "" {
+			<div class="skeleton-overlay"></div>
+		}
+		if o.Anonymous {
+			@IconAnonymous("anonymous", "var(--clr-text-dark)")
+		} else {
+			@IconNotFound("not-found-icon", "var(--clr-text-dark)")
+		}
+		if o.Src != "" {
+			<img alt={ o.Alt } class="image image--hidden" src={ o.Src } loading={ o.loading() } decoding="async"/>
+		}
+		{ children... }
+	</div>
+}
+
+// ImageWithOverlay shows two lines of text over the bottom of the image.
+templ ImageWithOverlay(o ImageOpts, lineOne, lineTwo string) {
+	@Image(ImageOpts{Class: classes("s-image-withoverlay image", o.Class), Src: o.Src, Alt: o.Alt,
+		BorderRadius: o.BorderRadius, Square: o.Square}) {
+		<div class="fade-overlay fade-overlay--hidden"></div>
+		if lineOne != "" || lineTwo != "" {
+			<div class="text">
+				if lineOne != "" {
+					<div class="text__line text__line-1 text__line--hidden">{ lineOne }</div>
+				}
+				if lineTwo != "" {
+					<div class="text__line text__line-2 text__line--hidden">{ lineTwo }</div>
+				}
+				if lineOne != "" {
+					<div class="text__loading-line text__loading-line--1"></div>
+				}
+				if lineTwo != "" {
+					<div class="text__loading-line text__loading-line--2"></div>
+				}
+			</div>
+		}
+	}
+}
+
+// Form is FormBase; the submit button's content comes from submit.
+templ Form(cls string, attrs templ.Attributes, submit templ.Component) {
+	<form class={ "s-form-base", cls } { attrs... }>
+		{ children... }
+		<button type="submit" class="s-button-base s-input-submit submit">
+			@submit
+		</button>
+	</form>
+}
+
+// Field is an input's props.
+type Field struct {
+	Name        string
+	Label       string
+	Value       string
+	Type        string // text (default) | password | …
+	Placeholder string
+	NotRequired bool
+	Autofocus   bool
+	MinLength   int
+	// Error is shown under the field (and marks it) when not empty.
+	Error string
+}
+
+func (f Field) inputType() string {
+	if f.Type == "" {
+		return "text"
+	}
+	return f.Type
+}
+
+func (f Field) attrs() templ.Attributes {
+	a := templ.Attributes{}
+	if f.Placeholder != "" {
+		a["placeholder"] = f.Placeholder
+	}
+	if !f.NotRequired {
+		a["required"] = true
+	}
+	if f.Autofocus {
+		a["autofocus"] = true
+	}
+	if f.MinLength > 0 {
+		a["minlength"] = itoa(f.MinLength)
+	}
+	return a
+}
+
+// InputText is Input/Text.
+templ InputText(f Field) {
+	<div class={ "s-input-text input-field", when(f.Error != "", "input-field--has-error") } data-field>
+		<label for={ f.Name }>{ f.Label }</label>
+		<div class="input-field__input-container">
+			<input class="s-input-base" id={ f.Name } name={ f.Name } type={ f.inputType() } value={ f.Value } { f.attrs()... }/>
+			if !f.NotRequired {
+				<span class="input-field__required-patch"></span>
+			}
+		</div>
+		if f.Error != "" {
+			<div class="input-field__error">{ f.Error }</div>
+		}
+	</div>
+}
+
+// InputTextarea is Input/Textarea.
+templ InputTextarea(f Field) {
+	<div class="s-input-textarea textarea-field">
+		<label for={ f.Name }>{ f.Label }</label>
+		<textarea id={ f.Name } name={ f.Name } rows="4" { f.attrs()... }>{ f.Value }</textarea>
+		if !f.NotRequired {
+			<span class="textarea-field__required-patch"></span>
+		}
+	</div>
+}
+
+// InputSelect is Input/Select; the options' labels are their values capitalized.
+templ InputSelect(f Field, options []string) {
+	<div class="s-input-select input-select">
+		<label for={ f.Name }>{ f.Label }</label>
+		<select id={ f.Name } name={ f.Name } { f.attrs()... }>
+			for _, o := range options {
+				<option value={ o } selected?={ o == f.Value }>{ optionLabel(o) }</option>
+			}
+		</select>
+		if !f.NotRequired {
+			<span class="input-select__required-patch"></span>
+		}
+	</div>
+}
+
+// InputCheckbox is Input/Checkbox.
+templ InputCheckbox(name, label string, checked bool) {
+	<div class="s-input-checkbox input-checkbox">
+		<input class="s-input-base" id={ name } name={ name } type="checkbox" value="true" checked?={ checked }/>
+		<label for={ name }>{ label }</label>
+	</div>
+}
+
+// SearchInput is Input/Search, wired to htmx: it refreshes target as you type.
+templ SearchInput(cls, value, getURL, target string, extra templ.Attributes) {
+	<input
+		type="search"
+		name="q"
+		value={ value }
+		placeholder="Type to search..."
+		autocomplete="off"
+		class={ "s-input-base", cls }
+		hx-get={ getURL }
+		hx-trigger="input changed delay:300ms, search"
+		hx-target={ target }
+		hx-select={ target }
+		hx-swap="outerHTML"
+		hx-replace-url="true"
+		{ extra... }
+	/>
+}
+
+templ ScrollUp() {
+	<button type="button" class="s-button-base s-yearbook-scrollup scroll-up" data-scroll-up hidden aria-label="Scroll to top">
+		@IconScrollUp("", "var(--clr-text-dark)")
+	</button>
+}
+
+templ DateChip(cls, text string) {
+	<div class={ "s-date-chip date-chip", cls }>{ text }</div>
+}
+
+// NavButtons is Yearbook/NavigationButtons (prev, home, next; also bound to the arrow keys).
+templ NavButtons(cls, prev, home, next, homeIcon string) {
+	<div class={ "s-yearbook-navigationbuttons yearbook-nav-links", cls } data-arrow-nav>
+		<a href={ templ.SafeURL(prev) } class="yearbook-nav-links__link yearbook-nav-links__link--prev" data-nav-prev aria-label="Previous">
+			@IconLeft("", "var(--clr-text-dark)")
+		</a>
+		<a href={ templ.SafeURL(home) } class="yearbook-nav-links__link yearbook-nav-links__link--back" aria-label="Back">
+			switch homeIcon {
+				case "students":
+					@IconGraduationHat("", "var(--clr-text-dark)")
+				case "professors":
+					@IconProfessor("", "var(--clr-text-dark)")
+				default:
+					@IconUsers("", "var(--clr-text-dark)")
+			}
+		</a>
+		<a href={ templ.SafeURL(next) } class="yearbook-nav-links__link yearbook-nav-links__link--next" data-nav-next aria-label="Next">
+			@IconRight("", "var(--clr-text-dark)")
+		</a>
+	</div>
+}
+
+templ QuoteBlock(quote string) {
+	<div class="s-yearbook-quoteblock quote-container">
+		@IconOpenQuote("quote-icon quote-icon--open", "var(--clr-quotes)")
+		@IconCloseQuote("quote-icon quote-icon--close", "var(--clr-quotes)")
+		<q class="quote">{ quote }</q>
+	</div>
+}
+
+templ JobBlock(job string) {
+	<div class="s-yearbook-jobblock job">{ job }</div>
+}
+
+templ Markdown(cls, html string) {
+	<div class={ "s-previewmarkdown", cls }>
+		<div class={ "content", cls }>
+			@templ.Raw(html)
+		</div>
+	</div>
+}
+
+templ submitText(text string) {
+	{ text }
+}

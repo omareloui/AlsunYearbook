@@ -1,0 +1,20 @@
+// components/Statistics/Section.vue <style scoped lang="scss">
+@use "../mixins" as *;
+
+.statistics-section {
+  &__title,
+  &__subtitle {
+    @include center-text;
+  }
+
+  &__title {
+    @include fs-3xl;
+  }
+
+  &__subtitle {
+    @include fs-sm;
+    @include clr-txt(fade);
+    @include mb(20px);
+  }
+}
+

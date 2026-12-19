@@ -1,0 +1,56 @@
+// components/Dashboard/ActionCard.vue <style scoped lang="scss">
+@use "../mixins" as *;
+
+.action {
+  @include clr-bg(secondary);
+  @include pa(15px 20px);
+  @include br-lg;
+
+  @include grid($gap: 3px);
+
+  grid-template-areas: "body body" "signature time";
+
+  &--has-affected {
+    grid-template-areas: "affected affected" "body body" "signature time";
+  }
+
+  &__signature a,
+  &__time {
+    @include clr-txt(fade, 0.8);
+  }
+
+  &__body {
+    grid-area: body;
+    @include break-word;
+    @include mb(10px);
+
+    ul {
+      @include mt(5px);
+      @include ml(30px);
+    }
+  }
+
+  &__affected {
+    grid-area: affected;
+
+    a {
+      @include clr-txt;
+      @include no-underline;
+      @include fs-2xl;
+      @include fw-bold;
+    }
+  }
+
+  &__signature {
+    grid-area: signature;
+    a {
+      @include no-underline;
+    }
+  }
+  &__time {
+    grid-area: time;
+    justify-self: end;
+    @include fix-numbers;
+  }
+}
+

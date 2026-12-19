@@ -1,0 +1,15 @@
+// components/Dashboard/Actions.vue <style scoped lang="scss">
+@use "../mixins" as *;
+
+.actions {
+  @include flex($gap: 40px, $center-v: true);
+
+  .action {
+    @include clr-bg(primary);
+    @include brdr(none);
+    @include size(60px);
+    @include pa(10px);
+    @include br-lg;
+  }
+}
+

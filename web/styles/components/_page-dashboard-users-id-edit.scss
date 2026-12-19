@@ -1,0 +1,10 @@
+// pages/dashboard/users/[id]/edit.vue <style scoped lang="scss">
+@use "../mixins" as *;
+
+.edit-user {
+  &__heading {
+    @include mb(25px);
+    @include center-text;
+  }
+}
+

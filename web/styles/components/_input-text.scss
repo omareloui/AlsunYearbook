@@ -1,0 +1,38 @@
+// components/Input/Text.vue <style scoped lang="scss">
+@use "../mixins" as *;
+
+.input-field {
+  label {
+    @include mb(4px);
+    @include block;
+    @include fw-semibold;
+    @include fs-lg;
+  }
+
+  &__input-container {
+    @include pos-r;
+  }
+
+  &__required-patch {
+    @include center-v;
+    right: 15px;
+
+    @include clr-bg(danger);
+    @include size(8px);
+    @include br-cr;
+  }
+
+  &__error {
+    @include clr-txt(input-error);
+    @include block;
+    @include tran;
+    @include fw-bold;
+  }
+
+  &--has-error {
+    input {
+      @include clr-bg(input-error, 0.4);
+    }
+  }
+}
+

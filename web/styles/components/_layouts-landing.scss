@@ -1,0 +1,16 @@
+// layouts/landing.vue <style scoped lang="scss">
+@use "../mixins" as *;
+
+main {
+  @include pt(20px);
+  @include pb(30px);
+
+  .logo {
+    @include mb(20px);
+  }
+
+  @include lt-desktop {
+    @include py(40px);
+  }
+}
+

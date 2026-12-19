@@ -1,0 +1,30 @@
+// components/Dashboard/SocialMedia.vue <style scoped lang="scss">
+@use "../mixins" as *;
+
+.social-media {
+  @include flex($center: true, $gap: 12px, $wrap: true, $center-v: true);
+  @include ma(20px auto);
+  @include w(fit-content);
+
+  &__link {
+    @include flex($gap: 4px);
+    align-items: center;
+
+    .icon {
+      @include pos-r;
+      @include size(18px);
+
+      svg {
+        @include center;
+        @include size(100%);
+      }
+    }
+
+    .link {
+      @include clr-txt;
+      @include no-underline;
+      @include fw-semibold;
+    }
+  }
+}
+

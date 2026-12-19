@@ -1,0 +1,20 @@
+@mixin not-clickable {
+  pointer-events: none;
+}
+
+@mixin clickable {
+  cursor: pointer;
+  pointer-events: all;
+}
+
+@mixin no-select {
+  user-select: none;
+}
+
+@mixin not-allowed {
+  cursor: not-allowed;
+}
+
+@mixin remove-android-highlight {
+  -webkit-tap-highlight-color: transparent;
+}

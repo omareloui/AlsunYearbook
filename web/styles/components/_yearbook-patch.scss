@@ -1,0 +1,25 @@
+// components/Yearbook/Patch.vue <style scoped lang="scss">
+@use "../mixins" as *;
+
+.yearbook-patch {
+  @include clr-bg(text-dark);
+  @include br-cr;
+  @include size(35px);
+  @include pa(20%);
+  @include grid($center: true);
+  @include tran(opacity);
+
+  &svg {
+    @include tran(opacity);
+    @include size(100%);
+  }
+
+  &--loading {
+    animation: skeleton-loading 1s linear infinite alternate;
+
+    &svg {
+      opacity: 0;
+    }
+  }
+}
+

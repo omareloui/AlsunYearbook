@@ -1,0 +1,43 @@
+// components/Dashboard/UserActivities.vue <style scoped lang="scss">
+@use "../mixins" as *;
+
+.activities {
+  @include grid($gap: 20px, $columns: repeat(2, auto));
+  @include w(fit-content);
+  @include mx(auto);
+
+  .section {
+    @include grid($center: true, $gap: 8px, $columns: repeat(2, auto));
+  }
+
+  .activity {
+    @include clr-bg(secondary);
+    @include pa(10px);
+    @include size(70px);
+    @include br-lg;
+    @include grid($rows: 1fr auto, $center: true, $gap: 5px);
+
+    @include lt-mobile {
+      @include size(100px);
+    }
+
+    &__icon {
+      @include size(30px);
+
+      @include lt-mobile {
+        @include size(50px);
+      }
+    }
+
+    &__counter {
+      @include fix-numbers;
+      @include fs-sm;
+      @include fw-bold;
+
+      @include lt-mobile {
+        @include fs-base;
+      }
+    }
+  }
+}
+

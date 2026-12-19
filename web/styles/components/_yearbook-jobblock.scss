@@ -1,0 +1,16 @@
+// components/Yearbook/JobBlock.vue <style scoped lang="scss">
+@use "../mixins" as *;
+
+.job {
+  word-break: break-word;
+  @include ma(30px auto);
+  @include center-text;
+
+  @include w(100%);
+  @include w(max 800px);
+
+  @include lt-tablet {
+    @include w(80%);
+  }
+}
+

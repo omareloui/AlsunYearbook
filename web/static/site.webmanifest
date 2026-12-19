@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json.schemastore.org/web-manifest-combined.json",
+
+  "name": "Alsun Yearbook",
+  "short_name": "Alsun Yearbook",
+
+  "start_url": "/?source=pwa",
+  "display": "standalone",
+  "background_color": "#ededed",
+  "theme_color": "#ffee57",
+
+  "icons": [
+    {
+      "src": "/static/icons/logo.svg",
+      "sizes": "any"
+    },
+
+    {
+      "src": "/static/icons/logo_x512.png",
+      "sizes": "512x512"
+    },
+
+    {
+      "src": "/static/icons/logo_x384.png",
+      "sizes": "384x384"
+    },
+
+    {
+      "src": "/static/icons/logo_x192.png",
+      "sizes": "192x192"
+    },
+
+    {
+      "src": "/static/icons/logo_x180.png",
+      "sizes": "180x180"
+    },
+
+    {
+      "src": "/static/icons/logo_x128.png",
+      "sizes": "128x128"
+    }
+  ]
+}

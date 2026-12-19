@@ -1,0 +1,323 @@
+package templates
+
+import (
+	"time"
+
+	"github.com/omareloui/AlsunYearbook/internal/perm"
+	"github.com/omareloui/AlsunYearbook/internal/store"
+)
+
+// YearbookData is the /yearbook page.
+type YearbookData struct {
+	Section perm.Section
+	Query   string
+	Users   []store.User
+	// CloseFriends are the signed-in user's close friends (ids).
+	CloseFriends map[string]bool
+	// UnreadFrom counts unread messages per author id.
+	UnreadFrom  map[string]int
+	UnreadTotal int
+}
+
+templ YearbookPage(p Page, d YearbookData) {
+	@Layout(p) {
+		<div class="s-page-yearbook">
+			@Container("main", "", false) {
+				if p.inYearbook() {
+					@meSection(*p.Me, d.UnreadTotal > 0)
+				}
+				<div class="s-yearbook-sectionsselection section-selection">
+					for _, s := range perm.Sections {
+						<a href={ templ.SafeURL("/yearbook?section=" + s.Name) } class={ "s-button-base normalized section-button", when(s == d.Section, "section-button--current") }>{ s.Name }</a>
+					}
+				</div>
+			}
+			<div class="s-yearbook-body yearbook">
+				@Container("div", "", true) {
+					@SearchInput("yearbook__search", d.Query, "/yearbook", "#yearbook-results",
+						templ.Attributes{"hx-vals": `{"section": "` + d.Section.Name + `"}`})
+					<div id="yearbook-results">
+						if len(d.Users) > 0 {
+							<div class="yearbook__cards">
+								for _, u := range d.Users {
+									@yearbookCard(u, d.CloseFriends[u.ID], d.UnreadFrom[u.ID] > 0)
+								}
+							</div>
+						} else {
+							<div class="yearbook__no-result">
+								<span>
+									Can't find
+									if d.Query != "" {
+										{ d.Query }.
+									} else {
+										{ d.Section.Name }.
+									}
+								</span>
+							</div>
+						}
+					</div>
+				}
+			</div>
+			@ScrollUp()
+		</div>
+	}
+}
+
+templ meSection(me store.User, unread bool) {
+	<section class="s-mesection me">
+		<a href={ templ.SafeURL(userURL(me)) } class="s-mesection-card card" aria-label="My page">
+			@IconProfile("", "var(--clr-text-dark)")
+		</a>
+		<a href="/inbox" class="s-mesection-card card" aria-label="Inbox">
+			@IconInbox("", "var(--clr-text-dark)", unread)
+		</a>
+		<a href="/sent-messages" class="s-mesection-card card" aria-label="Sent messages">
+			@IconSentMessages("", "var(--clr-text-dark)")
+		</a>
+	</section>
+}
+
+templ yearbookCard(u store.User, closeFriend, hasMessage bool) {
+	<a class="s-yearbook-card yearbook-card" href={ templ.SafeURL(userURL(u)) } data-loading-root>
+		@ImageWithOverlay(ImageOpts{Class: "yearbook-card__image", Src: thumb(u), Alt: u.FirstName + "'s image",
+			Square: true, BorderRadius: "lg"}, u.FirstName, u.SecondName)
+		<div class="yearbook-card__patches">
+			<div class="yearbook-card__patches-left">
+				if hasAuthority(u) {
+					@patch("yearbook-card__patch yearbook-card__patch--admin") {
+						@IconAdmin("", "var(--clr-primary)")
+					}
+				}
+			</div>
+			<div class="yearbook-card__patches-right">
+				if closeFriend {
+					@patch("yearbook-card__patch yearbook-card__patch--message") {
+						@IconCloseFriend("", "var(--clr-primary)")
+					}
+				}
+				if hasMessage {
+					@patch("yearbook-card__patch yearbook-card__patch--message") {
+						@IconInbox("", "var(--clr-primary)", true)
+					}
+				}
+			</div>
+		</div>
+	</a>
+}
+
+templ patch(cls string) {
+	<div class={ "s-yearbook-patch yearbook-patch yearbook-patch--loading", cls }>
+		{ children... }
+	</div>
+}
+
+// UserPageData is a /yearbook/{fb} page.
+type UserPageData struct {
+	User        store.User
+	Prev, Next  store.User
+	CloseFriend bool
+}
+
+templ UserPage(p Page, d UserPageData) {
+	@Layout(p) {
+		<div class="s-page-yearbook-userid">
+			@Container("div", "user", false) {
+				@Image(ImageOpts{Class: "user__image", Src: original(d.User), Alt: d.User.FirstName + "'s image.",
+					Square: true, BorderRadius: "lg", Eager: true})
+				<h1 class="user__name">{ d.User.FirstName } { d.User.SecondName }</h1>
+				if d.User.Nickname != "" {
+					<div class="user__nickname">{ d.User.Nickname }</div>
+				}
+				if d.User.Quote != "" {
+					@QuoteBlock(d.User.Quote)
+				}
+				if d.User.CurrentJob != "" {
+					@JobBlock(d.User.CurrentJob)
+				}
+				@socialMedia("user__social-media", d.User)
+				@LineBreak("25px", "60%")
+				@interactions(p, d)
+				@LineBreak("25px", "60%")
+				@NavButtons("user__nav", userURL(d.Prev), "/yearbook?section="+roleSection(d.User.Role),
+					userURL(d.Next), roleSection(d.User.Role))
+			}
+			if !sameUser(p.Me, d.User) {
+				@leaveMessage(d.User)
+			}
+		</div>
+	}
+}
+
+templ socialMedia(cls string, u store.User) {
+	<div class={ "s-yearbook-socialmedia social-media", cls }>
+		if u.FB != "" {
+			<a class="social-media__link" target="_blank" rel="noopener" href={ templ.SafeURL("https://facebook.com/" + u.FB) } aria-label="Facebook">
+				@IconFaceBook("", "var(--clr-text-dark)")
+			</a>
+		}
+		if u.IG != "" {
+			<a class="social-media__link" target="_blank" rel="noopener" href={ templ.SafeURL("https://instagram.com/" + u.IG) } aria-label="Instagram">
+				@IconInstagram("", "var(--clr-text-dark)")
+			</a>
+		}
+		if u.TWT != "" {
+			<a class="social-media__link" target="_blank" rel="noopener" href={ templ.SafeURL("https://twitter.com/" + u.TWT) } aria-label="Twitter">
+				@IconTwitter("", "var(--clr-text-dark)")
+			</a>
+		}
+		if u.YT != "" {
+			<a class="social-media__link" target="_blank" rel="noopener" href={ templ.SafeURL("https://youtube.com/channel/" + u.YT) } aria-label="YouTube">
+				@IconYouTube("", "var(--clr-text-dark)")
+			</a>
+		}
+	</div>
+}
+
+templ interactions(p Page, d UserPageData) {
+	<div class="s-yearbook-interactionsbuttons interactions-buttons" id="interactions">
+		if isStudent(d.User) && !sameUser(p.Me, d.User) {
+			<div>
+				<form hx-post={ "/yearbook/" + d.User.FB + "/close-friend" } hx-target="#interactions" hx-select="#interactions" hx-swap="outerHTML"
+					method="post" action={ templ.SafeURL("/yearbook/" + d.User.FB + "/close-friend") }>
+					if d.CloseFriend {
+						<input type="hidden" name="remove" value="true"/>
+						<button type="submit" class="s-button-base interactions-buttons__button">
+							@IconRemoveCloseFriend("", "var(--clr-text-dark)")
+							Remove close friend
+						</button>
+					} else {
+						<button type="submit" class="s-button-base interactions-buttons__button">
+							@IconCloseFriend("", "var(--clr-text-dark)")
+							Add close friend
+						</button>
+					}
+				</form>
+			</div>
+		}
+		if !sameUser(p.Me, d.User) {
+			<button type="button" class="s-button-base interactions-buttons__button" data-open-dialog="leave-message">
+				@IconWrite("", "var(--clr-text-dark)")
+				Leave a message
+			</button>
+		} else {
+			<a class="interactions-buttons__button" href="/profile/edit">
+				@IconSettings("", "var(--clr-text-dark)")
+				Edit profile
+			</a>
+		}
+		if p.hasAuthority() {
+			<a class="interactions-buttons__button" href={ templ.SafeURL(dashUserURL(d.User)) }>
+				@IconDashboard("", "var(--clr-text-dark)")
+				Show in Dashboard
+			</a>
+			<a class="interactions-buttons__button" href={ templ.SafeURL(dashUserURL(d.User) + "/edit") }>
+				@IconSettings("", "var(--clr-text-dark)")
+				Edit { capitalize(d.User.FirstName) }
+			</a>
+		}
+	</div>
+}
+
+templ leaveMessage(u store.User) {
+	<dialog class="s-yearbook-leavemessage leave-message" id="leave-message">
+		<div class="overlay" data-close-dialog></div>
+		<button type="button" class="s-button-base normalized close" data-close-dialog aria-label="Close">
+			@IconClose("", "")
+		</button>
+		@Container("div", "body", false) {
+			@Form("", templ.Attributes{"hx-post": "/yearbook/" + u.FB + "/message", "hx-swap": "none", "hx-disabled-elt": "find button[type=submit]"},
+				submitText("Send "+capitalize(u.FirstName))) {
+				@InputTextarea(Field{Name: "message", Label: "Message " + capitalize(u.FirstName), Placeholder: "Leave a message"})
+				@InputCheckbox("anonymous", "Make it anonymous", false)
+			}
+		}
+	</dialog>
+}
+
+// MessageView is a message with its other party (nil for an anonymous author) and its
+// rendered body.
+type MessageView struct {
+	store.Message
+	Other *store.User
+	HTML  string
+}
+
+templ InboxPage(p Page, msgs []MessageView) {
+	@Layout(p) {
+		@Container("div", "s-page-inbox", true) {
+			<h1 class="heading">Inbox</h1>
+			@DayGroups(cardsByDay(msgs, func(m MessageView) time.Time { return m.CreatedAt }, inboxCard))
+			@ScrollUp()
+		}
+	}
+}
+
+templ SentPage(p Page, msgs []MessageView) {
+	@Layout(p) {
+		@Container("div", "s-page-sent-messages", true) {
+			<h1 class="heading">Sent Messages</h1>
+			@DayGroups(cardsByDay(msgs, func(m MessageView) time.Time { return m.CreatedAt }, sentCard))
+			@ScrollUp()
+		}
+	}
+}
+
+templ DayGroups(days []Day[templ.Component]) {
+	<div class="s-preview-withdaygroups preview-with-day">
+		for _, day := range days {
+			<div class="day">
+				@DateChip("day__date", day.Key)
+				<div class="day__elements">
+					for _, card := range day.Items {
+						@card
+					}
+				</div>
+			</div>
+		}
+	</div>
+}
+
+templ inboxCard(m MessageView) {
+	<div class="s-message-inboxcard inbox">
+		if m.Other != nil {
+			@Image(ImageOpts{Class: "image", Src: thumb(*m.Other), Alt: m.Other.FirstName + "'s image", Square: true})
+		} else {
+			@Image(ImageOpts{Class: "image", Alt: "Anonymous's image", Square: true, Anonymous: true})
+		}
+		<div class="author">
+			if m.Other != nil {
+				{ fullName(*m.Other) }
+				if !inYearbook(*m.Other) {
+					<span class="author__role">({ capitalize(m.Other.Role) })</span>
+				}
+			} else {
+				Anonymous
+			}
+		</div>
+		@Markdown("content", m.HTML)
+		<div class="time">{ clock(m.CreatedAt) }</div>
+		<div class="favorite"></div>
+	</div>
+}
+
+templ sentCard(m MessageView) {
+	<div class="s-message-sentcard sent-message">
+		@Image(ImageOpts{Class: "image", Src: thumb(*m.Other), Alt: m.Other.FirstName + "'s image", Square: true})
+		<div class="sent-to">
+			if m.IsAnonymous {
+				@IconAnonymous("sent-to__anonymous-icon", "var(--clr-text-fade)")
+			}
+			<span class="sent-to__to">To</span>
+			<span class="sent-to__name">{ fullName(*m.Other) }</span>
+		</div>
+		@Markdown("content", m.HTML)
+		<div class="read-status">
+			if m.IsRead {
+				@IconRead("", "var(--clr-text-fade)")
+			} else {
+				@IconNotRead("", "var(--clr-text-fade)")
+			}
+		</div>
+		<div class="time">{ clock(m.CreatedAt) }</div>
+	</div>
+}

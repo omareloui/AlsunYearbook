@@ -1,0 +1,25 @@
+// components/Dashboard/Card.vue <style scoped lang="scss">
+@use "../mixins" as *;
+
+.dashboard-card {
+  @include grid($center: true);
+
+  @include pa(1.2%);
+  @include size(150px);
+  @include clr-bg(primary);
+  @include clr-txt(dark);
+  @include no-underline;
+  @include br-lg;
+  @include float(2);
+
+  h2 {
+    @include fs-lg;
+    @include fw-bold;
+    @include uppercase;
+  }
+
+  svg {
+    @include size(80%);
+  }
+}
+

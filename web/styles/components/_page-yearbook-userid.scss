@@ -1,0 +1,36 @@
+// pages/yearbook/[userId].vue <style scoped lang="scss">
+@use "../mixins" as *;
+
+.user {
+  @include pb(40px);
+
+  &__image {
+    @include float(2);
+    @include mx(auto);
+    @include w(70%);
+    @include w(max 350px);
+  }
+
+  &__name,
+  &__nickname {
+    @include center-text;
+  }
+
+  &__name,
+  &__nickname {
+    @include capitalize;
+  }
+
+  &__name,
+  &__nickname,
+  &__nav,
+  &__social-media {
+    @include mt(25px);
+  }
+
+  &__nickname {
+    @include fs-3xl;
+    @include clr-txt(fade);
+  }
+}
+

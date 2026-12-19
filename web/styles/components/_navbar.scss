@@ -1,0 +1,149 @@
+// components/Navbar/index.vue <style scoped lang="scss">
+@use "../mixins" as *;
+
+.navbar {
+  z-index: 1000;
+  @include pos-s(top 0);
+  @include w(100%);
+  @include py(20px);
+
+  .head {
+    @include pos-r;
+    @include br-lg;
+    @include pa(10px 15px);
+    @include flex($center-v: true);
+
+    @include clr-bg(primary, 0.5);
+    backdrop-filter: blur(8px);
+
+    .logo-link {
+      @include h(30px);
+      @include flex;
+      @include remove-android-highlight;
+    }
+
+    .burger-button {
+      @include center-v;
+      right: 20px;
+    }
+
+    @include lt-tablet {
+      justify-content: flex-start;
+      @include px(35px);
+
+      .burger-button {
+        @include remove;
+      }
+    }
+  }
+
+  .body {
+    @include pos-a;
+    @include w(calc(100% - 20px));
+    @include br-lg;
+    @include mt(15px);
+    @include pa(20px);
+
+    @include clr-bg(primary, 0.5);
+    backdrop-filter: blur(8px);
+
+    ul {
+      list-style: none;
+      text-align: center;
+
+      @include grid($gap: 5px);
+
+      li {
+        @include pa(5px);
+
+        a,
+        button {
+          @include clr-txt(dark);
+          @include fw-black;
+          @include fs-lg;
+          @include no-underline;
+        }
+      }
+    }
+
+    @include lt-tablet {
+      @include center-v;
+      right: 35px;
+
+      @include w(fit-content);
+      @include mt(0);
+      @include pa(0);
+
+      @include clr-bg(none);
+      backdrop-filter: unset;
+
+      ul {
+        display: flex;
+
+        .links-block {
+          display: flex;
+          gap: 10px;
+
+          &:last-child {
+            @include ml(25px);
+          }
+
+          li {
+            a,
+            button {
+              @include fs-sm;
+              @include fw-extrabold;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.nav-overlay {
+  z-index: 999;
+  @include clr-bg(primary, 0.2);
+  @include size(100% 100vh);
+  @include pos-f(top 0 left 0);
+
+  backdrop-filter: blur(8px);
+}
+
+
+// Go port: Vue rendered one logo link per screen size, and the menu/overlay with v-if.
+.navbar {
+  .head .logo-link--wide {
+    display: none;
+  }
+  .body {
+    display: none;
+  }
+  &.is-open .body {
+    display: block;
+  }
+  @include lt-tablet {
+    .head .logo-link--wide {
+      @include flex;
+    }
+    .head .logo-link--narrow {
+      display: none;
+    }
+    .body {
+      display: block;
+    }
+    .nav-line {
+      display: none;
+    }
+  }
+}
+
+.nav-overlay {
+  display: none;
+  &.is-open {
+    display: block;
+  }
+  @include lt-tablet {
+    display: none !important;
+  }
+}
