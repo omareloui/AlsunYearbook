@@ -1,32 +1,46 @@
-// components/Dashboard/Roles.vue <style scoped lang="scss">
+// components/Dashboard/Roles.vue, rojo y gualda (calm): two chips, authority and university role.
 @use "../mixins" as *;
 
 .roles {
-  @include flex($center: true, $gap: 20px, $wrap: true, $center-v: true);
-  @include ma(30px auto 40px);
-  @include w(fit-content);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 
   &__role {
-    @include flex($gap: 8px);
+    display: flex;
     align-items: center;
+    gap: 10px;
+    padding: 5px 14px 5px 5px;
+    color: var(--clr-ink);
+    background-color: var(--clr-gualda-soft);
+    border: 3px solid var(--clr-ink);
+
+    &--authority {
+      color: var(--clr-gualda);
+      background-color: var(--clr-ink);
+
+      .icon {
+        background-color: var(--clr-gualda);
+      }
+    }
 
     .icon {
-      @include pos-r;
-      @include clr-bg(primary);
-      @include br-lg;
-      @include size(40px);
-      @include pa(7px);
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      padding: 5px;
+      background-color: #fff;
+      border: 2px solid var(--clr-ink);
 
       svg {
-        @include center;
-        @include size(100%);
+        width: 100%;
+        height: 100%;
       }
     }
 
     .text {
-      @include fw-semibold;
-      @include fs-xl;
+      @include poster-label(0.8rem);
     }
   }
 }
-

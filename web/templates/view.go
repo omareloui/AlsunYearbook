@@ -153,3 +153,16 @@ func cardsByDay[T any](items []T, at func(T) time.Time, card func(T) templ.Compo
 	}
 	return out
 }
+
+// longDate is a day like "5 Jun 2022".
+func longDate(t time.Time) string { return t.In(Location).Format("2 Jan 2006") }
+
+// actionKind is a dashboard log entry's kind from its first word ("Add …", "Reset …").
+func actionKind(text string) string {
+	verb, _, _ := strings.Cut(text, " ")
+	switch v := strings.ToLower(verb); v {
+	case "add", "edit", "show", "hide", "reset":
+		return v
+	}
+	return "other"
+}

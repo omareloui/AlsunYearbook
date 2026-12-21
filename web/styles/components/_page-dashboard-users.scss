@@ -1,26 +1,50 @@
-// pages/dashboard/users/index.vue <style scoped lang="scss">
+// pages/dashboard/users/index.vue, rojo y gualda (calm): a toolbar over a dense list of rows.
 @use "../mixins" as *;
 
 .users-dashboard {
-  &__search {
-    @include mx(auto);
-    @include w(280px);
-    @include w(max 100%);
+  &__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
   }
 
-  &__heading {
-    @include center-text;
+  &__search {
+    flex: 1 1 240px;
+    width: auto;
+    box-shadow: 3px 3px 0 var(--clr-gualda);
+
+    &:focus {
+      box-shadow: 3px 3px 0 var(--clr-rojo);
+    }
   }
 
   &__add-user-link {
-    @include mt(20px);
-    @include mx(auto);
-    @include clr-txt(dark);
+    flex: none;
+    @include poster-heading(1.05rem, 1.2);
+    text-decoration: none;
+    box-shadow: 3px 3px 0 var(--clr-ink);
+
+    span {
+      font: inherit;
+    }
+
+    svg {
+      width: 28px;
+      height: 28px;
+    }
   }
 
   &__cards {
-    @include py(25px);
-    @include grid($gap: 20px, $center: true, $columns: 1fr);
+    display: grid;
+    gap: 12px;
+    padding: 24px 0 50px;
+  }
+
+  &__empty {
+    padding: 30px 0;
+    text-align: center;
+    @include poster-label(0.85rem);
+    color: color-mix(in srgb, var(--clr-ink) 65%, transparent);
   }
 }
-

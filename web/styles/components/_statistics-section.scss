@@ -1,20 +1,67 @@
-// components/Statistics/Section.vue <style scoped lang="scss">
+// components/Statistics/Section.vue, rojo y gualda (calm): a card with a big Anton number.
 @use "../mixins" as *;
 
 .statistics-section {
-  &__title,
-  &__subtitle {
-    @include center-text;
+  padding: 18px 16px 22px;
+  color: var(--clr-ink);
+  background-color: var(--clr-background-secondary);
+  @include poster-panel(var(--clr-gualda), 3px);
+
+  @include lt-mobile {
+    padding: 20px 24px 26px;
+  }
+
+  &__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 6px 16px;
+    padding-bottom: 8px;
+    border-bottom: 3px solid var(--clr-ink);
   }
 
   &__title {
-    @include fs-3xl;
+    @include poster-heading(clamp(1.5rem, 5vw, 2rem), 1.05);
+    color: var(--clr-ink);
+  }
+
+  &__count {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  &__number {
+    @include poster-heading(clamp(2.4rem, 9vw, 3.4rem), 0.95);
+    color: var(--clr-rojo);
+    @include fix-numbers;
+  }
+
+  &__unit {
+    @include poster-label(0.72rem);
   }
 
   &__subtitle {
-    @include fs-sm;
-    @include clr-txt(fade);
-    @include mb(20px);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  &__fact {
+    padding: 4px 10px;
+    @include poster-label(0.7rem);
+    color: var(--clr-ink);
+    background-color: var(--clr-gualda-soft);
+    border: 2px solid var(--clr-ink);
+
+    b {
+      font: inherit;
+      font-family: var(--ff-display);
+      font-weight: 400;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+    }
   }
 }
-

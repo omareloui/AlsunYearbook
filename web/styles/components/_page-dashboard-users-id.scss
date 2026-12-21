@@ -1,48 +1,111 @@
-// pages/dashboard/users/[id]/index.vue <style scoped lang="scss">
+// pages/dashboard/users/[id]/index.vue, rojo y gualda (calm): profile card | roles, activity
+// and actions panels. One column on phones.
 @use "../mixins" as *;
 
 .user {
-  @include pb(40px);
+  padding-bottom: 50px;
 
-  &__image {
-    @include float(2);
-    @include mx(auto);
-    @include w(70%);
-    @include w(max 350px);
+  &__grid {
+    display: grid;
+    gap: 22px;
+    align-items: start;
+
+    @include lt-tablet {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: 28px;
+    }
   }
 
-  &__name {
-    @include mt(25px);
-    @include center-text;
+  &__profile,
+  &__panel {
+    padding: 18px;
+    color: var(--clr-ink);
+    background-color: var(--clr-background-secondary);
+    @include poster-panel(var(--clr-gualda), 3px);
+  }
+
+  &__profile {
+    display: grid;
+    gap: 14px;
+    justify-items: center;
+    text-align: center;
+  }
+
+  &__image {
+    width: 100%;
+    max-width: 340px;
+    border: 3px solid var(--clr-ink);
+    background-color: var(--clr-gualda-soft);
   }
 
   &__username-gender {
-    @include flex($center-v: true, $gap: 5px);
+    display: flex;
     align-items: center;
-
-    @include mt(10px);
-    @include mb(12px);
-
-    @include clr-txt(fade);
+    justify-content: center;
+    gap: 6px;
 
     .gender {
-      @include pos-r;
-      @include size(18px);
+      display: block;
+      width: 18px;
+      height: 18px;
 
       svg {
-        @include center;
-        @include size(100%);
+        width: 100%;
+        height: 100%;
       }
     }
+
     .username {
-      @include fs-lg;
+      font-family: var(--ff-main);
+      font-weight: 800;
+      font-size: 1.05rem;
+      line-height: 1.3;
+      color: var(--clr-ink);
+
+      &--not-registered {
+        color: var(--clr-rojo);
+      }
     }
   }
 
   &__id {
-    @include clr-txt(fade);
-    @include center-text;
-    @include fs-xs;
+    @include poster-label(0.66rem);
+    color: color-mix(in srgb, var(--clr-ink) 60%, transparent);
+    @include fix-numbers;
+    overflow-wrap: anywhere;
+  }
+
+  // The quote and job sit inside the card: calm, full width.
+  &__profile .quote-container {
+    width: 100%;
+    margin: 8px 0 4px;
+    padding: 18px 18px 16px;
+    box-shadow: 3px 3px 0 var(--clr-rojo);
+  }
+
+  &__profile .quote-mark {
+    background-color: var(--clr-background-secondary);
+  }
+
+  &__profile .job {
+    margin: 0;
+    box-shadow: 3px 3px 0 var(--clr-ink);
+  }
+
+  &__side {
+    display: grid;
+    gap: 22px;
+  }
+
+  &__panel-title {
+    margin-bottom: 14px;
+    padding-bottom: 6px;
+    @include poster-heading(1.35rem, 1.1);
+    color: var(--clr-ink);
+    border-bottom: 3px solid var(--clr-ink);
+  }
+
+  &__nav {
+    margin-top: 40px;
   }
 }
-

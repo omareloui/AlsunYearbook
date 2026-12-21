@@ -119,14 +119,16 @@
   function initUserForm(root) {
     root.querySelectorAll("[data-user-form]").forEach(form => {
       const role = form.querySelector("select[name=role]");
-      const block = form.querySelector("[data-yearbook-only]");
+      const blocks = form.querySelectorAll("[data-yearbook-only]");
       const sync = () => {
         const on = IN_YEARBOOK.includes(role.value);
-        block.hidden = !on;
-        block.querySelectorAll("input, textarea, select").forEach(i => (i.disabled = !on));
+        blocks.forEach(block => {
+          block.hidden = !on;
+          block.querySelectorAll("input, textarea, select").forEach(i => (i.disabled = !on));
+        });
       };
       role?.addEventListener("change", sync);
-      if (role && block) sync();
+      if (role && blocks.length) sync();
 
       const wrap = form.querySelector("[data-image-input]");
       if (!wrap) return;

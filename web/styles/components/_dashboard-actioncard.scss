@@ -1,56 +1,130 @@
-// components/Dashboard/ActionCard.vue <style scoped lang="scss">
+// components/Dashboard/ActionCard.vue, rojo y gualda (calm): a log card hanging off the
+// timeline rule by a dot coloured by kind (add, edit, show, hide, reset).
 @use "../mixins" as *;
 
 .action {
-  @include clr-bg(secondary);
-  @include pa(15px 20px);
-  @include br-lg;
+  --kind: var(--clr-gualda-soft);
+  --kind-text: var(--clr-ink);
 
-  @include grid($gap: 3px);
+  position: relative;
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  color: var(--clr-ink);
+  background-color: var(--clr-background-secondary);
+  @include poster-panel(var(--clr-gualda), 3px);
 
-  grid-template-areas: "body body" "signature time";
-
-  &--has-affected {
-    grid-template-areas: "affected affected" "body body" "signature time";
+  &--add {
+    --kind: var(--clr-gualda);
+  }
+  &--edit {
+    --kind: #fff;
+  }
+  &--show {
+    --kind: var(--clr-gualda-soft);
+  }
+  &--hide {
+    --kind: var(--clr-ink);
+    --kind-text: var(--clr-paper);
+  }
+  &--reset {
+    --kind: var(--clr-rojo);
+    --kind-text: var(--clr-paper);
   }
 
-  &__signature a,
-  &__time {
-    @include clr-txt(fade, 0.8);
+  // Sits on the day's rule: 26px padding + 3px border to the left of the card.
+  &__dot {
+    position: absolute;
+    top: 14px;
+    left: -43px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background-color: var(--kind);
+    border: 3px solid var(--clr-ink);
   }
 
-  &__body {
-    grid-area: body;
-    @include break-word;
-    @include mb(10px);
+  &__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+  }
 
-    ul {
-      @include mt(5px);
-      @include ml(30px);
-    }
+  &__kind {
+    padding: 2px 8px;
+    @include poster-label(0.64rem);
+    color: var(--kind-text);
+    background-color: var(--kind);
+    border: 2px solid var(--clr-ink);
   }
 
   &__affected {
-    grid-area: affected;
+    @include poster-heading(1.2rem, 1.1);
+    color: var(--clr-ink);
+    text-decoration: none;
+    overflow-wrap: anywhere;
 
-    a {
-      @include clr-txt;
-      @include no-underline;
-      @include fs-2xl;
-      @include fw-bold;
+    &:hover,
+    &:focus-visible {
+      color: var(--clr-rojo);
+      text-decoration: underline;
     }
   }
 
-  &__signature {
-    grid-area: signature;
-    a {
-      @include no-underline;
+  &__body {
+    font-family: var(--ff-main);
+    font-weight: 600;
+    font-size: 0.95rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+
+    ul {
+      display: grid;
+      gap: 4px;
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+
+    li {
+      font: inherit;
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
+    b {
+      font: inherit;
+      font-weight: 800;
     }
   }
+
+  &__foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 12px;
+    padding-top: 6px;
+    border-top: 2px dashed color-mix(in srgb, var(--clr-ink) 30%, transparent);
+  }
+
+  &__signature,
   &__time {
-    grid-area: time;
-    justify-self: end;
+    @include poster-label(0.68rem);
+    color: color-mix(in srgb, var(--clr-ink) 70%, transparent);
+  }
+
+  &__signature a {
+    font: inherit;
+    color: var(--clr-rojo);
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+    }
+  }
+
+  &__time {
     @include fix-numbers;
   }
 }
-

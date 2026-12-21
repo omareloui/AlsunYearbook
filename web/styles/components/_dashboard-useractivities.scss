@@ -1,43 +1,50 @@
-// components/Dashboard/UserActivities.vue <style scoped lang="scss">
+// components/Dashboard/UserActivities.vue, rojo y gualda (calm): a small table of facts.
 @use "../mixins" as *;
 
 .activities {
-  @include grid($gap: 20px, $columns: repeat(2, auto));
-  @include w(fit-content);
-  @include mx(auto);
-
-  .section {
-    @include grid($center: true, $gap: 8px, $columns: repeat(2, auto));
-  }
+  width: 100%;
+  border-collapse: collapse;
 
   .activity {
-    @include clr-bg(secondary);
-    @include pa(10px);
-    @include size(70px);
-    @include br-lg;
-    @include grid($rows: 1fr auto, $center: true, $gap: 5px);
+    border-bottom: 2px dashed color-mix(in srgb, var(--clr-ink) 35%, transparent);
 
-    @include lt-mobile {
-      @include size(100px);
+    &:last-child {
+      border-bottom: none;
     }
+  }
 
-    &__icon {
-      @include size(30px);
+  th,
+  td {
+    padding: 9px 0;
+    vertical-align: middle;
+  }
 
-      @include lt-mobile {
-        @include size(50px);
-      }
-    }
+  th {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+  }
 
-    &__counter {
-      @include fix-numbers;
-      @include fs-sm;
-      @include fw-bold;
+  .activity__icon {
+    flex: none;
+    width: 24px;
+    height: 24px;
+  }
 
-      @include lt-mobile {
-        @include fs-base;
-      }
+  .activity__name {
+    @include poster-label(0.74rem);
+    color: var(--clr-ink);
+  }
+
+  .activity__value {
+    text-align: right;
+    @include poster-heading(1.5rem, 1);
+    color: var(--clr-ink);
+    @include fix-numbers;
+
+    &--date {
+      font-size: 1.05rem;
     }
   }
 }
-

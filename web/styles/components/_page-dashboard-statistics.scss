@@ -1,8 +1,8 @@
-// pages/dashboard/statistics/index.vue <style scoped lang="scss">
+// pages/dashboard/statistics/index.vue, rojo y gualda (calm): a stack of section cards.
 @use "../mixins" as *;
 
-.heading {
-  @include center-text;
-  @include mb(20px);
+.statistics {
+  display: grid;
+  gap: 28px;
+  padding-bottom: 50px;
 }
-

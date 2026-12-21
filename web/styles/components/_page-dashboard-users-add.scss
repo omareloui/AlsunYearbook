@@ -1,19 +1,2 @@
-// pages/dashboard/users/add.vue <style scoped lang="scss">
+// pages/dashboard/users/add.vue, rojo y gualda: PageHeading (calm) over the user form.
 @use "../mixins" as *;
-
-.heading {
-  @include center-text;
-}
-
-form {
-  --line-margin: 20px;
-
-  @include mt(20px);
-  @include mb(40px);
-
-  h2 {
-    @include center-text;
-    @include fs-4xl;
-  }
-}
-

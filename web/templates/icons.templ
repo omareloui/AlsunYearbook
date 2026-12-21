@@ -361,3 +361,35 @@ templ IconMeUsers(cls string) {
 		<circle cx="20" cy="22" r="9.5" fill="var(--clr-paper)"></circle>
 	</svg>
 }
+
+// IconMeStatistics is a bar chart on a paper card, red and gold bars (statistics).
+templ IconMeStatistics(cls string) {
+	<svg class={ cls } viewBox="0 0 64 64" fill="none" stroke="var(--clr-ink)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+		<rect x="5" y="6" width="54" height="52" rx="1.5" fill="var(--clr-paper)"></rect>
+		<rect x="13" y="30" width="9" height="20" fill="var(--clr-gualda)"></rect>
+		<rect x="27.5" y="15" width="9" height="35" fill="var(--clr-rojo)"></rect>
+		<rect x="42" y="23" width="9" height="27" fill="var(--clr-gualda)"></rect>
+		<path d="M10 50h44"></path>
+	</svg>
+}
+
+// IconMeActions is a clipboard log with a gold clip and a red tick (actions).
+templ IconMeActions(cls string) {
+	<svg class={ cls } viewBox="0 0 64 64" fill="none" stroke="var(--clr-ink)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+		<rect x="10" y="9" width="44" height="51" rx="1.5" fill="var(--clr-paper)"></rect>
+		<rect x="22" y="4" width="20" height="10" rx="1.5" fill="var(--clr-gualda)"></rect>
+		<path d="M28 26h18M28 37h18M28 48h12"></path>
+		<path d="M16.5 26l2.5 2.5 4-5M16.5 37l2.5 2.5 4-5" stroke="var(--clr-rojo)"></path>
+		<circle cx="19.5" cy="48" r="2.5" fill="var(--clr-ink)" stroke="none"></circle>
+	</svg>
+}
+
+// IconMeAddUser is a person in red with a gold plus badge (add a user).
+templ IconMeAddUser(cls string) {
+	<svg class={ cls } viewBox="0 0 64 64" fill="none" stroke="var(--clr-ink)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+		<path d="M4 58c0-12 7.5-20 18-20s18 8 18 20z" fill="var(--clr-rojo)"></path>
+		<circle cx="22" cy="20" r="11" fill="var(--clr-paper)"></circle>
+		<circle cx="48" cy="34" r="12" fill="var(--clr-gualda)"></circle>
+		<path d="M48 28v12M42 34h12"></path>
+	</svg>
+}

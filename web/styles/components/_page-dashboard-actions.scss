@@ -1,8 +1,19 @@
-// pages/dashboard/actions/index.vue <style scoped lang="scss">
+// pages/dashboard/actions/index.vue, rojo y gualda (calm): each day is a timeline, an ink
+// rule down the left with a dot per action.
 @use "../mixins" as *;
 
-.heading {
-  @include center-text;
-  @include mb(20px);
-}
+.preview-with-day {
+  max-width: 760px;
 
+  .day__date {
+    margin-left: 0;
+    font-size: 0.9rem;
+  }
+
+  .day__elements {
+    gap: 16px;
+    margin-left: 9px;
+    padding: 4px 0 4px 26px;
+    border-left: 3px solid var(--clr-ink);
+  }
+}

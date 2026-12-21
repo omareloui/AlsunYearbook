@@ -1,10 +1,2 @@
-// pages/dashboard/users/[id]/edit.vue <style scoped lang="scss">
+// pages/dashboard/users/[id]/edit.vue, rojo y gualda: PageHeading (calm) over the user form.
 @use "../mixins" as *;
-
-.edit-user {
-  &__heading {
-    @include mb(25px);
-    @include center-text;
-  }
-}
-

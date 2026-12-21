@@ -1,16 +1,14 @@
-// pages/dashboard/index.vue <style scoped lang="scss">
+// pages/dashboard/index.vue, rojo y gualda (calm): PageHeading over three gold tiles.
 @use "../mixins" as *;
 
-.heading {
-  @include center-text;
-}
-
 section.dashboard-cards {
-  @include mt(20px);
-  @include w(fit-content);
-  @include mx(auto);
-  @include flex($gap: 30px, $wrap: true);
-  justify-content: center;
-  align-items: center;
-}
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 14px;
 
+  @include lt-mobile {
+    gap: 22px;
+  }
+  max-width: 620px;
+  margin: 10px auto 60px;
+}

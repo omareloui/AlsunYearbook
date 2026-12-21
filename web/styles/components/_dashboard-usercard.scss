@@ -1,52 +1,148 @@
-// components/Dashboard/UserCard.vue <style scoped lang="scss">
+// components/Dashboard/UserCard.vue, rojo y gualda (calm): a dense row: thumbnail, name,
+// username, role chips and square icon buttons on the right.
 @use "../mixins" as *;
 
 .card {
-  @include clr-bg(secondary);
-  @include br-lg;
-  @include pa(10px);
-  @include w(100%);
-  @include grid($columns: 70px 1fr auto, $gap: 10px);
-  @include tran;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  grid-template-areas:
+    "image info actions"
+    "image chips chips";
+  align-items: center;
+  gap: 6px 12px;
+  width: 100%;
+  padding: 10px;
+  color: var(--clr-ink);
+  background-color: var(--clr-background-secondary);
+  @include poster-panel(var(--clr-gualda), 3px);
+
+  @include lt-tablet {
+    grid-template-columns: 64px minmax(0, 1fr) auto auto;
+    grid-template-areas: "image info chips actions";
+    gap: 16px;
+  }
+
+  &--hidden {
+    background-color: color-mix(in srgb, var(--clr-paper) 55%, #fff);
+    box-shadow: 3px 3px 0 color-mix(in srgb, var(--clr-ink) 25%, transparent);
+
+    .card__image {
+      filter: grayscale(1);
+      opacity: 0.75;
+    }
+  }
+
+  &__image {
+    grid-area: image;
+    align-self: start;
+    border: 2px solid var(--clr-ink);
+    background-color: var(--clr-gualda-soft);
+  }
 
   &__info {
-    overflow: hidden;
-
-    > :not(:first-child) {
-      @include mb(5px);
-    }
+    grid-area: info;
+    display: grid;
+    gap: 2px;
+    min-width: 0;
 
     .full-name {
-      @include fw-bold;
-      @include fs-2xl;
-      @include clr-txt;
-      @include no-underline;
-    }
-    .username {
-      @include fw-semibold;
+      @include poster-heading(1.2rem, 1.1);
+      color: var(--clr-ink);
+      text-decoration: none;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
 
-      &--not-registered {
-        @include clr-txt(error);
+      &:hover,
+      &:focus-visible {
+        color: var(--clr-rojo);
+        text-decoration: underline;
+        text-decoration-thickness: 2px;
       }
     }
 
-    .role {
-      @include fs-sm;
-      @include clr-txt(fade);
+    .username {
+      font-family: var(--ff-main);
+      font-weight: 700;
+      font-size: 0.9rem;
+      line-height: 1.3;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: color-mix(in srgb, var(--clr-ink) 70%, transparent);
+
+      &--not-registered {
+        color: var(--clr-rojo);
+      }
+    }
+  }
+
+  &__chips {
+    grid-area: chips;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+
+    @include lt-tablet {
+      justify-content: flex-end;
+    }
+
+    .chip {
+      padding: 3px 8px;
+      @include poster-label(0.66rem);
+      color: var(--clr-ink);
+      background-color: #fff;
+      border: 2px solid var(--clr-ink);
+      white-space: nowrap;
+
+      &--authority {
+        color: var(--clr-gualda);
+        background-color: var(--clr-ink);
+      }
+
+      &--role {
+        background-color: var(--clr-gualda-soft);
+      }
+
+      &--hidden {
+        color: var(--clr-paper);
+        background-color: var(--clr-rojo);
+      }
     }
   }
 
   &__actions {
-    @include h(max 80px);
-    @include flex($invert-dir: true, $gap: 8px, $center: true);
+    grid-area: actions;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+
+    @include lt-tablet {
+      min-width: 84px; // two buttons, so the chips line up when one is missing
+    }
 
     .action {
-      @include clr-bg(primary);
-      @include brdr(none);
-      @include size(35px);
-      @include pa(5px);
-      @include br-md;
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      padding: 6px;
+      background-color: var(--clr-gualda);
+      @include poster-panel(var(--clr-ink), 3px, 2px);
+      @include poster-press(var(--clr-ink), 3px);
+
+      &--reset {
+        background-color: #fff;
+      }
+
+      svg {
+        width: 100%;
+        height: 100%;
+      }
+    }
+
+    .action__label {
+      @include remove;
     }
   }
 }
-

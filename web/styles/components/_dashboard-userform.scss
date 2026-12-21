@@ -1,24 +1,51 @@
-// components/Dashboard/UserForm.vue <style scoped lang="scss">
+// components/Dashboard/UserForm.vue, rojo y gualda (calm): each group of fields is its own
+// card (the form itself drops form-base's card).
 @use "../mixins" as *;
 
-.heading {
-  @include center-text;
-}
+form[data-user-form] {
+  gap: 22px;
+  max-width: 680px;
+  margin-bottom: 50px;
+  padding: 0;
+  background: none;
+  border: none;
+  box-shadow: none;
 
-form {
-  --line-margin: 20px;
-
-  @include mt(20px);
-  @include mb(40px);
-
-  h2 {
-    @include center-text;
-    @include fs-4xl;
+  .submit {
+    justify-self: stretch;
+    margin-top: 4px;
   }
 }
 
+.section {
+  min-width: 0;
+  margin: 0;
+  padding: 16px 16px 20px;
+  background-color: var(--clr-background-secondary);
+  @include poster-panel(var(--clr-gualda), 3px);
 
-// Go port: the yearbook-only fields keep the form's gap between them.
+  @include lt-mobile {
+    padding: 18px 24px 24px;
+  }
+
+  &__title {
+    float: left; // keeps the legend inside the card's border box
+    width: 100%;
+    margin-bottom: 16px;
+    padding-bottom: 6px;
+    @include poster-heading(1.35rem, 1.1);
+    color: var(--clr-ink);
+    border-bottom: 3px solid var(--clr-ink);
+  }
+
+  &__fields {
+    clear: both;
+    display: grid;
+    gap: 18px;
+  }
+}
+
+// The yearbook-only blocks keep the gaps (app.js hides them for visitors and specials).
 [data-yearbook-only]:not([hidden]) {
   display: grid;
   gap: 18px;

@@ -1,15 +1,41 @@
-// components/Dashboard/Actions.vue <style scoped lang="scss">
+// components/Dashboard/Actions.vue, rojo y gualda (calm): labelled ticket buttons.
 @use "../mixins" as *;
 
 .actions {
-  @include flex($gap: 40px, $center-v: true);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 
   .action {
-    @include clr-bg(primary);
-    @include brdr(none);
-    @include size(60px);
-    @include pa(10px);
-    @include br-lg;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px 7px 8px;
+    text-decoration: none;
+    color: var(--clr-ink);
+    background-color: var(--clr-gualda);
+    @include poster-panel(var(--clr-ink), 3px);
+    @include poster-press(var(--clr-ink), 3px);
+    cursor: pointer;
+    @include remove-android-highlight;
+
+    &--reset {
+      background-color: #fff;
+    }
+
+    &--edit {
+      color: var(--clr-gualda);
+      background-color: var(--clr-rojo);
+    }
+  }
+
+  .action__icon {
+    flex: none;
+    width: 28px;
+    height: 28px;
+  }
+
+  .action__label {
+    @include poster-heading(1rem, 1.2);
   }
 }
-

@@ -2,6 +2,9 @@
 // Every element that sets text must set its own font and line height: base/index.scss
 // resets them on `*`, so nothing is inherited.
 
+@use "./media-queries" as mq;
+@use "./text" as t;
+
 // A panel or card: ink border, square corners, hard offset shadow.
 @mixin poster-panel($shadow: var(--clr-gualda), $offset: 5px, $border: 3px) {
   border: $border solid var(--clr-ink);
@@ -152,4 +155,102 @@
   color: var(--clr-ink);
   background-color: var(--clr-gualda);
   box-shadow: 4px 4px 0 var(--clr-ink);
+}
+
+// The statistics' ranked top-10 lists (close friends and messages), side by side from tablets.
+@mixin top-lists {
+  display: grid;
+  gap: 20px;
+  margin-top: 20px;
+
+  @include mq.lt-tablet {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .top-role {
+    min-width: 0;
+    padding: 14px 14px 10px;
+    background-color: #fff;
+    border: 3px solid var(--clr-ink);
+  }
+
+  .top-role__title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+    padding-bottom: 8px;
+    border-bottom: 3px solid var(--clr-ink);
+  }
+
+  .top-role__icon {
+    display: block;
+    flex: none;
+    width: 32px;
+    height: 32px;
+
+    svg {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  .top-role__title-text {
+    @include poster-heading(1.2rem, 1.1);
+    color: var(--clr-ink);
+  }
+
+  .top-role__users {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: rank;
+  }
+
+  .user {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 8px;
+    padding: 7px 0;
+    counter-increment: rank;
+    border-bottom: 2px dashed color-mix(in srgb, var(--clr-ink) 30%, transparent);
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    &::before {
+      content: counter(rank, decimal-leading-zero);
+      @include poster-heading(0.95rem, 1.2);
+      color: var(--clr-rojo);
+    }
+
+    &:first-child::before {
+      color: var(--clr-ink);
+      background-color: var(--clr-gualda);
+      text-align: center;
+    }
+  }
+
+  .user__name {
+    font-family: var(--ff-main);
+    font-weight: 700;
+    font-size: 0.95rem;
+    line-height: 1.3;
+    color: var(--clr-ink);
+    overflow-wrap: anywhere;
+  }
+
+  .user__count {
+    @include poster-heading(1.05rem, 1.2);
+    color: var(--clr-ink);
+    white-space: nowrap;
+    @include t.fix-numbers;
+  }
+
+  .user__unit {
+    @include poster-label(0.62rem);
+    color: color-mix(in srgb, var(--clr-ink) 65%, transparent);
+  }
 }
