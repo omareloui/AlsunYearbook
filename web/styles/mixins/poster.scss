@@ -49,16 +49,6 @@
   }
 }
 
-// The red/gold/red flag stripe.
-@mixin flag-stripe($direction: 90deg) {
-  background-image: linear-gradient(
-    $direction,
-    var(--clr-rojo) 0 25%,
-    var(--clr-gualda) 25% 75%,
-    var(--clr-rojo) 75%
-  );
-}
-
 // Form controls (text, textarea, select): ink border, gold shadow that turns red on focus.
 @mixin poster-field {
   display: block;

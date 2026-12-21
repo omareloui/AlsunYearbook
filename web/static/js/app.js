@@ -52,9 +52,6 @@
     } else {
       img.classList.remove("image--hidden");
     }
-    box.querySelector(".fade-overlay--hidden")?.classList.remove("fade-overlay--hidden");
-    box.querySelectorAll(".text__line--hidden").forEach(l => l.classList.remove("text__line--hidden"));
-    box.querySelectorAll(".text__loading-line").forEach(l => l.remove());
     box.querySelectorAll("[data-shown-class]").forEach(l => l.classList.add(l.dataset.shownClass));
     box.closest("[data-loading-root]")?.querySelectorAll(".yearbook-patch--loading")
       .forEach(p => p.classList.remove("yearbook-patch--loading"));

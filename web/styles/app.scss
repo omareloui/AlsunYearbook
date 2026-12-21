@@ -24,7 +24,6 @@
 @scope (.s-form-base) { @include meta.load-css("components/form-base"); }
 @scope (.s-image-base) { @include meta.load-css("components/image-base"); }
 @scope (.s-image-landingpage) { @include meta.load-css("components/image-landingpage"); }
-@scope (.s-image-withoverlay) { @include meta.load-css("components/image-withoverlay"); }
 @scope (.s-input-base) { @include meta.load-css("components/input-base"); }
 @scope (.s-input-checkbox) { @include meta.load-css("components/input-checkbox"); }
 @scope (.s-input-image) { @include meta.load-css("components/input-image"); }
@@ -45,7 +44,6 @@
 @scope (.s-notify) { @include meta.load-css("components/notify"); }
 @scope (.s-preview-withdaygroups) { @include meta.load-css("components/preview-withdaygroups"); }
 @scope (.s-previewmarkdown) { @include meta.load-css("components/previewmarkdown"); }
-@scope (.s-spinner) { @include meta.load-css("components/spinner"); }
 @scope (.s-statistics-previewclosefriends) { @include meta.load-css("components/statistics-previewclosefriends"); }
 @scope (.s-statistics-previewmessages) { @include meta.load-css("components/statistics-previewmessages"); }
 @scope (.s-statistics-previewusers) { @include meta.load-css("components/statistics-previewusers"); }

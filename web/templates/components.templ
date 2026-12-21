@@ -98,30 +98,6 @@ templ Image(o ImageOpts) {
 	</div>
 }
 
-// ImageWithOverlay shows two lines of text over the bottom of the image.
-templ ImageWithOverlay(o ImageOpts, lineOne, lineTwo string) {
-	@Image(ImageOpts{Class: classes("s-image-withoverlay image", o.Class), Src: o.Src, Alt: o.Alt,
-		BorderRadius: o.BorderRadius, Square: o.Square}) {
-		<div class="fade-overlay fade-overlay--hidden"></div>
-		if lineOne != "" || lineTwo != "" {
-			<div class="text">
-				if lineOne != "" {
-					<div class="text__line text__line-1 text__line--hidden">{ lineOne }</div>
-				}
-				if lineTwo != "" {
-					<div class="text__line text__line-2 text__line--hidden">{ lineTwo }</div>
-				}
-				if lineOne != "" {
-					<div class="text__loading-line text__loading-line--1"></div>
-				}
-				if lineTwo != "" {
-					<div class="text__loading-line text__loading-line--2"></div>
-				}
-			</div>
-		}
-	}
-}
-
 // Form is FormBase; the submit button's content comes from submit.
 templ Form(cls string, attrs templ.Attributes, submit templ.Component) {
 	<form class={ "s-form-base", cls } { attrs... }>
