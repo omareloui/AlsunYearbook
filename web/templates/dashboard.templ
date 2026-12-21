@@ -67,6 +67,13 @@ templ UserCard(u store.User) {
 		<div class="card__info">
 			<a class="full-name" href={ templ.SafeURL(dashUserURL(u)) }>{ fullName(u) }</a>
 			<div class={ "username", when(u.Username == "", "username--not-registered") }>{ username(u) }</div>
+			if u.IsRegistered() {
+				<div class="last-active">
+					<span title={ fullTime(u.LastLoginAt) }>Last login { ago(u.LastLoginAt, time.Now()) }</span>
+					{ "·" }
+					<span title={ fullTime(u.LastSeenAt) }>seen { ago(u.LastSeenAt, time.Now()) }</span>
+				</div>
+			}
 		</div>
 		<div class="card__chips">
 			<span class={ "chip", when(hasAuthority(u), "chip--authority") }>{ capitalize(u.AuthorityRole) }</span>
@@ -119,6 +126,8 @@ type DashUserData struct {
 	User       store.User
 	Activity   store.Activity
 	Prev, Next store.User
+	// Now is when the page is rendered (for the last login / last seen times).
+	Now time.Time
 }
 
 templ DashUserPage(p Page, d DashUserData) {
@@ -142,6 +151,10 @@ templ DashUserPage(p Page, d DashUserData) {
 						<span class={ "username", when(d.User.Username == "", "username--not-registered") }>{ username(d.User) }</span>
 					</div>
 					<div class="user__id">ID { d.User.ID }</div>
+					<div class="user__last-active">
+						<span title={ fullTime(d.User.LastLoginAt) }>Last login: { ago(d.User.LastLoginAt, d.Now) }</span>
+						<span title={ fullTime(d.User.LastSeenAt) }>Last seen: { ago(d.User.LastSeenAt, d.Now) }</span>
+					</div>
 					@dashSocialMedia(d.User)
 					if d.User.Quote != "" {
 						@QuoteBlock(d.User.Quote)

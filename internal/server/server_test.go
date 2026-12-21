@@ -10,6 +10,7 @@ import (
 	"net/url"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/omareloui/AlsunYearbook/internal/auth"
 	"github.com/omareloui/AlsunYearbook/internal/config"
@@ -272,5 +273,56 @@ func TestHealthAndServiceWorker(t *testing.T) {
 	}
 	if res, _ := e.get(e.client(), "/"); res.Header.Get("Cache-Control") != "no-store" {
 		t.Error("pages must be no-store")
+	}
+}
+
+func TestLastLoginAndSeen(t *testing.T) {
+	e := newEnv(t)
+	e.user("mod", "mod", "STUDENT", "MODERATOR")
+	e.user("student", "student", "STUDENT", "USER")
+	ctx := context.Background()
+
+	if u := mustUser(t, e, "student"); !u.LastLoginAt.IsZero() || !u.LastSeenAt.IsZero() {
+		t.Fatalf("times set before signing in: %v %v", u.LastLoginAt, u.LastSeenAt)
+	}
+	before := time.Now().Add(-time.Second)
+	student := e.signIn("student")
+	u := mustUser(t, e, "student")
+	if u.LastLoginAt.Before(before) || u.LastSeenAt.Before(before) {
+		t.Fatalf("sign in not recorded: %v %v", u.LastLoginAt, u.LastSeenAt)
+	}
+
+	// Seen is throttled: a fresh one isn't rewritten, a stale one is.
+	stale := time.Now().Add(-time.Hour).UTC().Truncate(time.Second)
+	if err := e.st.RecordSeen(ctx, u.ID, stale); err != nil {
+		t.Fatal(err)
+	}
+	e.get(student, "/yearbook")
+	if got := mustUser(t, e, "student"); got.LastSeenAt.Before(before) || !got.LastLoginAt.Equal(u.LastLoginAt) {
+		t.Errorf("stale last seen not refreshed (or login changed): %v %v", got.LastSeenAt, got.LastLoginAt)
+	}
+	recent := time.Now().Add(-time.Minute).UTC().Truncate(time.Second)
+	if err := e.st.RecordSeen(ctx, u.ID, recent); err != nil {
+		t.Fatal(err)
+	}
+	e.get(student, "/yearbook")
+	if got := mustUser(t, e, "student"); !got.LastSeenAt.Equal(recent) {
+		t.Errorf("last seen rewritten within %v: %v", auth.SeenEvery, got.LastSeenAt)
+	}
+
+	// Only the dashboard shows them.
+	for _, p := range []string{"/yearbook/student", "/yearbook", "/profile/edit", "/inbox"} {
+		if _, body := e.get(student, p); strings.Contains(body, "Last seen") || strings.Contains(body, "Last login") {
+			t.Errorf("%s shows the last login/seen", p)
+		}
+	}
+	mod := e.signIn("mod")
+	if _, body := e.get(mod, "/dashboard/users/student"); !strings.Contains(body, "Last login: ") ||
+		!strings.Contains(body, "Last seen: ") {
+		t.Error("the dashboard user page doesn't show the last login/seen")
+	}
+	if _, body := e.get(mod, "/dashboard/users"); !strings.Contains(body, "Last login just now") ||
+		!strings.Contains(body, "</span> · <span") || !strings.Contains(body, "seen just now") {
+		t.Error("the dashboard users list doesn't show the last login/seen")
 	}
 }

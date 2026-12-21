@@ -75,6 +75,7 @@ func (s *Server) signin(w http.ResponseWriter, r *http.Request) {
 		s.serverError(w, r, err)
 		return
 	}
+	s.auth.RecordLogin(r.Context(), u)
 	s.redirect(w, r, "/yearbook")
 }
 
@@ -153,6 +154,7 @@ func (s *Server) signup(w http.ResponseWriter, r *http.Request) {
 		s.serverError(w, r, err)
 		return
 	}
+	s.auth.RecordLogin(r.Context(), u)
 	s.redirect(w, r, "/yearbook")
 }
 

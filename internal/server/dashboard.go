@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"net/http"
 	"strings"
+	"time"
 
 	"github.com/omareloui/AlsunYearbook/internal/images"
 	"github.com/omareloui/AlsunYearbook/internal/perm"
@@ -42,7 +43,7 @@ func (s *Server) dashUser(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) dashUserData(ctx context.Context, u store.User) (templates.DashUserData, error) {
-	d := templates.DashUserData{User: u}
+	d := templates.DashUserData{User: u, Now: time.Now()}
 	all, err := s.store.ListUsers(ctx)
 	if err != nil {
 		return d, err

@@ -84,6 +84,40 @@ func username(u store.User) string {
 
 func clock(t time.Time) string { return t.In(Location).Format("3:04 pm") }
 
+// fullTime is e.g. "5 Jun. 2022, 3:04 pm", or "" for the zero time.
+func fullTime(t time.Time) string {
+	if t.IsZero() {
+		return ""
+	}
+	return dayKey(t) + ", " + clock(t)
+}
+
+// ago is how long before now t was, e.g. "3 hours ago" ("never" for the zero time). Past a
+// week it's the date.
+func ago(t, now time.Time) string {
+	if t.IsZero() {
+		return "never"
+	}
+	d := now.Sub(t)
+	plural := func(n int, unit string) string {
+		if n == 1 {
+			return "1 " + unit + " ago"
+		}
+		return fmt.Sprintf("%d %ss ago", n, unit)
+	}
+	switch {
+	case d < time.Minute:
+		return "just now"
+	case d < time.Hour:
+		return plural(int(d/time.Minute), "minute")
+	case d < 24*time.Hour:
+		return plural(int(d/time.Hour), "hour")
+	case d < 7*24*time.Hour:
+		return plural(int(d/(24*time.Hour)), "day")
+	}
+	return dayKey(t)
+}
+
 // dayKey is the old useGroupByDay key, e.g. "5 Jun. 2022".
 func dayKey(t time.Time) string {
 	t = t.In(Location)

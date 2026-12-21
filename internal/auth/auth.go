@@ -7,6 +7,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"errors"
+	"log/slog"
 	"net/http"
 	"time"
 
@@ -124,12 +125,36 @@ func (a *Auth) userFromToken(ctx context.Context, token string) (store.User, boo
 
 type ctxKey struct{}
 
+// SeenEvery throttles the last seen updates: a signed-in request writes last_seen_at only when
+// the stored one is older than this.
+const SeenEvery = 5 * time.Minute
+
+// RecordLogin stores a successful sign in (or sign up) of u.
+func (a *Auth) RecordLogin(ctx context.Context, u store.User) {
+	if err := a.store.RecordLogin(ctx, u.ID, time.Now()); err != nil {
+		slog.Error("record login", "user", u.ID, "err", err)
+	}
+}
+
+func (a *Auth) recordSeen(ctx context.Context, u *store.User) {
+	now := time.Now()
+	if now.Sub(u.LastSeenAt) < SeenEvery {
+		return
+	}
+	if err := a.store.RecordSeen(ctx, u.ID, now); err != nil {
+		slog.Error("record seen", "user", u.ID, "err", err)
+		return
+	}
+	u.LastSeenAt = now
+}
+
 // Middleware puts the signed-in user (loaded fresh from the database, so role changes apply
 // at once) in the request context. An invalid session cookie is cleared.
 func (a *Auth) Middleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if c, err := r.Cookie(config.SessionCookie); err == nil && c.Value != "" {
 			if u, ok := a.userFromToken(r.Context(), c.Value); ok {
+				a.recordSeen(r.Context(), &u)
 				r = r.WithContext(context.WithValue(r.Context(), ctxKey{}, &u))
 			} else {
 				a.SignOut(w)

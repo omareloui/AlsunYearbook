@@ -30,6 +30,10 @@ type User struct {
 	Thumbnail     string // file name in IMAGES_DIR
 	IsShown       bool
 	CreatedAt     time.Time
+	// LastLoginAt and LastSeenAt are zero when unknown (never signed in since tracking began).
+	// Dashboard only.
+	LastLoginAt time.Time
+	LastSeenAt  time.Time
 }
 
 // IsRegistered reports whether the user has signed up (has credentials).
@@ -39,18 +43,21 @@ const userColumns = `id, username, password_hash, first_name, second_name, third
 	gender, role, authority_role, fb, ig, twt, yt, current_job, quote, image, thumbnail,
 	is_shown, created_at`
 
+// selectUserColumns are userColumns plus the ones only the store itself writes.
+const selectUserColumns = userColumns + `, last_login_at, last_seen_at`
+
 type scanner interface{ Scan(dest ...any) error }
 
 func scanUser(sc scanner) (User, error) {
 	var (
 		u                                                  User
 		username, hash, third, nick, ig, twt, yt, job, quo sql.NullString
-		image, thumb                                       sql.NullString
+		image, thumb, lastLogin, lastSeen                  sql.NullString
 		created                                            string
 	)
 	err := sc.Scan(&u.ID, &username, &hash, &u.FirstName, &u.SecondName, &third, &nick,
 		&u.Gender, &u.Role, &u.AuthorityRole, &u.FB, &ig, &twt, &yt, &job, &quo, &image, &thumb,
-		&u.IsShown, &created)
+		&u.IsShown, &created, &lastLogin, &lastSeen)
 	if err != nil {
 		return u, err
 	}
@@ -58,11 +65,17 @@ func scanUser(sc scanner) (User, error) {
 	u.IG, u.TWT, u.YT, u.CurrentJob, u.Quote = ig.String, twt.String, yt.String, job.String, quo.String
 	u.Image, u.Thumbnail = image.String, thumb.String
 	u.CreatedAt = parseTime(created)
+	if lastLogin.Valid {
+		u.LastLoginAt = parseTime(lastLogin.String)
+	}
+	if lastSeen.Valid {
+		u.LastSeenAt = parseTime(lastSeen.String)
+	}
 	return u, nil
 }
 
 func (s *Store) queryUsers(ctx context.Context, q querier, where string, args ...any) ([]User, error) {
-	rows, err := q.QueryContext(ctx, "SELECT "+userColumns+" FROM users "+where, args...)
+	rows, err := q.QueryContext(ctx, "SELECT "+selectUserColumns+" FROM users "+where, args...)
 	if err != nil {
 		return nil, err
 	}
@@ -79,7 +92,7 @@ func (s *Store) queryUsers(ctx context.Context, q querier, where string, args ..
 }
 
 func (s *Store) queryUser(ctx context.Context, where string, args ...any) (User, error) {
-	u, err := scanUser(s.db.QueryRowContext(ctx, "SELECT "+userColumns+" FROM users "+where, args...))
+	u, err := scanUser(s.db.QueryRowContext(ctx, "SELECT "+selectUserColumns+" FROM users "+where, args...))
 	if errors.Is(err, sql.ErrNoRows) {
 		return u, ErrNotFound
 	}
@@ -259,5 +272,18 @@ func (s *Store) SetCredentials(ctx context.Context, id, username, hash string) e
 	if isUnique(err) {
 		return ErrConflict
 	}
+	return err
+}
+
+// RecordLogin sets the user's last login (and last seen) time.
+func (s *Store) RecordLogin(ctx context.Context, id string, at time.Time) error {
+	_, err := s.db.ExecContext(ctx,
+		"UPDATE users SET last_login_at = ?, last_seen_at = ? WHERE id = ?", formatTime(at), formatTime(at), id)
+	return err
+}
+
+// RecordSeen sets the user's last seen time.
+func (s *Store) RecordSeen(ctx context.Context, id string, at time.Time) error {
+	_, err := s.db.ExecContext(ctx, "UPDATE users SET last_seen_at = ? WHERE id = ?", formatTime(at), id)
 	return err
 }
