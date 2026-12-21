@@ -1,16 +1,31 @@
-// components/Yearbook/JobBlock.vue <style scoped lang="scss">
+// components/Yearbook/JobBlock.vue, rojo y gualda: a gold tag with a punched hole.
 @use "../mixins" as *;
 
 .job {
+  position: relative;
+  width: fit-content;
+  max-width: min(100%, 640px);
+  margin: 30px auto;
+  padding: 9px 18px 9px 36px;
+  @include poster-label(0.85rem);
+  letter-spacing: 0.08em;
+  text-align: center;
   word-break: break-word;
-  @include ma(30px auto);
-  @include center-text;
+  color: var(--clr-ink);
+  background-color: var(--clr-gualda);
+  @include poster-panel(var(--clr-ink), 4px);
 
-  @include w(100%);
-  @include w(max 800px);
-
-  @include lt-tablet {
-    @include w(80%);
+  // The punched hole.
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--clr-paper);
+    border: 2px solid var(--clr-ink);
+    transform: translateY(-50%);
   }
 }
-

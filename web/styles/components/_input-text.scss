@@ -1,38 +1,35 @@
-// components/Input/Text.vue <style scoped lang="scss">
+// components/Input/Text.vue, rojo y gualda.
 @use "../mixins" as *;
 
 .input-field {
   label {
-    @include mb(4px);
-    @include block;
-    @include fw-semibold;
-    @include fs-lg;
+    @include poster-field-label;
   }
 
   &__input-container {
-    @include pos-r;
+    position: relative;
   }
 
   &__required-patch {
-    @include center-v;
-    right: 15px;
-
-    @include clr-bg(danger);
-    @include size(8px);
-    @include br-cr;
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    transform: translateY(-50%);
+    @include poster-required-patch;
   }
 
   &__error {
-    @include clr-txt(input-error);
-    @include block;
-    @include tran;
-    @include fw-bold;
+    @include poster-error-chip;
   }
 
   &--has-error {
+    label {
+      color: var(--clr-rojo);
+    }
+
     input {
-      @include clr-bg(input-error, 0.4);
+      border-color: var(--clr-rojo);
+      box-shadow: 4px 4px 0 var(--clr-ink);
     }
   }
 }
-

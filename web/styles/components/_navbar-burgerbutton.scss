@@ -1,29 +1,33 @@
-// components/Navbar/BurgerButton.vue <style scoped lang="scss">
+// components/Navbar/BurgerButton.vue, rojo y gualda redesign.
 @use "../mixins" as *;
 
 .burger-button {
   --line-height: 3px;
-  --gap: 2px;
-  --width: 24px;
+  --gap: 4px;
+  --width: 26px;
 
-  @include clr-bg(none);
-  @include brdr(none);
-  @include clickable;
-  @include size(var(--width) calc(var(--line-height) * 4 + var(--gap) * 2));
+  position: relative;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  width: var(--width);
+  height: calc(var(--line-height) * 3 + var(--gap) * 2);
   @include remove-android-highlight;
 
   .line {
-    @include pos-a(left 0);
-    @include size(100% var(--line-height));
-    @include clr-bg(text-dark);
-    @include br-bl;
-    @include tran;
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: var(--line-height);
+    background-color: var(--clr-gualda);
+    transition: all 0.2s ease;
 
     &:first-child {
       top: 0;
     }
     &:nth-child(2) {
       top: calc(var(--line-height) + var(--gap));
+      width: 70%;
     }
     &:last-child {
       top: calc(var(--line-height) * 2 + var(--gap) * 2);
@@ -33,10 +37,9 @@
   &--open {
     .line {
       &:nth-child(2) {
-        @include w(0);
+        width: 0;
         opacity: 0;
       }
-
       &:first-child {
         top: 50%;
         transform: translateY(-50%) rotate(225deg);
@@ -48,4 +51,3 @@
     }
   }
 }
-

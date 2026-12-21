@@ -1,39 +1,95 @@
-// components/Yearbook/Body.vue <style scoped lang="scss">
+// components/Yearbook/Body.vue, rojo y gualda redesign.
 @use "../mixins" as *;
 
 .yearbook {
-  @include clr-bg(secondary);
-  @include h(min calc(100vh - 300px));
-  @include float(2);
-  @include py(40px);
+  padding-top: 28px;
 
-  &__search {
-    @include mx(auto);
-    @include w(280px);
-    @include w(max 100%);
+  .yearbook__search-wrap {
+    display: flex;
+    justify-content: center;
   }
 
-  &__cards {
-    @include py(25px);
-    @include grid($gap: 20px, $center: true, $columns: 1fr);
+  .yearbook__search {
+    width: 420px;
+    max-width: 100%;
+    padding: 12px 16px;
+    font: inherit;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--clr-ink);
+    background-color: #fff;
+    border: 3px solid var(--clr-ink);
+    border-radius: 0;
+    box-shadow: 5px 5px 0 var(--clr-gualda);
+    transition: box-shadow 0.15s ease;
+
+    &::placeholder {
+      color: color-mix(in srgb, var(--clr-ink) 50%, transparent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.85rem;
+    }
+
+    &:focus {
+      outline: none;
+      box-shadow: 5px 5px 0 var(--clr-rojo);
+    }
+  }
+
+  .yearbook__count {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: 8px;
+    width: fit-content;
+    margin: 36px auto 0;
+    padding: 6px 32px;
+    font-family: var(--ff-display);
+    font-size: 1.1rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--clr-paper);
+    background-color: var(--clr-ink);
+    clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 50%, 100% 100%, 0 100%, 14px 50%);
+
+    span {
+      font: inherit;
+      color: var(--clr-gualda);
+    }
+  }
+
+  .yearbook__cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 30px 18px;
+    padding: 30px 4px 10px;
 
     @include lt-mobile {
-      @include grid-cols(repeat(2, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 36px 26px;
     }
 
-    @include lt-tablet {
-      @include grid-cols(repeat(3, 1fr));
+    @include lt-desktop {
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
     }
   }
 
-  &__no-result {
-    @include grid($center: true);
-    @include mt(30px);
+  .yearbook__no-result {
+    display: grid;
+    place-items: center;
+    margin-top: 48px;
 
     > span {
-      @include fw-semibold;
-      @include fs-3xl;
+      padding: 14px 24px;
+      line-height: 1.1;
+      font-family: var(--ff-display);
+      font-size: clamp(1.6rem, 6vw, 2.6rem);
+      text-transform: uppercase;
+      text-align: center;
+      color: var(--clr-paper);
+      background-color: var(--clr-rojo);
+      box-shadow: 6px 6px 0 var(--clr-ink);
+      transform: rotate(-2deg);
     }
   }
 }
-

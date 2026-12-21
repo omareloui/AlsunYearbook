@@ -1,28 +1,28 @@
-// components/Yearbook/QuoteBlock.vue <style scoped lang="scss">
+// components/Yearbook/QuoteBlock.vue, rojo y gualda: big red Anton quote marks on a paper card.
 @use "../mixins" as *;
 
 .quote-container {
-  --quote-icon-offset: -20px;
-
-  @include pos-r;
-  @include clr-bg(secondary);
-  @include br-lg;
-  @include pa(15px 25px);
-  @include ma(30px auto);
-  @include center-text;
-
-  @include w(calc(100% - 50px));
-  @include w(max 600px);
+  position: relative;
+  width: calc(100% - 24px);
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 26px 28px 24px;
+  text-align: center;
+  color: var(--clr-ink);
+  background-color: var(--clr-background-secondary);
+  @include poster-panel(var(--clr-rojo), 6px);
 
   @include lt-tablet {
-    @include w(60%);
+    width: 70%;
   }
 
   q {
-    isolation: isolate;
+    display: block;
+    font-family: var(--ff-main);
+    font-weight: 700;
+    font-size: 1.1rem;
+    line-height: 1.55;
     word-break: break-word;
-
-    @include fw-semibold;
 
     &::before,
     &::after {
@@ -30,19 +30,29 @@
     }
   }
 
-  .quote-icon {
-    @include pos-a;
-    @include w(50px);
+  // The marks sit on the border: paper outside the card, card white inside.
+  .quote-mark {
+    position: absolute;
+    height: 0.5em;
+    padding: 0 6px;
+    font-family: var(--ff-display);
+    font-size: 4.6rem;
+    line-height: 1;
+    overflow: hidden;
+    color: var(--clr-rojo);
+    pointer-events: none;
+    user-select: none;
 
     &--open {
-      top: var(--quote-icon-offset);
-      left: var(--quote-icon-offset);
+      top: calc(-0.25em - 1.5px);
+      left: 14px;
+      background: linear-gradient(var(--clr-paper) 50%, var(--clr-background-secondary) 50%);
     }
 
     &--close {
-      bottom: var(--quote-icon-offset);
-      right: var(--quote-icon-offset);
+      bottom: calc(-0.25em - 1.5px);
+      right: 14px;
+      background: linear-gradient(var(--clr-background-secondary) 50%, var(--clr-paper) 50%);
     }
   }
 }
-

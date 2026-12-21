@@ -1,20 +1,32 @@
-// components/Input/Submit.vue <style scoped lang="scss">
+// components/Input/Submit.vue, rojo y gualda: the red ticket button.
 @use "../mixins" as *;
 
 [type="submit"] {
-  @include flex($gap: 10px, $center: true);
+  display: flex;
+  align-items: center;
   justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 18px;
+  @include poster-heading(1.3rem, 1.2);
+  color: var(--clr-gualda);
+  background-color: var(--clr-rojo);
+  @include poster-panel(var(--clr-ink), 5px);
+  @include poster-press(var(--clr-ink), 5px);
 
-  @include brdr(none);
-  @include clr-bg(primary);
-
-  @include pa(12px);
-
-  @include br-lg;
-  @include fw-bold;
+  * {
+    font: inherit;
+    color: inherit;
+  }
 
   svg {
-    @include size(25px);
+    width: 25px;
+    height: 25px;
+  }
+
+  &:disabled {
+    cursor: progress;
+    opacity: 0.7;
+    transform: none;
   }
 }
-

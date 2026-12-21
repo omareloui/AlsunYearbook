@@ -17,3 +17,9 @@ form {
   }
 }
 
+
+// Go port: the yearbook-only fields keep the form's gap between them.
+[data-yearbook-only]:not([hidden]) {
+  display: grid;
+  gap: 18px;
+}

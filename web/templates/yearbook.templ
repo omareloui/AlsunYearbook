@@ -1,6 +1,8 @@
 package templates
 
 import (
+	"fmt"
+	"strconv"
 	"time"
 
 	"github.com/omareloui/AlsunYearbook/internal/perm"
@@ -21,26 +23,41 @@ type YearbookData struct {
 
 templ YearbookPage(p Page, d YearbookData) {
 	@Layout(p) {
-		<div class="s-page-yearbook">
-			@Container("main", "", false) {
+		<div class="s-page-yearbook page">
+			@masthead()
+			@Container("main", "page__main", true) {
 				if p.inYearbook() {
 					@meSection(*p.Me, d.UnreadTotal > 0)
 				}
-				<div class="s-yearbook-sectionsselection section-selection">
+				<nav class="s-yearbook-sectionsselection section-selection" aria-label="Sections">
 					for _, s := range perm.Sections {
-						<a href={ templ.SafeURL("/yearbook?section=" + s.Name) } class={ "s-button-base normalized section-button", when(s == d.Section, "section-button--current") }>{ s.Name }</a>
+						<a
+							href={ templ.SafeURL("/yearbook?section=" + s.Name) }
+							class={ "section-button", when(s == d.Section, "section-button--current") }
+							if s == d.Section {
+								aria-current="page"
+							}
+						>{ s.Name }</a>
 					}
-				</div>
-			}
-			<div class="s-yearbook-body yearbook">
-				@Container("div", "", true) {
-					@SearchInput("yearbook__search", d.Query, "/yearbook", "#yearbook-results",
-						templ.Attributes{"hx-vals": `{"section": "` + d.Section.Name + `"}`})
+				</nav>
+				<div class="s-yearbook-body yearbook">
+					<div class="yearbook__search-wrap">
+						@SearchInput("yearbook__search", d.Query, "/yearbook", "#yearbook-results",
+							templ.Attributes{"hx-vals": `{"section": "` + d.Section.Name + `"}`, "aria-label": "Search the yearbook"})
+					</div>
 					<div id="yearbook-results">
 						if len(d.Users) > 0 {
+							<div class="yearbook__count">
+								<span>{ strconv.Itoa(len(d.Users)) }</span>
+								if d.Query != "" {
+									found
+								} else {
+									{ d.Section.Name }
+								}
+							</div>
 							<div class="yearbook__cards">
-								for _, u := range d.Users {
-									@yearbookCard(u, d.CloseFriends[u.ID], d.UnreadFrom[u.ID] > 0)
+								for i, u := range d.Users {
+									@yearbookCard(i+1, u, d.CloseFriends[u.ID], d.UnreadFrom[u.ID] > 0)
 								}
 							</div>
 						} else {
@@ -56,57 +73,81 @@ templ YearbookPage(p Page, d YearbookData) {
 							</div>
 						}
 					</div>
-				}
-			</div>
+				</div>
+			}
 			@ScrollUp()
 		</div>
 	}
 }
 
+// masthead is the yearbook's poster heading.
+templ masthead() {
+	<header class="s-yearbook-masthead masthead">
+		<div class="masthead__sun" aria-hidden="true"></div>
+		<div class="masthead__inner">
+			<p class="masthead__kicker">Ain Shams University · Faculty of Alsun · Spanish Department</p>
+			<h1 class="masthead__title">
+				<span class="masthead__line masthead__line--small">The yearbook of the</span>
+				<span class="masthead__line">Class of</span>
+				<span class="masthead__line masthead__line--years">2017<span class="masthead__dash">–</span>2021</span>
+			</h1>
+		</div>
+		<div class="masthead__band" aria-hidden="true"></div>
+	</header>
+}
+
 templ meSection(me store.User, unread bool) {
-	<section class="s-mesection me">
-		<a href={ templ.SafeURL(userURL(me)) } class="s-mesection-card card" aria-label="My page">
-			@IconProfile("", "var(--clr-text-dark)")
+	<section class="s-mesection me" aria-label="Me">
+		<a href={ templ.SafeURL(userURL(me)) } class="s-mesection-card card">
+			@IconMePage("card__icon")
+			<span class="card__label">My page</span>
 		</a>
-		<a href="/inbox" class="s-mesection-card card" aria-label="Inbox">
-			@IconInbox("", "var(--clr-text-dark)", unread)
+		<a href="/inbox" class={ "s-mesection-card card", when(unread, "card--unread") }>
+			@IconMeInbox("card__icon")
+			<span class="card__label">Inbox</span>
+			if unread {
+				<span class="card__dot" aria-label="Unread messages"></span>
+			}
 		</a>
-		<a href="/sent-messages" class="s-mesection-card card" aria-label="Sent messages">
-			@IconSentMessages("", "var(--clr-text-dark)")
+		<a href="/sent-messages" class="s-mesection-card card">
+			@IconMeSent("card__icon")
+			<span class="card__label">Sent</span>
 		</a>
 	</section>
 }
 
-templ yearbookCard(u store.User, closeFriend, hasMessage bool) {
+templ yearbookCard(n int, u store.User, closeFriend, hasMessage bool) {
 	<a class="s-yearbook-card yearbook-card" href={ templ.SafeURL(userURL(u)) } data-loading-root>
-		@ImageWithOverlay(ImageOpts{Class: "yearbook-card__image", Src: thumb(u), Alt: u.FirstName + "'s image",
-			Square: true, BorderRadius: "lg"}, u.FirstName, u.SecondName)
-		<div class="yearbook-card__patches">
-			<div class="yearbook-card__patches-left">
+		<div class="yearbook-card__frame">
+			@Image(ImageOpts{Class: "yearbook-card__image", Src: thumb(u), Alt: u.FirstName + "'s image", Square: true})
+			<span class="yearbook-card__no">Nº { fmt.Sprintf("%02d", n) }</span>
+			<div class="yearbook-card__patches">
 				if hasAuthority(u) {
-					@patch("yearbook-card__patch yearbook-card__patch--admin") {
-						@IconAdmin("", "var(--clr-primary)")
+					@patch("yearbook-card__patch yearbook-card__patch--admin", "Admin") {
+						@IconAdmin("", "var(--clr-paper)")
 					}
 				}
-			</div>
-			<div class="yearbook-card__patches-right">
 				if closeFriend {
-					@patch("yearbook-card__patch yearbook-card__patch--message") {
-						@IconCloseFriend("", "var(--clr-primary)")
+					@patch("yearbook-card__patch yearbook-card__patch--friend", "Close friend") {
+						@IconCloseFriend("", "var(--clr-ink)")
 					}
 				}
 				if hasMessage {
-					@patch("yearbook-card__patch yearbook-card__patch--message") {
-						@IconInbox("", "var(--clr-primary)", true)
+					@patch("yearbook-card__patch yearbook-card__patch--message", "Unread message") {
+						@IconInbox("", "var(--clr-paper)", false)
 					}
 				}
 			</div>
 		</div>
+		<div class="yearbook-card__caption">
+			<span class="yearbook-card__first">{ u.FirstName }</span>
+			<span class="yearbook-card__last">{ u.SecondName }</span>
+		</div>
 	</a>
 }
 
-templ patch(cls string) {
-	<div class={ "s-yearbook-patch yearbook-patch yearbook-patch--loading", cls }>
+templ patch(cls, label string) {
+	<div class={ "s-yearbook-patch yearbook-patch yearbook-patch--loading", cls } title={ label }>
 		{ children... }
 	</div>
 }
@@ -152,22 +193,22 @@ templ socialMedia(cls string, u store.User) {
 	<div class={ "s-yearbook-socialmedia social-media", cls }>
 		if u.FB != "" {
 			<a class="social-media__link" target="_blank" rel="noopener" href={ templ.SafeURL("https://facebook.com/" + u.FB) } aria-label="Facebook">
-				@IconFaceBook("", "var(--clr-text-dark)")
+				@IconMeFacebook("")
 			</a>
 		}
 		if u.IG != "" {
 			<a class="social-media__link" target="_blank" rel="noopener" href={ templ.SafeURL("https://instagram.com/" + u.IG) } aria-label="Instagram">
-				@IconInstagram("", "var(--clr-text-dark)")
+				@IconMeInstagram("")
 			</a>
 		}
 		if u.TWT != "" {
 			<a class="social-media__link" target="_blank" rel="noopener" href={ templ.SafeURL("https://twitter.com/" + u.TWT) } aria-label="Twitter">
-				@IconTwitter("", "var(--clr-text-dark)")
+				@IconMeTwitter("")
 			</a>
 		}
 		if u.YT != "" {
 			<a class="social-media__link" target="_blank" rel="noopener" href={ templ.SafeURL("https://youtube.com/channel/" + u.YT) } aria-label="YouTube">
-				@IconYouTube("", "var(--clr-text-dark)")
+				@IconMeYouTube("")
 			</a>
 		}
 	</div>
@@ -182,12 +223,12 @@ templ interactions(p Page, d UserPageData) {
 					if d.CloseFriend {
 						<input type="hidden" name="remove" value="true"/>
 						<button type="submit" class="s-button-base interactions-buttons__button">
-							@IconRemoveCloseFriend("", "var(--clr-text-dark)")
+							@IconMeRemoveCloseFriend("")
 							Remove close friend
 						</button>
 					} else {
 						<button type="submit" class="s-button-base interactions-buttons__button">
-							@IconCloseFriend("", "var(--clr-text-dark)")
+							@IconMeCloseFriend("")
 							Add close friend
 						</button>
 					}
@@ -196,22 +237,22 @@ templ interactions(p Page, d UserPageData) {
 		}
 		if !sameUser(p.Me, d.User) {
 			<button type="button" class="s-button-base interactions-buttons__button" data-open-dialog="leave-message">
-				@IconWrite("", "var(--clr-text-dark)")
+				@IconMeWrite("")
 				Leave a message
 			</button>
 		} else {
 			<a class="interactions-buttons__button" href="/profile/edit">
-				@IconSettings("", "var(--clr-text-dark)")
+				@IconMeSettings("")
 				Edit profile
 			</a>
 		}
 		if p.hasAuthority() {
 			<a class="interactions-buttons__button" href={ templ.SafeURL(dashUserURL(d.User)) }>
-				@IconDashboard("", "var(--clr-text-dark)")
+				@IconMeDashboard("")
 				Show in Dashboard
 			</a>
 			<a class="interactions-buttons__button" href={ templ.SafeURL(dashUserURL(d.User) + "/edit") }>
-				@IconSettings("", "var(--clr-text-dark)")
+				@IconMeSettings("")
 				Edit { capitalize(d.User.FirstName) }
 			</a>
 		}

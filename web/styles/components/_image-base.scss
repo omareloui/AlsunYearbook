@@ -1,50 +1,40 @@
-// components/Image/Base.vue <style scoped lang="scss">
+// components/Image/Base.vue, rojo y gualda: square corners and a gold-soft skeleton.
 @use "../mixins" as *;
 
 .image-container {
   @include pos-r;
   @include tran(background);
   overflow: hidden;
+  background-color: var(--clr-gualda-soft);
 
   &--square {
     aspect-ratio: 1;
   }
 
-  &--br-sm {
-    @include br-sm;
-  }
-
-  &--br-md {
-    @include br-md;
-  }
-
-  &--br-lg {
-    @include br-lg;
-  }
-
-  &--br-xl {
-    @include br-xl;
+  // Square corners everywhere; only the round thumbnails stay round.
+  &--br-sm,
+  &--br-md,
+  &--br-lg,
+  &--br-xl,
+  &--br-bl {
+    border-radius: 0;
   }
 
   &--br-cr {
     @include br-cr;
   }
 
-  &--br-bl {
-    @include br-bl;
-  }
-
   .skeleton-overlay {
     @include pos-a(top 0 left 0);
     @include size(100%);
-    opacity: 0.4;
-    animation: skeleton-loading 1s linear infinite alternate;
+    opacity: 0.6;
+    animation: skeleton-loading 0.9s linear infinite alternate;
   }
 
   .not-found-icon {
     @include center;
     @include size(20%);
-    opacity: 0.9;
+    opacity: 0.85;
   }
 
   .anonymous {
@@ -66,11 +56,11 @@
   }
 
   &--not-found {
-    @include clr-bg(error, 0.8);
+    background-color: var(--clr-gualda-soft);
   }
 
   &--anonymous {
-    @include clr-bg(tertiary, 0.8);
+    background-color: color-mix(in srgb, var(--clr-ink) 14%, var(--clr-paper));
   }
 }
 

@@ -1,4 +1,4 @@
-// components/Input/Image.vue <style scoped lang="scss">
+// components/Input/Image.vue, rojo y gualda.
 @use "../mixins" as *;
 
 .image-input {
@@ -7,56 +7,58 @@
   }
 
   label {
-    @include block;
-    @include clr-bg(primary);
-    @include br-lg;
-    @include pa(10px);
+    display: block;
+    padding: 12px;
+    text-align: center;
+    @include poster-heading(1.15rem, 1.2);
+    color: var(--clr-ink);
+    background-color: var(--clr-gualda);
+    @include poster-panel(var(--clr-ink), 4px);
+    @include poster-press(var(--clr-ink), 4px);
     @include clickable;
-    @include fw-bold;
-    @include center-text;
-    @include tran;
   }
 
   &__input-container {
-    @include pos-r;
+    position: relative;
   }
 
   &__required-patch {
-    @include center-v;
-    right: 15px;
-
-    @include clr-bg(danger);
-    @include size(8px);
-    @include br-cr;
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    transform: translateY(-50%);
+    @include poster-required-patch;
   }
 
   &--has-error {
     label {
-      @include clr-bg(danger);
+      color: var(--clr-paper);
+      background-color: var(--clr-rojo);
     }
   }
 
+  .input-field__error {
+    @include poster-error-chip;
+  }
+
   .preview {
-    @include pos-r;
-    @include mb(10px);
-    @include mx(auto);
-    @include w(80%);
+    position: relative;
+    width: 80%;
+    margin: 0 auto 18px;
+    border: 3px solid var(--clr-ink);
+    box-shadow: 5px 5px 0 var(--clr-gualda);
 
     &__upload-overlay {
       @include pos-a(top 0 left 0);
       @include size(100%);
-      @include br-md;
       @include not-clickable;
       @include grid($center: true);
 
       background-image: linear-gradient(
         180deg,
-        rgba(255, 238, 88, 0) 0%,
-        rgba(255, 238, 88, 0.56) 100%
+        transparent 0%,
+        color-mix(in srgb, var(--clr-gualda) 60%, transparent) 100%
       );
-      background-position: 0 100%;
-      background-repeat: no-repeat;
-      background-size: 100% 100%;
 
       svg {
         @include size(20%);
@@ -66,4 +68,3 @@
     }
   }
 }
-

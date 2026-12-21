@@ -1,24 +1,24 @@
-// components/Form/Base.vue <style scoped lang="scss">
+// components/Form/Base.vue, rojo y gualda: the form sits on a paper card.
 @use "../mixins" as *;
 
 form {
-  @include grid($gap: 10px);
-  @include w(max 600px);
-  @include mx(auto);
-
-  @include clr-bg(secondary);
-  @include float(3);
-
-  @include br-lg;
-  @include pa(20px 15px);
+  display: grid;
+  gap: 18px;
+  width: 100%;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 22px 16px 24px;
+  color: var(--clr-ink);
+  background-color: var(--clr-background-secondary);
+  @include poster-panel(var(--clr-gualda), 6px);
 
   @include lt-mobile {
-    @include px(30px);
+    padding-left: 30px;
+    padding-right: 30px;
   }
 
   .submit {
-    @include mt(20px);
-    @include clr-txt(dark);
+    margin-top: 12px;
   }
 }
-

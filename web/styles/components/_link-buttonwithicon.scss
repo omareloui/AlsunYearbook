@@ -1,26 +1,31 @@
-// components/Link/ButtonWithIcon.vue <style scoped lang="scss">
+// components/Link/ButtonWithIcon.vue, rojo y gualda: a gold tile with the icon first.
 @use "../mixins" as *;
 
 .link-with-icon {
-  @include flex($gap: 10px, $center: true);
-  @include clr-bg(primary);
-  @include brdr(none);
-  @include br-lg;
-  @include pa(8px 10px);
-  @include fw-bold;
-  @include w(fit-content);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: fit-content;
+  padding: 8px 14px;
+  color: var(--clr-ink);
+  background-color: var(--clr-gualda);
+  @include poster-panel(var(--clr-ink), 4px);
+  @include poster-press(var(--clr-ink), 4px);
 
   svg {
-    @include size(25px);
+    flex: none;
+    width: 25px;
+    height: 25px;
   }
 
   &--large {
-    @include fs-xl;
-    @include pa(10px 15px);
+    padding: 10px 18px;
+    font-size: 1.3rem;
 
     svg {
-      @include size(35px);
+      width: 35px;
+      height: 35px;
     }
   }
 }
-

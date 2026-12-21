@@ -253,30 +253,43 @@ templ DateChip(cls, text string) {
 templ NavButtons(cls, prev, home, next, homeIcon string) {
 	<div class={ "s-yearbook-navigationbuttons yearbook-nav-links", cls } data-arrow-nav>
 		<a href={ templ.SafeURL(prev) } class="yearbook-nav-links__link yearbook-nav-links__link--prev" data-nav-prev aria-label="Previous">
-			@IconLeft("", "var(--clr-text-dark)")
+			@IconMeLeft("")
 		</a>
 		<a href={ templ.SafeURL(home) } class="yearbook-nav-links__link yearbook-nav-links__link--back" aria-label="Back">
 			switch homeIcon {
 				case "students":
-					@IconGraduationHat("", "var(--clr-text-dark)")
+					@IconMeStudents("")
 				case "professors":
-					@IconProfessor("", "var(--clr-text-dark)")
+					@IconMeProfessor("")
 				default:
-					@IconUsers("", "var(--clr-text-dark)")
+					@IconMeUsers("")
 			}
 		</a>
 		<a href={ templ.SafeURL(next) } class="yearbook-nav-links__link yearbook-nav-links__link--next" data-nav-next aria-label="Next">
-			@IconRight("", "var(--clr-text-dark)")
+			@IconMeRight("")
 		</a>
 	</div>
 }
 
 templ QuoteBlock(quote string) {
 	<div class="s-yearbook-quoteblock quote-container">
-		@IconOpenQuote("quote-icon quote-icon--open", "var(--clr-quotes)")
-		@IconCloseQuote("quote-icon quote-icon--close", "var(--clr-quotes)")
+		<span class="quote-mark quote-mark--open" aria-hidden="true">“</span>
 		<q class="quote">{ quote }</q>
+		<span class="quote-mark quote-mark--close" aria-hidden="true">”</span>
 	</div>
+}
+
+// PageHeading is a page's title: a red ribbon band with the title in Anton and a small
+// kicker above it. calm (the dashboard) renders it as a plain title with an ink underline.
+templ PageHeading(title, kicker string, calm bool) {
+	<header class={ "s-page-heading page-heading", when(calm, "page-heading--calm") }>
+		if kicker != "" {
+			<p class="page-heading__kicker">{ kicker }</p>
+		}
+		<div class="page-heading__band">
+			<h1 class="page-heading__title">{ title }</h1>
+		</div>
+	</header>
 }
 
 templ JobBlock(job string) {

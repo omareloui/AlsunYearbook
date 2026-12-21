@@ -5,7 +5,7 @@ templ head(p Page) {
 		<meta charset="utf-8"/>
 		<meta name="viewport" content="width=device-width, initial-scale=1"/>
 		<title>{ p.fullTitle() }</title>
-		<meta name="theme-color" content="#ffee57"/>
+		<meta name="theme-color" content="#1a1414"/>
 		<meta name="description" content="A yearbook for University of Ain Shams' Alsun's class of 2017/2021."/>
 		<meta property="og:url" content="https://alsun.omareloui.com"/>
 		<meta property="og:title" content="Alsun Yearbook"/>
@@ -27,7 +27,7 @@ templ head(p Page) {
 		<link rel="manifest" href="/site.webmanifest"/>
 		<link rel="preconnect" href="https://fonts.googleapis.com"/>
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600&family=Noto+Emoji&family=Raleway:wght@600;700;800;900&display=swap"/>
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@600&family=Noto+Emoji&family=Raleway:wght@600;700;800;900&display=swap"/>
 		<link rel="stylesheet" href={ static("css/app.css") }/>
 		<script src={ static("js/htmx.min.js") } defer></script>
 		<script src={ static("js/app.js") } defer></script>
@@ -82,42 +82,44 @@ templ LandingLayout(p Page) {
 }
 
 templ Navbar(p Page) {
-	@Container("div", "s-navbar navbar", false) {
-		<div class="head">
-			<a href="/" class="logo-link logo-link--wide" aria-label="Home">
-				@Logo("logo", "var(--clr-text-dark)")
-			</a>
-			<a href="/yearbook" class="logo-link logo-link--narrow" aria-label="Yearbook">
-				@Logo("logo", "var(--clr-text-dark)")
-			</a>
-			<button type="button" class="s-button-base s-navbar-burgerbutton burger-button" data-burger aria-label="Menu" aria-expanded="false">
-				<div class="line"></div>
-				<div class="line"></div>
-				<div class="line"></div>
-			</button>
-		</div>
-		<nav class="body" data-nav>
-			<ul>
-				<div class="links-block links-block--nav">
-					<li><a href="/yearbook">Yearbook</a></li>
-					<li><a href="/profile/edit">Edit profile</a></li>
-					if p.hasAuthority() {
-						<li><a href="/dashboard">Dashboard</a></li>
-					}
-				</div>
-				<div class="nav-line">
-					@LineBreak("0px", "80%")
-				</div>
-				<div class="links-block links-block--auth">
-					<li>
-						<form method="post" action="/signout">
-							<button type="submit" class="s-button-base normalized">Logout</button>
-						</form>
-					</li>
-				</div>
-			</ul>
-		</nav>
-	}
+	<header class="s-navbar navbar">
+		@Container("div", "navbar__inner", false) {
+			<div class="head">
+				<a href="/" class="logo-link logo-link--wide" aria-label="Home">
+					@Logo("logo", "var(--clr-gualda)")
+					<span class="logo-text">Alsun<small>Yearbook</small></span>
+				</a>
+				<a href="/yearbook" class="logo-link logo-link--narrow" aria-label="Yearbook">
+					@Logo("logo", "var(--clr-gualda)")
+					<span class="logo-text">Alsun<small>Yearbook</small></span>
+				</a>
+				<button type="button" class="s-button-base s-navbar-burgerbutton burger-button" data-burger aria-label="Menu" aria-expanded="false">
+					<div class="line"></div>
+					<div class="line"></div>
+					<div class="line"></div>
+				</button>
+			</div>
+			<nav class="body" data-nav>
+				<ul>
+					<div class="links-block links-block--nav">
+						<li><a href="/yearbook">Yearbook</a></li>
+						<li><a href="/profile/edit">Edit profile</a></li>
+						if p.hasAuthority() {
+							<li><a href="/dashboard">Dashboard</a></li>
+						}
+					</div>
+					<div class="links-block links-block--auth">
+						<li>
+							<form method="post" action="/signout">
+								<button type="submit" class="s-button-base normalized">Logout</button>
+							</form>
+						</li>
+					</div>
+				</ul>
+			</nav>
+		}
+		<div class="navbar__stripe" aria-hidden="true"></div>
+	</header>
 	<div class="s-navbar">
 		<div class="nav-overlay" data-nav-overlay></div>
 	</div>

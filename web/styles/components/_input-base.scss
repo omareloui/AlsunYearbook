@@ -1,17 +1,11 @@
-// components/Input/Base.vue <style scoped lang="scss">
+// components/Input/Base.vue, rojo y gualda: like the yearbook search box.
 @use "../mixins" as *;
 
-input {
-  @include brdr(none);
-  @include clr-bg(input-bg);
-  @include br-lg;
-  @include pa(8px 10px);
-  @include block;
-  @include w(100%);
+input:not([type="checkbox"], [type="radio"], [type="file"]) {
+  @include poster-field;
 
   &.large {
-    @include fs-lg;
-    @include fw-bold;
+    font-size: 1.2rem;
+    font-weight: 800;
   }
 }
-

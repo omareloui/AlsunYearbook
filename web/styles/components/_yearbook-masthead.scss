@@ -1,0 +1,99 @@
+// The /yearbook poster heading (rojo y gualda redesign).
+@use "../mixins" as *;
+
+.masthead {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: var(--clr-rojo);
+  color: var(--clr-paper);
+  text-align: center;
+
+  // Sunburst rays fanning up from the bottom centre.
+  .masthead__sun {
+    position: absolute;
+    z-index: -1;
+    left: 50%;
+    top: 100%;
+    width: 220vmax;
+    height: 220vmax;
+    transform: translate(-50%, -50%);
+    background: repeating-conic-gradient(
+      color-mix(in srgb, var(--clr-gualda) 22%, transparent) 0deg 4deg,
+      transparent 4deg 10deg
+    );
+    -webkit-mask-image: radial-gradient(closest-side, #000 8%, transparent 45%);
+    mask-image: radial-gradient(closest-side, #000 8%, transparent 45%);
+  }
+
+  .masthead__inner {
+    padding: 48px 16px 56px;
+  }
+
+  .masthead__kicker {
+    display: inline-block;
+    margin: 0 0 18px;
+    padding: 6px 12px;
+    font-weight: 800;
+    font-size: clamp(0.62rem, 1.8vw, 0.8rem);
+    line-height: 1.6;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--clr-ink);
+    background-color: var(--clr-gualda);
+    box-shadow: 4px 4px 0 var(--clr-ink);
+  }
+
+  .masthead__title {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: var(--ff-display);
+    font-weight: 400;
+    line-height: 0.92;
+    text-transform: uppercase;
+  }
+
+  // base/index.scss sets font on every element (*), so each span sets its own.
+  .masthead__line {
+    display: block;
+    font-family: var(--ff-display);
+    line-height: 0.95;
+    font-size: clamp(2.6rem, 9vw, 5.5rem);
+    letter-spacing: 0.02em;
+    text-shadow: 4px 4px 0 var(--clr-rojo-deep);
+
+    &--small {
+      margin-bottom: 6px;
+      font-family: var(--ff-main);
+      font-size: clamp(0.85rem, 2.4vw, 1.15rem);
+      font-weight: 900;
+      letter-spacing: 0.3em;
+      text-shadow: none;
+    }
+
+    &--years {
+      margin-top: 4px;
+      font-size: clamp(4rem, 16vw, 9.5rem);
+      color: var(--clr-gualda);
+      text-shadow:
+        5px 5px 0 var(--clr-ink),
+        10px 10px 0 var(--clr-rojo-deep);
+    }
+  }
+
+  .masthead__dash {
+    padding: 0 0.06em;
+    font: inherit;
+    color: var(--clr-paper);
+  }
+
+  // Zigzag edge into the paper below.
+  .masthead__band {
+    height: 14px;
+    background:
+      conic-gradient(from 135deg at 50% 0, var(--clr-rojo) 90deg, transparent 0) 0 0 / 28px 14px repeat-x,
+      var(--clr-paper);
+  }
+}

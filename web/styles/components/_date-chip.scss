@@ -1,15 +1,15 @@
-// components/Date/Chip.vue <style scoped lang="scss">
+// components/Date/Chip.vue, rojo y gualda: a black ribbon, like the yearbook result count.
 @use "../mixins" as *;
 
 .date-chip {
-  @include w(fit-content);
-  @include mx(auto);
-  @include pa(5px 20px);
-  @include clr-bg(primary);
-  @include clr-txt(dark);
-  @include br-bl;
-  @include fw-bold;
-  @include fs-sm;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 6px 30px;
+  @include poster-heading(1rem, 1.3);
+  letter-spacing: 0.12em;
+  color: var(--clr-paper);
+  background-color: var(--clr-ink);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 50%, 100% 100%, 0 100%, 14px 50%);
   @include fix-numbers;
 }
-

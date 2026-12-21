@@ -52,6 +52,7 @@
 @scope (.s-yearbook-body) { @include meta.load-css("components/yearbook-body"); }
 @scope (.s-yearbook-card) { @include meta.load-css("components/yearbook-card"); }
 @scope (.s-yearbook-interactionsbuttons) { @include meta.load-css("components/yearbook-interactionsbuttons"); }
+@scope (.s-yearbook-masthead) { @include meta.load-css("components/yearbook-masthead"); }
 @scope (.s-yearbook-jobblock) { @include meta.load-css("components/yearbook-jobblock"); }
 @scope (.s-yearbook-leavemessage) { @include meta.load-css("components/yearbook-leavemessage"); }
 @scope (.s-yearbook-navigationbuttons) { @include meta.load-css("components/yearbook-navigationbuttons"); }
@@ -70,6 +71,7 @@
 @scope (.s-page-dashboard-users) { @include meta.load-css("components/page-dashboard-users"); }
 @scope (.s-page-inbox) { @include meta.load-css("components/page-inbox"); }
 @scope (.s-page-landing) { @include meta.load-css("components/page-landing"); }
+@scope (.s-page-heading) { @include meta.load-css("components/page-heading"); }
 @scope (.s-page-profile-edit) { @include meta.load-css("components/page-profile-edit"); }
 @scope (.s-page-sent-messages) { @include meta.load-css("components/page-sent-messages"); }
 @scope (.s-page-signin) { @include meta.load-css("components/page-signin"); }

@@ -1,148 +1,197 @@
-// components/Navbar/index.vue <style scoped lang="scss">
+// Navbar: rojo y gualda redesign (was components/Navbar/index.vue).
 @use "../mixins" as *;
 
 .navbar {
   z-index: 1000;
-  @include pos-s(top 0);
-  @include w(100%);
-  @include py(20px);
+  position: sticky;
+  top: 0;
+  width: 100%;
+  background-color: var(--clr-ink);
+  color: var(--clr-paper);
+
+  .navbar__inner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 64px;
+  }
 
   .head {
-    @include pos-r;
-    @include br-lg;
-    @include pa(10px 15px);
-    @include flex($center-v: true);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
 
-    @include clr-bg(primary, 0.5);
-    backdrop-filter: blur(8px);
+  .logo-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 40px;
+    text-decoration: none;
+    @include remove-android-highlight;
 
-    .logo-link {
-      @include h(30px);
-      @include flex;
-      @include remove-android-highlight;
-    }
-
-    .burger-button {
-      @include center-v;
-      right: 20px;
-    }
-
-    @include lt-tablet {
-      justify-content: flex-start;
-      @include px(35px);
-
-      .burger-button {
-        @include remove;
-      }
+    .logo {
+      height: 100%;
+      width: auto;
     }
   }
 
-  .body {
-    @include pos-a;
-    @include w(calc(100% - 20px));
-    @include br-lg;
-    @include mt(15px);
-    @include pa(20px);
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+    font-family: var(--ff-display);
+    font-size: 1.35rem;
+    line-height: 1.1;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--clr-gualda);
 
-    @include clr-bg(primary, 0.5);
-    backdrop-filter: blur(8px);
-
-    ul {
-      list-style: none;
-      text-align: center;
-
-      @include grid($gap: 5px);
-
-      li {
-        @include pa(5px);
-
-        a,
-        button {
-          @include clr-txt(dark);
-          @include fw-black;
-          @include fs-lg;
-          @include no-underline;
-        }
-      }
-    }
-
-    @include lt-tablet {
-      @include center-v;
-      right: 35px;
-
-      @include w(fit-content);
-      @include mt(0);
-      @include pa(0);
-
-      @include clr-bg(none);
-      backdrop-filter: unset;
-
-      ul {
-        display: flex;
-
-        .links-block {
-          display: flex;
-          gap: 10px;
-
-          &:last-child {
-            @include ml(25px);
-          }
-
-          li {
-            a,
-            button {
-              @include fs-sm;
-              @include fw-extrabold;
-            }
-          }
-        }
-      }
+    small {
+      font-family: var(--ff-main);
+      font-weight: 800;
+      line-height: 1.4;
+      font-size: 0.62rem;
+      letter-spacing: 0.32em;
+      color: var(--clr-paper);
     }
   }
-}
 
-.nav-overlay {
-  z-index: 999;
-  @include clr-bg(primary, 0.2);
-  @include size(100% 100vh);
-  @include pos-f(top 0 left 0);
-
-  backdrop-filter: blur(8px);
-}
-
-
-// Go port: Vue rendered one logo link per screen size, and the menu/overlay with v-if.
-.navbar {
   .head .logo-link--wide {
     display: none;
   }
+
+  .burger-button {
+    position: relative;
+  }
+
+  .navbar__stripe {
+    height: 8px;
+    background: linear-gradient(
+      180deg,
+      var(--clr-rojo) 0 33%,
+      var(--clr-gualda) 33% 67%,
+      var(--clr-rojo) 67% 100%
+    );
+  }
+
   .body {
     display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    padding: 24px 16px 28px;
+    background-color: var(--clr-ink);
+    border-bottom: 8px solid var(--clr-gualda);
+
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .links-block {
+      display: grid;
+      gap: 8px;
+    }
+
+    .links-block--auth {
+      margin-top: 12px;
+      padding-top: 16px;
+      border-top: 2px dashed color-mix(in srgb, var(--clr-paper) 30%, transparent);
+    }
+
+    li a,
+    li button {
+      display: inline-block;
+      padding: 4px 8px;
+      font-family: var(--ff-display);
+      font-size: 1.6rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--clr-paper);
+      background: none;
+      border: 0;
+      cursor: pointer;
+      transition: color 0.15s ease, background-color 0.15s ease;
+
+      &:hover,
+      &:focus-visible {
+        color: var(--clr-ink);
+        background-color: var(--clr-gualda);
+        outline: none;
+      }
+    }
   }
+
   &.is-open .body {
     display: block;
   }
+
   @include lt-tablet {
-    .head .logo-link--wide {
-      @include flex;
+    .head {
+      width: auto;
     }
-    .head .logo-link--narrow {
+    .head .logo-link--wide {
+      display: flex;
+    }
+    .head .logo-link--narrow,
+    .burger-button {
       display: none;
     }
+
     .body {
       display: block;
-    }
-    .nav-line {
-      display: none;
+      position: static;
+      width: auto;
+      padding: 0;
+      background: none;
+      border: 0;
+
+      ul,
+      .links-block {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .links-block--auth {
+        margin: 0 0 0 18px;
+        padding: 0 0 0 18px;
+        border-top: 0;
+        border-left: 2px solid color-mix(in srgb, var(--clr-paper) 25%, transparent);
+      }
+
+      li a,
+      li button {
+        font-size: 1.05rem;
+        padding: 6px 10px;
+      }
+
+      .links-block--auth button {
+        color: var(--clr-gualda);
+      }
     }
   }
 }
 
 .nav-overlay {
   display: none;
+  z-index: 999;
+  position: fixed;
+  inset: 0;
+  background-color: color-mix(in srgb, var(--clr-ink) 55%, transparent);
+
   &.is-open {
     display: block;
   }
+
   @include lt-tablet {
     display: none !important;
   }

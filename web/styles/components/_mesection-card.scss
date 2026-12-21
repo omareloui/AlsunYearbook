@@ -1,17 +1,69 @@
-// components/MeSection/Card.vue <style scoped lang="scss">
+// components/MeSection/Card.vue, rojo y gualda redesign.
 @use "../mixins" as *;
 
 .card {
-  @include clr-bg(primary);
-  @include pa(25%);
-  @include br-xl;
-  @include grid($center: true);
-  @include float(2);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 8px 12px;
+  text-decoration: none;
+  color: var(--clr-ink);
+  background-color: var(--clr-gualda);
+  border: 3px solid var(--clr-ink);
+  box-shadow: 5px 5px 0 var(--clr-ink);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  @include remove-android-highlight;
 
-  aspect-ratio: 1;
+  .card__icon {
+    width: 52%;
+    max-width: 64px;
+    height: auto;
+    aspect-ratio: 1;
+    transition: transform 0.15s ease;
+  }
 
-  svg {
-    @include size(100%);
+  .card__label {
+    font-family: var(--ff-display);
+    font-size: clamp(0.95rem, 2.6vw, 1.15rem);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .card__dot {
+    position: absolute;
+    top: -9px;
+    right: -9px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background-color: var(--clr-rojo);
+    border: 3px solid var(--clr-ink);
+    animation: me-dot 1.2s ease-in-out infinite alternate;
+  }
+
+  &:hover,
+  &:focus-visible {
+    outline: none;
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 var(--clr-rojo);
+    background-color: var(--clr-gualda-soft);
+
+    .card__icon {
+      transform: rotate(-6deg) scale(1.06);
+    }
+  }
+
+  &:active {
+    transform: translate(3px, 3px);
+    box-shadow: 2px 2px 0 var(--clr-ink);
   }
 }
 
+@keyframes me-dot {
+  to {
+    transform: scale(1.2);
+  }
+}

@@ -1,25 +1,41 @@
-// components/Yearbook/Patch.vue <style scoped lang="scss">
+// components/Yearbook/Patch.vue, rojo y gualda redesign: rubber-stamp badges.
 @use "../mixins" as *;
 
 .yearbook-patch {
-  @include clr-bg(text-dark);
-  @include br-cr;
-  @include size(35px);
-  @include pa(20%);
-  @include grid($center: true);
-  @include tran(opacity);
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 6px;
+  border-radius: 50%;
+  border: 2px solid var(--clr-ink);
+  background-color: var(--clr-paper);
+  box-shadow: 2px 2px 0 var(--clr-ink);
+  transform: rotate(-8deg);
+  transition: opacity 0.2s ease;
 
-  &svg {
-    @include tran(opacity);
-    @include size(100%);
+  svg {
+    width: 100%;
+    height: 100%;
+    transition: opacity 0.2s ease;
+  }
+
+  &.yearbook-card__patch--admin {
+    background-color: var(--clr-ink);
+    border-color: var(--clr-gualda);
+  }
+  &.yearbook-card__patch--friend {
+    background-color: var(--clr-gualda);
+  }
+  &.yearbook-card__patch--message {
+    background-color: var(--clr-rojo);
   }
 
   &--loading {
     animation: skeleton-loading 1s linear infinite alternate;
 
-    &svg {
+    svg {
       opacity: 0;
     }
   }
 }
-

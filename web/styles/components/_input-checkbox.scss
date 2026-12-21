@@ -1,7 +1,42 @@
-// components/Input/Checkbox.vue <style scoped lang="scss">
+// components/Input/Checkbox.vue, rojo y gualda: a square ink box, red with a gold centre when checked.
 @use "../mixins" as *;
 
-input {
-  @include mr(5px);
-}
+.input-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
 
+  input {
+    flex: none;
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    background-color: #fff;
+    border: 3px solid var(--clr-ink);
+    border-radius: 0;
+    box-shadow: 3px 3px 0 var(--clr-gualda);
+    cursor: pointer;
+    transition: background-color 0.15s ease, box-shadow 0.15s ease;
+
+    &:checked {
+      background-color: var(--clr-rojo);
+      box-shadow:
+        inset 0 0 0 4px #fff,
+        inset 0 0 0 9px var(--clr-rojo),
+        3px 3px 0 var(--clr-ink);
+    }
+
+    &:focus-visible {
+      outline: 3px solid var(--clr-rojo);
+      outline-offset: 3px;
+    }
+  }
+
+  label {
+    @include poster-label(0.85rem);
+    color: var(--clr-ink);
+    cursor: pointer;
+  }
+}

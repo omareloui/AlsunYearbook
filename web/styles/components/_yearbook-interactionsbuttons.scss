@@ -27,7 +27,8 @@
     @include w(100%);
 
     svg {
-      @include size(25px);
+      @include size(30px);
+      flex: none;
     }
   }
 }

@@ -32,6 +32,15 @@ body {
   // @include t.tran(color background);
 
   overflow-x: hidden;
+
+  // Rojo y gualda: cream paper with faint red dots on every page.
+  background-color: var(--clr-paper);
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--clr-rojo) 14%, transparent) 1.2px,
+    transparent 1.8px
+  );
+  background-size: 16px 16px;
+  color: var(--clr-ink);
 }
 
 @for $size-number from 2 through 6 {

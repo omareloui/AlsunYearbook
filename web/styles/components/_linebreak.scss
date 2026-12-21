@@ -1,13 +1,17 @@
-// components/LineBreak/index.vue <style scoped lang="scss">
+// components/LineBreak/index.vue, rojo y gualda: a dashed ink rule with a flag stripe in the middle.
+// The margin and width come in the style attribute.
 @use "../mixins" as *;
 
 hr {
+  height: 8px;
+  margin-left: auto;
+  margin-right: auto;
   border: none;
-  @include h(1px);
-  @include br-bl;
-  @include clr-bg(text-main);
-  @include mx(auto);
-
-  opacity: 0.1;
+  background:
+    linear-gradient(90deg, var(--clr-paper) 0 8px, transparent 8px calc(100% - 8px), var(--clr-paper) calc(100% - 8px))
+      center / 76px 8px no-repeat,
+    linear-gradient(90deg, var(--clr-rojo) 0 33.4%, var(--clr-gualda) 33.4% 66.6%, var(--clr-rojo) 66.6%)
+      center / 60px 8px no-repeat,
+    repeating-linear-gradient(90deg, var(--clr-ink) 0 10px, transparent 10px 16px)
+      center / 100% 2px no-repeat;
 }
-

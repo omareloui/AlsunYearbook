@@ -1,8 +1,9 @@
 @use "sass:map";
 @use "../functions/opacify" as o;
 
+// Rojo y gualda: the old tokens point at the new palette, so untouched rules follow along.
 $core: (
-  primary: hsl(54, 100%, 67%),
+  primary: hsl(46, 100%, 50%), // gualda
 );
 
 $neutrals: (
@@ -20,16 +21,23 @@ $neutrals: (
 
 $shared: (
   // button-cta: map.get($neutrals, primary),
-  link: hsl(201, 100%, 67%),
+  link: hsl(354, 89%, 41%), // rojo
   text-light: map.get($neutrals, light-1000),
-  text-dark: map.get($neutrals, dark-900),
-  skeleton-from: hsl(54, 100%, 60%),
-  skeleton-to: hsl(54, 100%, 90%),
+  text-dark: hsl(0, 10%, 9%), // ink
+  skeleton-from: hsl(46, 100%, 72%), // gualda-soft
+  skeleton-to: hsl(44, 100%, 92%), // paper
   // focus: o.opacify(map.get($neutrals, primary), 48),
   // scrollbar-thumb: o.opacify(map.get($neutrals, primary), 30),
   // scrollbar-thumb-hover: map.get($neutrals, primary),
   // border-default: map.get($neutrals, primary),
-  notification: hsl(0, 100%, 57%)
+  notification: hsl(0, 100%, 57%),
+  // Rojo y gualda redesign
+  rojo: hsl(354, 89%, 41%),
+  rojo-deep: hsl(354, 87%, 30%),
+  gualda: hsl(46, 100%, 50%),
+  gualda-soft: hsl(46, 100%, 72%),
+  ink: hsl(0, 10%, 9%),
+  paper: hsl(44, 100%, 92%),
 );
 
 $shared: map.merge($core, $shared);
@@ -39,8 +47,8 @@ $light: (
   text-main: map.get($shared, text-dark),
   text-invert: map.get($shared, text-light),
   text-fade: map.get($neutrals, dark-100),
-  background-main: map.get($shared, light-900),
-  background-secondary: map.get($shared, light-1000),
+  background-main: map.get($shared, paper),
+  background-secondary: #fffdf7, // card white
   background-tertiary: map.get($shared, light-700),
   background-invert: map.get($shared, dark-900),
   box-shadow: hsl(220, 11%, 11%),
@@ -56,8 +64,8 @@ $light: (
   safe: hsl(112, 92%, 49%),
   success: hsl(112, 92%, 49%),
   info: hsl(201, 100%, 67%),
-  quotes: map.get($shared, light-100),
-  navigation-buttons-background: map.get($shared, light-800),
+  quotes: hsl(354, 60%, 78%), // rojo-deep tint
+  navigation-buttons-background: map.get($shared, gualda),
 );
 
 $default: map.merge($shared, $light);
@@ -83,6 +91,6 @@ $dark: (
   safe: hsl(112, 87%, 33%),
   success: hsl(112, 87%, 33%),
   info: hsl(201, 72%, 43%),
-  quotes: map.get($shared, dark-100),
-  navigation-buttons-background: map.get($shared, dark-100),
+  quotes: hsl(354, 60%, 78%),
+  navigation-buttons-background: map.get($shared, gualda),
 );

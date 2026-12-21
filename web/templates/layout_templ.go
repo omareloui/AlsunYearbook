@@ -42,7 +42,7 @@ func head(p Page) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "</title><meta name=\"theme-color\" content=\"#ffee57\"><meta name=\"description\" content=\"A yearbook for University of Ain Shams' Alsun's class of 2017/2021.\"><meta property=\"og:url\" content=\"https://alsun.omareloui.com\"><meta property=\"og:title\" content=\"Alsun Yearbook\"><meta property=\"og:type\" content=\"website\"><meta property=\"og:site_name\" content=\"Alsun Yearbook\"><meta property=\"og:description\" content=\"A yearbook for University of Ain Shams' Alsun's class of 2017/2021.\"><meta property=\"og:image\" content=\"https://alsun.omareloui.com/static/images/heading.png\"><meta property=\"og:image:type\" content=\"image/png\"><meta property=\"og:image:width\" content=\"1280\"><meta property=\"og:image:height\" content=\"640\"><meta name=\"twitter:card\" content=\"summary_large_image\"><meta property=\"twitter:domain\" content=\"alsun.omareloui.com\"><meta property=\"twitter:url\" content=\"https://alsun.omareloui.com\"><meta name=\"twitter:title\" content=\"Alsun Yearbook\"><meta name=\"twitter:description\" content=\"A yearbook for University of Ain Shams' Alsun's class of 2017/2021.\"><meta name=\"twitter:image\" content=\"https://alsun.omareloui.com/static/images/heading.png\"><link rel=\"apple-touch-icon\" href=\"/static/icons/logo_x180.png\"><link rel=\"icon\" type=\"image/x-icon\" href=\"/favicon.ico\"><link rel=\"manifest\" href=\"/site.webmanifest\"><link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin><link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Cairo:wght@600&family=Noto+Emoji&family=Raleway:wght@600;700;800;900&display=swap\"><link rel=\"stylesheet\" href=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "</title><meta name=\"theme-color\" content=\"#1a1414\"><meta name=\"description\" content=\"A yearbook for University of Ain Shams' Alsun's class of 2017/2021.\"><meta property=\"og:url\" content=\"https://alsun.omareloui.com\"><meta property=\"og:title\" content=\"Alsun Yearbook\"><meta property=\"og:type\" content=\"website\"><meta property=\"og:site_name\" content=\"Alsun Yearbook\"><meta property=\"og:description\" content=\"A yearbook for University of Ain Shams' Alsun's class of 2017/2021.\"><meta property=\"og:image\" content=\"https://alsun.omareloui.com/static/images/heading.png\"><meta property=\"og:image:type\" content=\"image/png\"><meta property=\"og:image:width\" content=\"1280\"><meta property=\"og:image:height\" content=\"640\"><meta name=\"twitter:card\" content=\"summary_large_image\"><meta property=\"twitter:domain\" content=\"alsun.omareloui.com\"><meta property=\"twitter:url\" content=\"https://alsun.omareloui.com\"><meta name=\"twitter:title\" content=\"Alsun Yearbook\"><meta name=\"twitter:description\" content=\"A yearbook for University of Ain Shams' Alsun's class of 2017/2021.\"><meta name=\"twitter:image\" content=\"https://alsun.omareloui.com/static/images/heading.png\"><link rel=\"apple-touch-icon\" href=\"/static/icons/logo_x180.png\"><link rel=\"icon\" type=\"image/x-icon\" href=\"/favicon.ico\"><link rel=\"manifest\" href=\"/site.webmanifest\"><link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin><link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@600&family=Noto+Emoji&family=Raleway:wght@600;700;800;900&display=swap\"><link rel=\"stylesheet\" href=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -328,6 +328,10 @@ func Navbar(p Page) templ.Component {
 			templ_7745c5c3_Var12 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 21, "<header class=\"s-navbar navbar\">")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
 		templ_7745c5c3_Var13 := templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
 			templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
 			templ_7745c5c3_Buffer, templ_7745c5c3_IsBuffer := templruntime.GetBuffer(templ_7745c5c3_W)
@@ -340,39 +344,31 @@ func Navbar(p Page) templ.Component {
 				}()
 			}
 			ctx = templ.InitializeContext(ctx)
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 21, "<div class=\"head\"><a href=\"/\" class=\"logo-link logo-link--wide\" aria-label=\"Home\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 22, "<div class=\"head\"><a href=\"/\" class=\"logo-link logo-link--wide\" aria-label=\"Home\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = Logo("logo", "var(--clr-text-dark)").Render(ctx, templ_7745c5c3_Buffer)
+			templ_7745c5c3_Err = Logo("logo", "var(--clr-gualda)").Render(ctx, templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 22, "</a> <a href=\"/yearbook\" class=\"logo-link logo-link--narrow\" aria-label=\"Yearbook\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 23, "<span class=\"logo-text\">Alsun<small>Yearbook</small></span></a> <a href=\"/yearbook\" class=\"logo-link logo-link--narrow\" aria-label=\"Yearbook\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = Logo("logo", "var(--clr-text-dark)").Render(ctx, templ_7745c5c3_Buffer)
+			templ_7745c5c3_Err = Logo("logo", "var(--clr-gualda)").Render(ctx, templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 23, "</a> <button type=\"button\" class=\"s-button-base s-navbar-burgerbutton burger-button\" data-burger aria-label=\"Menu\" aria-expanded=\"false\"><div class=\"line\"></div><div class=\"line\"></div><div class=\"line\"></div></button></div><nav class=\"body\" data-nav><ul><div class=\"links-block links-block--nav\"><li><a href=\"/yearbook\">Yearbook</a></li><li><a href=\"/profile/edit\">Edit profile</a></li>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 24, "<span class=\"logo-text\">Alsun<small>Yearbook</small></span></a> <button type=\"button\" class=\"s-button-base s-navbar-burgerbutton burger-button\" data-burger aria-label=\"Menu\" aria-expanded=\"false\"><div class=\"line\"></div><div class=\"line\"></div><div class=\"line\"></div></button></div><nav class=\"body\" data-nav><ul><div class=\"links-block links-block--nav\"><li><a href=\"/yearbook\">Yearbook</a></li><li><a href=\"/profile/edit\">Edit profile</a></li>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			if p.hasAuthority() {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 24, "<li><a href=\"/dashboard\">Dashboard</a></li>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 25, "<li><a href=\"/dashboard\">Dashboard</a></li>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 25, "</div><div class=\"nav-line\">")
-			if templ_7745c5c3_Err != nil {
-				return templ_7745c5c3_Err
-			}
-			templ_7745c5c3_Err = LineBreak("0px", "80%").Render(ctx, templ_7745c5c3_Buffer)
-			if templ_7745c5c3_Err != nil {
-				return templ_7745c5c3_Err
 			}
 			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 26, "</div><div class=\"links-block links-block--auth\"><li><form method=\"post\" action=\"/signout\"><button type=\"submit\" class=\"s-button-base normalized\">Logout</button></form></li></div></ul></nav>")
 			if templ_7745c5c3_Err != nil {
@@ -380,11 +376,11 @@ func Navbar(p Page) templ.Component {
 			}
 			return nil
 		})
-		templ_7745c5c3_Err = Container("div", "s-navbar navbar", false).Render(templ.WithChildren(ctx, templ_7745c5c3_Var13), templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = Container("div", "navbar__inner", false).Render(templ.WithChildren(ctx, templ_7745c5c3_Var13), templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 27, "<div class=\"s-navbar\"><div class=\"nav-overlay\" data-nav-overlay></div></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 27, "<div class=\"navbar__stripe\" aria-hidden=\"true\"></div></header><div class=\"s-navbar\"><div class=\"nav-overlay\" data-nav-overlay></div></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

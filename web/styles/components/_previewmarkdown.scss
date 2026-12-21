@@ -1,4 +1,4 @@
-// components/PreviewMarkDown/index.vue <style scoped lang="scss">
+// components/PreviewMarkDown/index.vue, rojo y gualda: ink text, red links, gold marks.
 @use "../mixins" as *;
 
 .skeleton-loading {
@@ -6,7 +6,7 @@
   gap: 8px;
 
   > div {
-    opacity: 0.4;
+    opacity: 0.6;
     animation: skeleton-loading 1s linear infinite alternate;
     @include h(25px);
 
@@ -27,36 +27,100 @@
 
 .content {
   @include break-word;
+  color: var(--clr-ink);
 
-  :is(h1, h2, h3, h4, h5, h6, p, pre, blockquote, q:not(:last-child)) {
-    @include mb(5px);
+  :is(p, li, blockquote, td, th) {
+    font-family: var(--ff-main);
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.6;
   }
 
-  ul, ol {
-    @include pl(20px);
+  :is(h1, h2, h3, h4, h5, h6) {
+    @include poster-heading(1.3rem, 1.15);
+  }
+
+  :is(strong, b, em, i, a, code, mark, del, s, span) {
+    font: inherit;
+  }
+
+  :is(strong, b) {
+    font-weight: 800;
+  }
+
+  :is(em, i) {
+    font-style: italic;
+  }
+
+  :is(h1, h2, h3, h4, h5, h6, p, pre, blockquote, q:not(:last-child)) {
+    @include mb(6px);
+  }
+
+  ul,
+  ol {
+    @include pl(22px);
+  }
+
+  li::marker {
+    color: var(--clr-rojo);
+  }
+
+  a {
+    color: var(--clr-rojo);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 2px;
+
+    &:hover {
+      color: var(--clr-rojo-deep);
+      background-color: var(--clr-gualda-soft);
+    }
+  }
+
+  mark {
+    padding: 0 3px;
+    color: var(--clr-ink);
+    background-color: var(--clr-gualda);
+  }
+
+  blockquote {
+    padding: 4px 0 4px 14px;
+    border-left: 4px solid var(--clr-rojo);
+    color: color-mix(in srgb, var(--clr-ink) 80%, transparent);
   }
 
   hr {
-    @include my(10px);
+    @include my(12px);
+    border: none;
+    border-top: 2px dashed var(--clr-ink);
   }
 
   img {
     @include w(max 100%);
     object-fit: cover;
-    @include br-md;
+    border: 3px solid var(--clr-ink);
+  }
+
+  code {
+    font-family: ui-monospace, monospace;
+    font-size: 0.9em;
   }
 
   p code {
-    @include clr-bg;
-    @include pa(2px 3px);
-    @include ma(-2px -3px);
-    @include br-sm;
+    padding: 1px 4px;
+    background-color: var(--clr-gualda-soft);
+    border: 1px solid var(--clr-ink);
   }
 
   pre {
-    @include clr-bg;
-    @include pa(10px 20px);
-    @include br-sm;
+    padding: 10px 16px;
+    overflow-x: auto;
+    color: var(--clr-paper);
+    background-color: var(--clr-ink);
+
+    code {
+      font-family: ui-monospace, monospace;
+      color: inherit;
+    }
   }
 }
-

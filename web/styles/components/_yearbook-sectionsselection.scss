@@ -1,48 +1,68 @@
-// components/Yearbook/SectionsSelection.vue <style scoped lang="scss">
+// components/Yearbook/SectionsSelection.vue, rojo y gualda redesign: two poster tickets.
 @use "../mixins" as *;
 
 .section-selection {
-  @include clr-bg(secondary);
-  @include br-bl;
-  @include pa(15px);
-  @include ma(25px auto);
-  @include w(max 580px);
-
-  @include grid($gap: 20px, $center: true, $columns: repeat(2, 1fr));
-
-  @include float(2);
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin: 36px auto 0;
 
   .section-button {
-    @include clr-bg(secondary);
-    @include capitalize;
-    @include br-bl;
-    @include pa(8px 10px);
-
-    @include w(100%);
-
-    @include fs-base;
-    @include fw-extrabold;
-
-    @include tran;
-
+    position: relative;
+    flex: 1 1 0;
+    max-width: 230px;
+    padding: 12px 18px;
+    text-align: center;
+    text-decoration: none;
+    font-family: var(--ff-display);
+    font-size: clamp(1.2rem, 4vw, 1.6rem);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--clr-ink);
+    background-color: var(--clr-paper);
+    border: 3px solid var(--clr-ink);
+    box-shadow: 5px 5px 0 var(--clr-ink);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
     @include remove-android-highlight;
 
-    &--current {
-      @include clr-bg(primary);
-      @include clr-txt(dark);
+    // Ticket notches.
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background-color: var(--clr-paper);
+      border: 3px solid var(--clr-ink);
+      transform: translateY(-50%);
+    }
+    &::before {
+      left: -9px;
+      clip-path: inset(0 0 0 50%);
+    }
+    &::after {
+      right: -9px;
+      clip-path: inset(0 50% 0 0);
     }
 
-    @include lt-mobile {
-      @include fs-lg;
+    &:hover,
+    &:focus-visible {
+      outline: none;
+      transform: translate(-2px, -2px);
+      box-shadow: 7px 7px 0 var(--clr-ink);
+    }
+
+    &--current {
+      color: var(--clr-gualda);
+      background-color: var(--clr-rojo);
+      transform: rotate(-1.5deg);
+
+      &:hover,
+      &:focus-visible {
+        transform: rotate(-1.5deg) translate(-2px, -2px);
+      }
     }
   }
-}
-
-
-// Go port: the tabs are links (?section=…) instead of buttons.
-.section-selection .section-button {
-  display: block;
-  text-align: center;
-  text-decoration: none;
-  color: var(--clr-text-main);
 }

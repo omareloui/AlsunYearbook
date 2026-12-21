@@ -5,6 +5,7 @@
 
   // ---- Toasts (Notify) -------------------------------------------------------
   const FADE = 500;
+  const TOAST_TITLES = { success: "Done", error: "Error", warn: "Careful", info: "Note" };
   function toast({ type = "info", message, duration } = {}) {
     const stack = document.getElementById("notifications");
     if (!stack || !message) return;
@@ -12,7 +13,13 @@
     el.className = `notification notification--${type} notification--shown`;
     const content = document.createElement("div");
     content.className = "notification__content";
-    content.textContent = message;
+    const title = document.createElement("strong");
+    title.className = "notification__title";
+    title.textContent = TOAST_TITLES[type] || TOAST_TITLES.info;
+    const body = document.createElement("span");
+    body.className = "notification__message";
+    body.textContent = message;
+    content.append(title, body);
     content.style.transition = `opacity ${FADE}ms`;
     content.style.opacity = "0";
     el.append(content);

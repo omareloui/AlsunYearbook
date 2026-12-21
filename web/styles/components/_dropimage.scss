@@ -1,32 +1,30 @@
-// components/DropImage/index.vue <style scoped lang="scss">
+// components/DropImage/index.vue, rojo y gualda: a dashed ink box that turns gold while dragging.
 @use "../mixins" as *;
 
 .drop {
-  --height: 100px;
-  @include center-text;
-  @include h(var(--height));
-  @include my(20px);
-  @include br-lg;
-  @include tran;
-
-  @include float(1);
-  @include brdr(primary);
-
+  --height: 110px;
   display: none;
+  height: var(--height);
+  margin: 20px 0;
+  text-align: center;
+  color: var(--clr-ink);
+  background-color: color-mix(in srgb, var(--clr-paper) 60%, #fff);
+  border: 3px dashed var(--clr-ink);
+  border-radius: 0;
+  transition: background-color 0.15s ease, transform 0.15s ease;
 
   @include lt-mobile {
     @include grid($center: true);
   }
 
   &--highlighted {
-    @include clr-bg(primary);
-    @include brdr(text-main, $style: dashed);
+    background-color: var(--clr-gualda);
+    border-style: solid;
+    transform: scale(1.01);
   }
 
   &__content {
-    @include block;
-    @include fw-semibold;
-    @include fs-lg;
+    display: block;
     @include size(calc(var(--height) / 2));
 
     svg {
@@ -34,4 +32,3 @@
     }
   }
 }
-

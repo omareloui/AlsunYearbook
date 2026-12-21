@@ -1,40 +1,66 @@
-// components/Notify/index.vue <style scoped lang="scss">
+// components/Notify/index.vue, rojo y gualda: ink cards with a coloured bar and an Anton title.
 @use "../mixins" as *;
 
-$offset: 10px;
+$offset: 14px;
 
 .notifications {
   z-index: 999;
-  @include grid($gap: 5px);
+  display: grid;
+  gap: 10px;
   @include pos-f(bottom $offset right $offset);
-  @include w(100%);
+  width: calc(100% - #{$offset * 2});
   @include not-clickable;
 
+  @include lt-tablet {
+    width: auto;
+  }
+
   .notification {
-    @include grid($center-v: true);
-    justify-self: right;
-    width: calc(100% - #{$offset} * 2);
-    @include center-text;
-    @include fs-lg;
+    --bar: var(--clr-gualda);
+    justify-self: end;
+    width: 100%;
 
     @include lt-tablet {
-      @include w(auto);
+      width: auto;
+      min-width: 280px;
       max-width: calc(var(--screen-tablet) - #{$offset * 2});
-      text-align: left;
     }
 
     &__content {
-      @include br-lg;
-      @include pa(10px 20px);
-      @include clr-txt(light);
+      display: grid;
+      gap: 2px;
+      padding: 10px 18px 12px 16px;
+      font-family: var(--ff-main);
+      font-weight: 700;
+      font-size: 0.98rem;
+      line-height: 1.4;
+      color: var(--clr-paper);
+      background-color: var(--clr-ink);
+      border: 3px solid var(--clr-ink);
+      border-left: 10px solid var(--bar);
+      box-shadow: 5px 5px 0 var(--bar);
     }
 
-    // Set notifications colors
-    @each $type in success error warn info {
-      &--#{$type} .notification__content {
-        @include clr-bg($type);
-      }
+    &__title {
+      @include poster-heading(1.05rem, 1.2);
+      letter-spacing: 0.08em;
+      color: var(--bar);
+    }
+
+    &--error {
+      --bar: var(--clr-rojo);
+    }
+    &--error .notification__title {
+      color: #ff6b75;
+    }
+    &--success {
+      --bar: hsl(140, 60%, 42%);
     }
   }
 }
 
+// The message under the title (the `*` reset sets every element's font).
+.notification__message {
+  font: inherit;
+  color: inherit;
+}

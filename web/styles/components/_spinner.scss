@@ -1,4 +1,4 @@
-// components/Spinner/index.vue <style scoped lang="scss">
+// components/Spinner/index.vue, rojo y gualda.
 @use "../mixins" as *;
 
 .loader {
@@ -7,21 +7,16 @@
 
   &__spinner {
     --size: 50px;
-    @include size(var(--size));
-    @include br-cr;
-    @include pos-r;
-    @include inline-block;
-
-    animation: rotation 1s linear infinite;
-
-    &:after {
-      content: "";
-      @include center;
-      @include size(var(--size));
-      @include br-cr;
-      @include brdr(none, 5px);
-      @include clr(primary, border-bottom-color);
-    }
+    position: relative;
+    display: inline-block;
+    width: var(--size);
+    height: var(--size);
+    border: 6px solid var(--clr-gualda);
+    border-bottom-color: var(--clr-rojo);
+    border-top-color: var(--clr-rojo);
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px var(--clr-ink), inset 0 0 0 3px var(--clr-ink);
+    animation: rotation 0.9s linear infinite;
   }
 }
 
@@ -30,4 +25,3 @@
     transform: rotate(360deg);
   }
 }
-

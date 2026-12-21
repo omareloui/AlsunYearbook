@@ -1,32 +1,23 @@
-// components/Input/Textarea.vue <style scoped lang="scss">
+// components/Input/Textarea.vue, rojo y gualda.
 @use "../mixins" as *;
 
 .textarea-field {
-  @include pos-r;
+  position: relative;
 
   textarea {
-    @include brdr(none);
-    @include clr-bg(input-bg);
-    @include br-lg;
-    @include pa(8px 10px);
-    @include block;
-    @include w(100%);
-
+    @include poster-field;
+    min-height: 7em;
     resize: vertical;
   }
 
   label {
-    @include mb(4px);
-    @include block;
-    @include fw-semibold;
-    @include fs-lg;
+    @include poster-field-label;
   }
 
   &__required-patch {
-    @include pos-a(right 15px top 3em);
-    @include clr-bg(danger);
-    @include size(8px);
-    @include br-cr;
+    position: absolute;
+    right: 14px;
+    top: 46px;
+    @include poster-required-patch;
   }
 }
-
