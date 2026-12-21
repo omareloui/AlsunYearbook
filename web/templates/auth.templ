@@ -2,39 +2,41 @@ package templates
 
 templ LandingPage(p Page) {
 	@LandingLayout(p) {
-		<div class="s-page-landing">
-			<h1 class="heading">Alsun's Yearbook</h1>
-			<div class="subheading">
-				<div class="subheading__department">Spanish Department</div>
-				<div class="subheading__class">Class of 2017/2021</div>
-			</div>
-			@Image(ImageOpts{Class: "s-image-landingpage image alsun-image", Src: "/static/images/homepage.jpg", Alt: "Class image", BorderRadius: "lg", Eager: true}) {
-				<div class="fade-overlay" data-shown-class="fade-overlay--shown"></div>
-				<div class="text" data-shown-class="text--shown">
-					<div class="line-1">Class of 2021</div>
-					<div class="line-2">Spanish Department</div>
+		<div class="s-page-landing landing-page">
+			<header class="landing-page__head">
+				<p class="landing-page__kicker">Ain Shams University · Faculty of Alsun · Spanish Department</p>
+				<h1 class="landing-page__title">Alsun's Yearbook</h1>
+				@classLockup(false, "")
+			</header>
+			<figure class="s-image-landingpage photo">
+				@Image(ImageOpts{Class: "photo__image", Src: "/static/images/homepage.jpg", Alt: "The class of 2021, Spanish Department", BorderRadius: "none", Eager: true})
+				<figcaption class="photo__caption">
+					<span class="photo__caption-line">Class of 2021</span>
+					<span class="photo__caption-line photo__caption-line--small">Spanish Department</span>
+				</figcaption>
+			</figure>
+			<div class="landing-page__about">
+				<p class="landing-page__about-text">
+					This is for the journey we all shared together. We made a lot of memories
+					in those short 4 years, which changed a lot of us. This quarantine made us
+					realize how much we could miss that place; not for the studying and
+					lectures rather for the friends we made there, at least for the most of
+					us.
+				</p>
+				<div class="landing-page__actions">
+					if p.Me != nil {
+						@LinkButton("/yearbook", "", true, true) {
+							To The Yearbook
+						}
+					} else {
+						@LinkButton("/signup", "", true, true) {
+							Signup
+						}
+						@LinkButton("/signin", "", false, true) {
+							Signin
+						}
+					}
 				</div>
-			}
-			<div class="about-us">
-				This is for the journey we all shared together. We made a lot of memories
-				in those short 4 years, which changed a lot of us. This quarantine made us
-				realize how much we could miss that place; not for the studying and
-				lectures rather for the friends we made there, at least for the most of
-				us.
-			</div>
-			<div class="action-links">
-				if p.Me != nil {
-					@LinkButton("/yearbook", "action-links__link action-links__link--cta", true, true) {
-						To The Yearbook
-					}
-				} else {
-					@LinkButton("/signup", "action-links__link action-links__link--cta", true, true) {
-						Signup
-					}
-					@LinkButton("/signin", "action-links__link", false, true) {
-						Signin
-					}
-				}
 			</div>
 		</div>
 	}
@@ -54,36 +56,49 @@ func (f SignForm) err(field string) string { return f.Errors[field] }
 
 templ SignPage(p Page, f SignForm) {
 	@LandingLayout(p) {
-		@Container("main", "s-page-signin s-page-signup sign", false) {
-			if f.Up {
-				<h1>Signup</h1>
-			} else {
-				<h1>Signin</h1>
-			}
-			@signForm(f)
-			<article class="description">
+		<main class="s-page-signin s-page-signup sign">
+			<div class="sign__ticket">
+				<p class="sign__kicker">Alsun's Yearbook</p>
 				if f.Up {
-					<p>
-						You should be part of the yearbook to be able to browse it. If you're one
-						of Alsun's Spanish department, class 2017/2021 and you can't reach the
-						yearbook feel free to contact
-						<a href="https://t.me/omareloui">Omar Eloui</a>.
-					</p>
-					<p>
-						If you're interested in having a visitor account you can contact him
-						too.
-					</p>
+					<h1 class="sign__title">Signup</h1>
 				} else {
-					If you forgot your password you can contact
-					<a href="https://t.me/omareloui">Omar Eloui</a>.
+					<h1 class="sign__title">Signin</h1>
 				}
-			</article>
-		}
+				<div class="sign__perf" aria-hidden="true"></div>
+				@signForm(f)
+				<div class="sign__perf" aria-hidden="true"></div>
+				<article class="sign__description">
+					if f.Up {
+						<p>
+							You should be part of the yearbook to be able to browse it. If you're one
+							of Alsun's Spanish department, class 2017/2021 and you can't reach the
+							yearbook feel free to contact
+							<a href="https://t.me/omareloui">Omar Eloui</a>.
+						</p>
+						<p>
+							If you're interested in having a visitor account you can contact him
+							too.
+						</p>
+					} else {
+						<p>
+							If you forgot your password you can contact
+							<a href="https://t.me/omareloui">Omar Eloui</a>.
+						</p>
+					}
+				</article>
+			</div>
+		</main>
 	}
 }
 
 templ signForm(f SignForm) {
 	<div class="s-auth-signform" id="sign-form">
+		if f.Up {
+			<p class="step-stamp">
+				<span class="step-stamp__label">Step</span>
+				<span class="step-stamp__count">{ signStep(f) } / 2</span>
+			</p>
+		}
 		if f.Up && f.ConfirmedFB == "" {
 			<div class="form-container">
 				@Form("", templ.Attributes{"method": "post", "action": "/signup/check-fb", "hx-post": "/signup/check-fb",
@@ -115,6 +130,14 @@ templ signForm(f SignForm) {
 			}
 		</div>
 	</div>
+}
+
+// signStep is the signup step: 1 checks the Facebook link, 2 picks the credentials.
+func signStep(f SignForm) string {
+	if f.ConfirmedFB == "" {
+		return "1"
+	}
+	return "2"
 }
 
 func signLabel(f SignForm) string {

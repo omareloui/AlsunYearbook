@@ -1,65 +1,49 @@
-// components/Image/LandingPage.vue <style scoped lang="scss">
+// components/Image/LandingPage.vue, rojo y gualda: the class photo framed like a yearbook card,
+// tilted, with a red caption band.
 @use "../mixins" as *;
 
-.image {
-  aspect-ratio: 1.5;
-
-  .fade-overlay {
-    @include pos-a(top 0 left 0);
-    @include size(100% 110%);
-    @include tran($timing-function: ease-out-sine);
-
-    background-image: linear-gradient(
-      180deg,
-      rgba(255, 238, 88, 0) 60%,
-      rgba(255, 238, 88, 0.62) 100%
-    );
-    background-position: 0 100%;
-    background-repeat: no-repeat;
-    background-size: 100% 100%;
-
-    opacity: 0;
-
-    @include lt-tablet {
-      &--shown {
-        opacity: 1;
-      }
-    }
-  }
-
-  .text {
-    @include tran;
-    @include pos-a(top 75% left 4%);
-    @include fw-black;
-    @include fs-2xl;
-    @include fix-numbers;
-
-    opacity: 0;
-
-    :first-child {
-      @include mb(5px);
-    }
-
-    @include lt-desktop {
-      top: 80%;
-    }
-
-    @include lt-tablet {
-      &--shown {
-        opacity: 1;
-      }
-    }
-  }
+.photo {
+  grid-area: photo;
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 10px 10px 0;
+  background-color: #fffdf7;
+  border: 3px solid var(--clr-ink);
+  box-shadow: 8px 8px 0 var(--clr-ink);
+  transform: rotate(-1.5deg);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 
   &:hover {
-    .text {
-      top: 110%;
-      opacity: 0;
-    }
+    transform: rotate(0deg) translate(-2px, -3px);
+    box-shadow: 11px 11px 0 var(--clr-ink);
+  }
 
-    .fade-overlay {
-      background-size: 100% 30%;
+  .photo__image {
+    aspect-ratio: 1.5;
+    border: 2px solid var(--clr-ink);
+  }
+
+  .photo__caption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px 12px;
+    margin: 10px -10px 0;
+    padding: 10px 14px 9px;
+    text-align: left;
+    color: var(--clr-gualda);
+    background-color: var(--clr-rojo);
+    border-top: 3px solid var(--clr-ink);
+  }
+
+  .photo__caption-line {
+    @include poster-heading(clamp(1.2rem, 4vw, 1.6rem), 1.1);
+
+    &--small {
+      @include poster-label(0.72rem);
+      color: var(--clr-paper);
     }
   }
 }
-

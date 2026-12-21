@@ -62,21 +62,25 @@ templ Layout(p Page) {
 	</html>
 }
 
-// LandingLayout is the logo, then the page (landing, sign in/up).
+// LandingLayout is the red poster backdrop with the gold logo, then the page (landing,
+// sign in/up).
 templ LandingLayout(p Page) {
 	<!DOCTYPE html>
 	<html lang="en">
 		@head(p)
 		<body>
-			@Container("main", "s-layouts-landing", false) {
-				<a href="/" aria-label="Home">
-					<div class="s-logo-landingpage logo">
-						@Logo("", "var(--clr-text-dark)")
-					</div>
-				</a>
-				{ children... }
-				@Notifications()
-			}
+			<div class="s-layouts-landing landing">
+				<div class="landing__sun" aria-hidden="true"></div>
+				@Container("div", "landing__inner", false) {
+					<a href="/" class="landing__logo-link" aria-label="Home">
+						<div class="s-logo-landingpage logo">
+							@Logo("", "var(--clr-gualda)")
+						</div>
+					</a>
+					{ children... }
+				}
+			</div>
+			@Notifications()
 		</body>
 	</html>
 }

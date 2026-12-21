@@ -1,0 +1,62 @@
+// NotFoundPage (templates/dashboard.templ), rojo y gualda: a big poster "404" on a red
+// sunburst, then the message and a way back.
+@use "../mixins" as *;
+
+.not-found {
+  display: block;
+  padding-bottom: 64px;
+
+  .not-found__poster {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    padding: 44px 16px 40px;
+    text-align: center;
+    background-color: var(--clr-rojo);
+  }
+
+  .not-found__sun {
+    @include sunburst(50%, 100%, 200vmax, 45%);
+  }
+
+  .not-found__kicker {
+    @include poster-kicker;
+    margin: 0 0 10px;
+  }
+
+  .not-found__code {
+    margin: 0;
+    @include poster-heading(clamp(7rem, 34vw, 15rem), 0.9);
+    letter-spacing: 0.02em;
+    color: var(--clr-gualda);
+    text-shadow:
+      6px 6px 0 var(--clr-ink),
+      12px 12px 0 var(--clr-rojo-deep);
+  }
+
+  .not-found__zero {
+    display: inline-block;
+    font: inherit;
+    color: var(--clr-paper);
+    transform: rotate(-8deg);
+  }
+
+  .not-found__band {
+    @include zigzag-edge;
+  }
+
+  .not-found__body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 26px;
+    padding-top: 40px;
+    text-align: center;
+  }
+
+  .not-found__message {
+    margin: 0;
+    @include poster-heading(clamp(1.5rem, 5vw, 2.2rem), 1.15);
+    color: var(--clr-ink);
+  }
+}

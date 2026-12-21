@@ -9,6 +9,7 @@
 
 @scope (.s-auth-signform) { @include meta.load-css("components/auth-signform"); }
 @scope (.s-button-base) { @include meta.load-css("components/button-base"); }
+@scope (.s-class-lockup) { @include meta.load-css("components/class-lockup"); }
 @scope (.s-container) { @include meta.load-css("components/container"); }
 @scope (.s-dashboard-actioncard) { @include meta.load-css("components/dashboard-actioncard"); }
 @scope (.s-dashboard-actions) { @include meta.load-css("components/dashboard-actions"); }
@@ -72,6 +73,7 @@
 @scope (.s-page-inbox) { @include meta.load-css("components/page-inbox"); }
 @scope (.s-page-landing) { @include meta.load-css("components/page-landing"); }
 @scope (.s-page-heading) { @include meta.load-css("components/page-heading"); }
+@scope (.s-page-not-found) { @include meta.load-css("components/page-not-found"); }
 @scope (.s-page-profile-edit) { @include meta.load-css("components/page-profile-edit"); }
 @scope (.s-page-sent-messages) { @include meta.load-css("components/page-sent-messages"); }
 @scope (.s-page-signin) { @include meta.load-css("components/page-signin"); }

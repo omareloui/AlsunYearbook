@@ -110,3 +110,46 @@
   background-color: var(--clr-rojo);
   border: 2px solid var(--clr-ink);
 }
+
+// Sunburst rays fanning out from ($x, $y) of the element: put it on an empty, absolutely
+// placed, aria-hidden layer behind the content.
+@mixin sunburst($x: 50%, $y: 100%, $size: 220vmax, $fade: 45%) {
+  position: absolute;
+  z-index: -1;
+  left: $x;
+  top: $y;
+  width: $size;
+  height: $size;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  background: repeating-conic-gradient(
+    color-mix(in srgb, var(--clr-gualda) 22%, transparent) 0deg 4deg,
+    transparent 4deg 10deg
+  );
+  -webkit-mask-image: radial-gradient(closest-side, #000 8%, transparent $fade);
+  mask-image: radial-gradient(closest-side, #000 8%, transparent $fade);
+}
+
+// A zigzag edge: $color teeth pointing down into $below.
+@mixin zigzag-edge($color: var(--clr-rojo), $below: var(--clr-paper), $height: 14px) {
+  $tooth: $height * 2;
+  height: $height;
+  background:
+    conic-gradient(from 135deg at 50% 0, $color 90deg, transparent 0) #{0 0} / #{$tooth $height} repeat-x,
+    $below;
+}
+
+// The gold kicker chip over a red poster ("Ain Shams University · …").
+@mixin poster-kicker {
+  display: inline-block;
+  padding: 6px 12px;
+  font-family: var(--ff-main);
+  font-weight: 800;
+  font-size: clamp(0.62rem, 1.8vw, 0.8rem);
+  line-height: 1.6;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--clr-ink);
+  background-color: var(--clr-gualda);
+  box-shadow: 4px 4px 0 var(--clr-ink);
+}

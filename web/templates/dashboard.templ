@@ -504,9 +504,19 @@ templ topList(list []store.UserCount, unit string, incoming bool) {
 
 templ NotFoundPage(p Page, message string) {
 	@Layout(p) {
-		@Container("main", "s-page-not-found", false) {
-			<h1 class="heading">{ message }</h1>
-			<p><a href="/yearbook">Back to the yearbook</a></p>
-		}
+		<main class="s-page-not-found not-found">
+			<div class="not-found__poster">
+				<div class="not-found__sun" aria-hidden="true"></div>
+				<p class="not-found__kicker">Page not found</p>
+				<h1 class="not-found__code" aria-label="404">4<span class="not-found__zero">0</span>4</h1>
+			</div>
+			<div class="not-found__band" aria-hidden="true"></div>
+			@Container("div", "not-found__body", false) {
+				<p class="not-found__message">{ message }</p>
+				@LinkButton("/yearbook", "", true, true) {
+					Back to the yearbook
+				}
+			}
+		</main>
 	}
 }

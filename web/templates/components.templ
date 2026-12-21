@@ -307,3 +307,25 @@ templ Markdown(cls, html string) {
 templ submitText(text string) {
 	{ text }
 }
+
+// classLockup is the "Class of 2017–2021" poster lockup (yearbook masthead, landing page),
+// an <h1> when heading is set, else a <p>. lead is an optional small first line.
+templ classLockup(heading bool, lead string) {
+	if heading {
+		<h1 class="s-class-lockup lockup">
+			@classLockupLines(lead)
+		</h1>
+	} else {
+		<p class="s-class-lockup lockup">
+			@classLockupLines(lead)
+		</p>
+	}
+}
+
+templ classLockupLines(lead string) {
+	if lead != "" {
+		<span class="lockup__line lockup__line--small">{ lead }</span>
+	}
+	<span class="lockup__line">Class of</span>
+	<span class="lockup__line lockup__line--years">2017<span class="lockup__dash">–</span>2021</span>
+}

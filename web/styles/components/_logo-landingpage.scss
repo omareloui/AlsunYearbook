@@ -1,21 +1,18 @@
-// components/Logo/LandingPage.vue <style scoped lang="scss">
+// components/Logo/LandingPage.vue, rojo y gualda: the gold logo with a hard ink shadow.
 @use "../mixins" as *;
 
 .logo {
-  margin: auto;
-  @include clr-bg(primary);
-  @include br-md;
-  @include w(60px);
-  @include grid($center: true);
-
-  aspect-ratio: 0.85;
+  width: 58px;
+  transition: transform 0.15s ease;
 
   svg {
-    @include size(60%);
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(4px 4px 0 var(--clr-ink));
   }
 
-  @include lt-desktop {
-    @include w(80px);
+  &:hover {
+    transform: rotate(-4deg);
   }
 }
-

@@ -1,16 +1,105 @@
-// pages/signin/index.vue <style scoped lang="scss">
+// pages/signin + pages/signup (SignPage carries both scopes; _page-signup.scss is empty),
+// rojo y gualda: the form on a paper ticket with notched perforations, over the red poster.
 @use "../mixins" as *;
 
-h1,
-.description {
-  @include center-text;
-}
+.sign {
+  --ticket-pad: 22px;
+  --notch: 26px;
 
-h1 {
-  @include mb(30px);
-}
+  padding-top: 8px;
 
-.description {
-  @include mt(40px);
-}
+  .sign__ticket {
+    position: relative;
+    max-width: 470px;
+    margin: 0 auto;
+    padding: 24px var(--ticket-pad) 22px;
+    color: var(--clr-ink);
+    background-color: var(--clr-paper);
+    border: 3px solid var(--clr-ink);
+    box-shadow: 8px 8px 0 var(--clr-ink);
 
+    @include lt-mobile {
+      --ticket-pad: 34px;
+    }
+  }
+
+  .sign__kicker {
+    margin: 0 0 6px;
+    text-align: center;
+    @include poster-label(0.7rem);
+    letter-spacing: 0.2em;
+    color: color-mix(in srgb, var(--clr-ink) 70%, transparent);
+  }
+
+  .sign__title {
+    margin: 0;
+    text-align: center;
+    @include poster-heading(clamp(2.6rem, 11vw, 3.6rem), 1);
+    color: var(--clr-rojo);
+    text-shadow: 3px 3px 0 var(--clr-gualda);
+  }
+
+  // A dashed perforation with a half-circle notch cut into each side of the ticket. Each
+  // notch is centred on the ticket's 3px border and clipped to the part inside it.
+  .sign__perf {
+    position: relative;
+    margin: 22px calc(var(--ticket-pad) * -1);
+    border-top: 3px dashed var(--clr-ink);
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      top: calc(var(--notch) / -2 - 1.5px);
+      box-sizing: border-box;
+      width: var(--notch);
+      height: var(--notch);
+      border-radius: 50%;
+      background-color: var(--clr-rojo);
+      border: 3px solid var(--clr-ink);
+    }
+    &::before {
+      left: calc(var(--notch) / -2 - 1.5px);
+      clip-path: inset(0 0 0 calc(50% - 1.5px));
+    }
+    &::after {
+      right: calc(var(--notch) / -2 - 1.5px);
+      clip-path: inset(0 calc(50% - 1.5px) 0 0);
+    }
+  }
+
+  // The form needs no card of its own on the ticket.
+  .sign__ticket form {
+    max-width: none;
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .sign__description {
+    text-align: center;
+
+    p {
+      margin: 0;
+      font-family: var(--ff-main);
+      font-weight: 600;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: color-mix(in srgb, var(--clr-ink) 85%, transparent);
+
+      & + p {
+        margin-top: 10px;
+      }
+    }
+
+    a {
+      font: inherit;
+      font-weight: 800;
+      color: var(--clr-rojo);
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 2px;
+    }
+  }
+}
