@@ -29,7 +29,10 @@ func (s *Server) yearbook(w http.ResponseWriter, r *http.Request) {
 		s.serverError(w, r, err)
 		return
 	}
-	d := templates.YearbookData{Section: section, Query: query, CloseFriends: friends}
+	d := templates.YearbookData{Section: section, Query: query, CloseFriends: friends, No: map[string]int{}}
+	for i, u := range users {
+		d.No[u.ID] = i + 1
+	}
 	if perm.InYearbook(m.Role) {
 		if d.UnreadFrom, d.UnreadTotal, err = s.store.UnreadFrom(ctx, m.ID); err != nil {
 			s.serverError(w, r, err)
@@ -89,12 +92,23 @@ func (s *Server) userPageData(r *http.Request, u store.User) (templates.UserPage
 		return d, err
 	}
 	d.Prev, d.Next = neighbors(section, u.ID)
+	d.No = position(section, u.ID)
 	friends, err := s.store.CloseFriendIDs(r.Context(), me(r).ID)
 	if err != nil {
 		return d, err
 	}
 	d.CloseFriend = friends[u.ID]
 	return d, nil
+}
+
+// position is id's 1-based place in users (its Nº on the yearbook page), 0 when missing.
+func position(users []store.User, id string) int {
+	for i, u := range users {
+		if u.ID == id {
+			return i + 1
+		}
+	}
+	return 0
 }
 
 // neighbors returns the users before and after id, wrapping around.

@@ -1,8 +1,8 @@
-// pages/profile/edit.vue <style scoped lang="scss">
+// pages/profile/edit.vue, rojo y gualda: PageHeading over the form card (form-base).
 @use "../mixins" as *;
 
-.heading {
-  @include center-text;
-  @include mb(30px);
+#profile-form {
+  max-width: 520px;
+  margin: 0 auto;
+  padding-bottom: 50px;
 }
-

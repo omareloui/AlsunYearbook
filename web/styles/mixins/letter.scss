@@ -1,0 +1,142 @@
+@use "poster" as *;
+@use "media-queries" as *;
+@use "text" as *;
+
+// A message as a letter (Inbox, Sent): an airmail stripe on top, the other party's picture
+// as a stamp, the name in Anton, the markdown body and the time as a postmark.
+@mixin poster-letter($shadow: var(--clr-gualda)) {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  grid-template-areas:
+    "stamp head"
+    "content content";
+  gap: 16px 14px;
+  padding: 22px 16px 18px;
+  color: var(--clr-ink);
+  background-color: var(--clr-background-secondary);
+  @include poster-panel($shadow, 5px);
+
+  @include lt-mobile {
+    grid-template-columns: 78px minmax(0, 1fr);
+    grid-template-areas:
+      "stamp head"
+      "stamp content";
+    gap: 12px 22px;
+    padding: 26px 22px 22px;
+  }
+
+  // The airmail stripe.
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 7px;
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--clr-rojo) 0 8px,
+      var(--clr-background-secondary) 8px 12px,
+      var(--clr-gualda) 12px 20px,
+      var(--clr-background-secondary) 20px 24px
+    );
+    border-bottom: 2px solid var(--clr-ink);
+  }
+
+  .letter__stamp {
+    grid-area: stamp;
+    align-self: start;
+    padding: 4px;
+    background-color: #fff;
+    border: 2px solid var(--clr-ink);
+    box-shadow: 3px 3px 0 var(--clr-gualda);
+    transform: rotate(-3deg);
+  }
+
+  .letter__head {
+    grid-area: head;
+    align-self: center;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    min-width: 0;
+    padding-right: 64px;
+  }
+
+  .letter__label {
+    flex-basis: 100%;
+    @include poster-label(0.68rem);
+    letter-spacing: 0.22em;
+    color: var(--clr-rojo);
+  }
+
+  .letter__name {
+    @include poster-heading(clamp(1.25rem, 4.6vw, 1.65rem), 1.1);
+    overflow-wrap: anywhere;
+  }
+
+  .letter__role {
+    padding: 2px 8px;
+    @include poster-label(0.64rem);
+    background-color: var(--clr-gualda-soft);
+    border: 2px solid var(--clr-ink);
+  }
+
+  .letter__marks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  // Rubber stamps: Anonymous (ink), Read (gold), Sent (red).
+  .letter__mark {
+    display: inline-block;
+    padding: 3px 10px 2px;
+    @include poster-heading(0.92rem, 1.2);
+    letter-spacing: 0.14em;
+    color: var(--clr-ink);
+    border: 2.5px solid currentColor;
+    box-shadow: inset 0 0 0 2px var(--clr-background-secondary), inset 0 0 0 3.5px currentColor;
+    transform: rotate(-4deg);
+
+    &--read {
+      background-color: var(--clr-gualda);
+      box-shadow: inset 0 0 0 2px var(--clr-gualda), inset 0 0 0 3.5px currentColor;
+    }
+
+    &--sent {
+      color: var(--clr-rojo);
+    }
+  }
+
+  .letter__content {
+    grid-area: content;
+  }
+
+  .letter__postmark {
+    position: absolute;
+    top: 18px;
+    right: 12px;
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    border: 2px solid var(--clr-rojo-deep);
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 3px var(--clr-background-secondary), inset 0 0 0 4.5px var(--clr-rojo-deep);
+    opacity: 0.85;
+    transform: rotate(-12deg);
+    pointer-events: none;
+
+    span {
+      width: 34px;
+      @include poster-heading(0.78rem, 1.1);
+      letter-spacing: 0.04em;
+      text-align: center;
+      color: var(--clr-rojo-deep);
+      @include fix-numbers;
+    }
+  }
+}

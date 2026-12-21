@@ -19,6 +19,9 @@ type YearbookData struct {
 	// UnreadFrom counts unread messages per author id.
 	UnreadFrom  map[string]int
 	UnreadTotal int
+	// No is each user's Nº: their place in the section by name, the same on their own page
+	// whatever the order of the cards (close friends first, search).
+	No map[string]int
 }
 
 templ YearbookPage(p Page, d YearbookData) {
@@ -56,8 +59,8 @@ templ YearbookPage(p Page, d YearbookData) {
 								}
 							</div>
 							<div class="yearbook__cards">
-								for i, u := range d.Users {
-									@yearbookCard(i+1, u, d.CloseFriends[u.ID], d.UnreadFrom[u.ID] > 0)
+								for _, u := range d.Users {
+									@yearbookCard(d.No[u.ID], u, d.CloseFriends[u.ID], d.UnreadFrom[u.ID] > 0)
 								}
 							</div>
 						} else {
@@ -153,28 +156,44 @@ type UserPageData struct {
 	User        store.User
 	Prev, Next  store.User
 	CloseFriend bool
+	// No is the user's Nº in their section (as on the /yearbook cards), 0 if unknown.
+	No int
 }
 
 templ UserPage(p Page, d UserPageData) {
 	@Layout(p) {
 		<div class="s-page-yearbook-userid">
 			@Container("div", "user", false) {
-				@Image(ImageOpts{Class: "user__image", Src: original(d.User), Alt: d.User.FirstName + "'s image.",
-					Square: true, BorderRadius: "lg", Eager: true})
-				<h1 class="user__name">{ d.User.FirstName } { d.User.SecondName }</h1>
-				if d.User.Nickname != "" {
-					<div class="user__nickname">{ d.User.Nickname }</div>
-				}
-				if d.User.Quote != "" {
-					@QuoteBlock(d.User.Quote)
-				}
-				if d.User.CurrentJob != "" {
-					@JobBlock(d.User.CurrentJob)
-				}
-				@socialMedia("user__social-media", d.User)
-				@LineBreak("25px", "60%")
+				<div class="user__spread">
+					<figure class="user__portrait">
+						<div class="user__frame">
+							@Image(ImageOpts{Class: "user__image", Src: original(d.User), Alt: d.User.FirstName + "'s image.",
+								Square: true, BorderRadius: "none", Eager: true})
+							if d.No > 0 {
+								<span class="user__no">Nº { fmt.Sprintf("%02d", d.No) }</span>
+							}
+						</div>
+						<figcaption class="user__caption">{ roleSection(d.User.Role) } · Class of 2021</figcaption>
+					</figure>
+					<div class="user__details">
+						<h1 class="user__name">
+							<span class="user__first">{ d.User.FirstName }</span>
+							<span class="user__second">{ d.User.SecondName }</span>
+						</h1>
+						if d.User.Nickname != "" {
+							<div class="user__nickname">{ d.User.Nickname }</div>
+						}
+						if d.User.Quote != "" {
+							@QuoteBlock(d.User.Quote)
+						}
+						if d.User.CurrentJob != "" {
+							@JobBlock(d.User.CurrentJob)
+						}
+						@socialMedia("user__social-media", d.User)
+					</div>
+				</div>
 				@interactions(p, d)
-				@LineBreak("25px", "60%")
+				@LineBreak("34px", "60%")
 				@NavButtons("user__nav", userURL(d.Prev), "/yearbook?section="+roleSection(d.User.Role),
 					userURL(d.Next), roleSection(d.User.Role))
 			}
@@ -232,12 +251,12 @@ templ interactions(p Page, d UserPageData) {
 			</div>
 		}
 		if !sameUser(p.Me, d.User) {
-			<button type="button" class="s-button-base interactions-buttons__button" data-open-dialog="leave-message">
+			<button type="button" class="s-button-base interactions-buttons__button interactions-buttons__button--cta" data-open-dialog="leave-message">
 				@IconMeWrite("")
 				Leave a message
 			</button>
 		} else {
-			<a class="interactions-buttons__button" href="/profile/edit">
+			<a class="interactions-buttons__button interactions-buttons__button--cta" href="/profile/edit">
 				@IconMeSettings("")
 				Edit profile
 			</a>
@@ -256,18 +275,38 @@ templ interactions(p Page, d UserPageData) {
 }
 
 templ leaveMessage(u store.User) {
-	<dialog class="s-yearbook-leavemessage leave-message" id="leave-message">
+	<dialog class="s-yearbook-leavemessage leave-message" id="leave-message" aria-labelledby="leave-message-title">
 		<div class="overlay" data-close-dialog></div>
-		<button type="button" class="s-button-base normalized close" data-close-dialog aria-label="Close">
-			@IconClose("", "")
-		</button>
-		@Container("div", "body", false) {
-			@Form("", templ.Attributes{"hx-post": "/yearbook/" + u.FB + "/message", "hx-swap": "none", "hx-disabled-elt": "find button[type=submit]"},
-				submitText("Send "+capitalize(u.FirstName))) {
-				@InputTextarea(Field{Name: "message", Label: "Message " + capitalize(u.FirstName), Placeholder: "Leave a message"})
-				@InputCheckbox("anonymous", "Make it anonymous", false)
-			}
-		}
+		<div class="postcard">
+			<button type="button" class="s-button-base normalized close" data-close-dialog aria-label="Close">
+				@IconClose("", "var(--clr-paper)")
+			</button>
+			<div class="postcard__card">
+				<div class="postcard__head">
+					<div class="postcard__address">
+						<p class="postcard__kicker">Postcard · Airmail</p>
+						<h2 class="postcard__to" id="leave-message-title">
+							<span class="postcard__to-label">To</span>
+							{ capitalize(u.FirstName) } { capitalize(u.SecondName) }
+						</h2>
+					</div>
+					<div class="postcard__stamp" aria-hidden="true">
+						<div class="postcard__stamp-inner">
+							@Image(ImageOpts{Class: "postcard__stamp-image", Src: thumb(u), Alt: "", Square: true, BorderRadius: "none"})
+						</div>
+					</div>
+					<div class="postcard__postmark" aria-hidden="true">
+						<span>Alsun</span>
+						<span>2021</span>
+					</div>
+				</div>
+				@Form("", templ.Attributes{"hx-post": "/yearbook/" + u.FB + "/message", "hx-swap": "none", "hx-disabled-elt": "find button[type=submit]"},
+					submitText("Send to "+capitalize(u.FirstName))) {
+					@InputTextarea(Field{Name: "message", Label: "Message " + capitalize(u.FirstName), Placeholder: "Write something they'll keep…"})
+					@InputCheckbox("anonymous", "Make it anonymous", false)
+				}
+			</div>
+		</div>
 	</dialog>
 }
 
@@ -282,7 +321,10 @@ type MessageView struct {
 templ InboxPage(p Page, msgs []MessageView) {
 	@Layout(p) {
 		@Container("div", "s-page-inbox", true) {
-			<h1 class="heading">Inbox</h1>
+			@PageHeading("Inbox", "Letters to you", false)
+			if len(msgs) == 0 {
+				<p class="empty">No letters yet.</p>
+			}
 			@DayGroups(cardsByDay(msgs, func(m MessageView) time.Time { return m.CreatedAt }, inboxCard))
 			@ScrollUp()
 		}
@@ -292,7 +334,10 @@ templ InboxPage(p Page, msgs []MessageView) {
 templ SentPage(p Page, msgs []MessageView) {
 	@Layout(p) {
 		@Container("div", "s-page-sent-messages", true) {
-			<h1 class="heading">Sent Messages</h1>
+			@PageHeading("Sent", "Letters you wrote", false)
+			if len(msgs) == 0 {
+				<p class="empty">You haven't sent any letters yet.</p>
+			}
 			@DayGroups(cardsByDay(msgs, func(m MessageView) time.Time { return m.CreatedAt }, sentCard))
 			@ScrollUp()
 		}
@@ -302,59 +347,65 @@ templ SentPage(p Page, msgs []MessageView) {
 templ DayGroups(days []Day[templ.Component]) {
 	<div class="s-preview-withdaygroups preview-with-day">
 		for _, day := range days {
-			<div class="day">
+			<section class="day">
 				@DateChip("day__date", day.Key)
 				<div class="day__elements">
 					for _, card := range day.Items {
 						@card
 					}
 				</div>
-			</div>
+			</section>
 		}
 	</div>
 }
 
+// inboxCard and sentCard are letters: a stamp (the other party's picture), the name in
+// Anton, the markdown body and the time as a postmark.
 templ inboxCard(m MessageView) {
-	<div class="s-message-inboxcard inbox">
-		if m.Other != nil {
-			@Image(ImageOpts{Class: "image", Src: thumb(*m.Other), Alt: m.Other.FirstName + "'s image", Square: true})
-		} else {
-			@Image(ImageOpts{Class: "image", Alt: "Anonymous's image", Square: true, Anonymous: true})
-		}
-		<div class="author">
+	<article class="s-message-inboxcard letter">
+		<div class="letter__stamp">
 			if m.Other != nil {
-				{ fullName(*m.Other) }
-				if !inYearbook(*m.Other) {
-					<span class="author__role">({ capitalize(m.Other.Role) })</span>
-				}
+				@Image(ImageOpts{Class: "letter__image", Src: thumb(*m.Other), Alt: m.Other.FirstName + "'s image", Square: true, BorderRadius: "none"})
 			} else {
-				Anonymous
+				@Image(ImageOpts{Class: "letter__image", Alt: "Anonymous's image", Square: true, Anonymous: true, BorderRadius: "none"})
 			}
 		</div>
-		@Markdown("content", m.HTML)
-		<div class="time">{ clock(m.CreatedAt) }</div>
-		<div class="favorite"></div>
-	</div>
+		<div class="letter__head">
+			<span class="letter__label">From</span>
+			if m.Other != nil {
+				<span class="letter__name">{ fullName(*m.Other) }</span>
+				if !inYearbook(*m.Other) {
+					<span class="letter__role">{ capitalize(m.Other.Role) }</span>
+				}
+			} else {
+				<span class="letter__mark letter__mark--anonymous">Anonymous</span>
+			}
+		</div>
+		@Markdown("letter__content", m.HTML)
+		<div class="letter__postmark"><span>{ clock(m.CreatedAt) }</span></div>
+	</article>
 }
 
 templ sentCard(m MessageView) {
-	<div class="s-message-sentcard sent-message">
-		@Image(ImageOpts{Class: "image", Src: thumb(*m.Other), Alt: m.Other.FirstName + "'s image", Square: true})
-		<div class="sent-to">
-			if m.IsAnonymous {
-				@IconAnonymous("sent-to__anonymous-icon", "var(--clr-text-fade)")
-			}
-			<span class="sent-to__to">To</span>
-			<span class="sent-to__name">{ fullName(*m.Other) }</span>
+	<article class="s-message-sentcard letter">
+		<div class="letter__stamp">
+			@Image(ImageOpts{Class: "letter__image", Src: thumb(*m.Other), Alt: m.Other.FirstName + "'s image", Square: true, BorderRadius: "none"})
 		</div>
-		@Markdown("content", m.HTML)
-		<div class="read-status">
-			if m.IsRead {
-				@IconRead("", "var(--clr-text-fade)")
-			} else {
-				@IconNotRead("", "var(--clr-text-fade)")
-			}
+		<div class="letter__head">
+			<span class="letter__label">To</span>
+			<span class="letter__name">{ fullName(*m.Other) }</span>
+			<span class="letter__marks">
+				if m.IsRead {
+					<span class="letter__mark letter__mark--read">Read</span>
+				} else {
+					<span class="letter__mark letter__mark--sent">Sent</span>
+				}
+				if m.IsAnonymous {
+					<span class="letter__mark letter__mark--anonymous">Anonymous</span>
+				}
+			</span>
 		</div>
-		<div class="time">{ clock(m.CreatedAt) }</div>
-	</div>
+		@Markdown("letter__content", m.HTML)
+		<div class="letter__postmark"><span>{ clock(m.CreatedAt) }</span></div>
+	</article>
 }

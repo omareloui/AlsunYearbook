@@ -1,57 +1,6 @@
-// components/Message/InboxCard.vue <style scoped lang="scss">
+// components/Message/InboxCard.vue, rojo y gualda: a letter (see mixins/letter.scss).
 @use "../mixins" as *;
 
-.inbox {
-  @include clr-bg(secondary);
-  @include br-lg;
-  @include pa(10px);
-
-  @include grid($columns: 50px 1fr auto);
-  column-gap: 10px;
-  grid-template-areas:
-    "image author favorite"
-    "image content content"
-    "image time time";
-
-  @include lt-tablet {
-    @include pa(15px);
-    @include grid-cols(80px 1fr auto);
-  }
-
-  .image {
-    grid-area: image;
-  }
-
-  .author {
-    grid-area: author;
-    @include fs-xl;
-    @include fw-bold;
-
-    @include lt-tablet {
-      @include fs-2xl;
-    }
-
-    &__role {
-      @include clr-txt(fade);
-      @include fs-base;
-    }
-  }
-
-  .content {
-    grid-area: content;
-    @include clr-txt(main, 0.85);
-  }
-
-  .time {
-    grid-area: time;
-    @include clr-txt(fade);
-    @include fs-xs;
-    @include fix-numbers;
-    text-align: end;
-
-    @include lt-tablet {
-      @include fs-sm;
-    }
-  }
+.letter {
+  @include poster-letter(var(--clr-gualda));
 }
-

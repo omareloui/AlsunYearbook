@@ -1,23 +1,43 @@
-// components/Yearbook/SocialMedia.vue <style scoped lang="scss">
+// components/Yearbook/SocialMedia.vue, rojo y gualda: round ink rubber stamps.
 @use "../mixins" as *;
 
 .social-media {
-  @include flex($center: true, $gap: 20px, $space-around: true, $wrap: true);
-  @include w(fit-content);
-  @include mx(auto);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  width: fit-content;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
 
   &__link {
-    @include inline-block;
-    @include clr-bg(primary);
-    @include br-lg;
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    padding: 12px;
+    background-color: var(--clr-background-secondary);
+    border: 3px solid var(--clr-ink);
+    border-radius: 50%;
+    box-shadow: 3px 3px 0 var(--clr-ink);
+    @include poster-press(var(--clr-ink), 3px, var(--clr-rojo));
+    @include remove-android-highlight;
 
-    @include size(45px);
-    @include pa(8px);
+    // The stamp's inner ring.
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border: 1.5px dashed var(--clr-ink);
+      border-radius: 50%;
+      pointer-events: none;
+    }
 
-    @include lt-tablet {
-      @include size(60px);
-      @include pa(12px);
+    svg {
+      width: 100%;
+      height: 100%;
     }
   }
 }
-

@@ -1,18 +1,20 @@
-// components/Preview/WithDayGroups.vue <style scoped lang="scss">
+// components/Preview/WithDayGroups.vue, rojo y gualda: day ribbons over stacks of letters.
 @use "../mixins" as *;
 
 .preview-with-day {
-  @include grid($gap: 30px);
-  @include pb(30px);
+  display: grid;
+  gap: 40px;
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 4px 40px;
 
-  .day {
-    &__date {
-      @include mb(10px);
-    }
+  .day__date {
+    margin-bottom: 20px;
+  }
 
-    &__elements {
-      @include grid($gap: 15px);
-    }
+  .day__elements {
+    display: grid;
+    gap: 24px;
   }
 }
-

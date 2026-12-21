@@ -1,45 +1,241 @@
-// components/Yearbook/LeaveMessage.vue <style scoped lang="scss">
+// components/Yearbook/LeaveMessage.vue, rojo y gualda: a postcard. An airmail-striped border,
+// the recipient's picture as a stamp with a postmark, and a ruled, handwritten-looking textarea.
+// The modal is a native <dialog> (app.js opens it on [data-open-dialog]).
 @use "../mixins" as *;
 
 .leave-message {
   z-index: 1001;
-  @include grid($center: true);
-  @include pos-f(top 0 left 0);
-  @include size(100% 100vh);
-
-  .body {
-    @include w(100%);
-  }
-
-  .close {
-    @include size(20px);
-    @include pos-a(top 20px right 10px);
-  }
-
-  .overlay {
-    z-index: -1;
-    @include clr-bg(primary, 0.5);
-    @include size(100%);
-    @include pos-f(top 0 left 0);
-
-    backdrop-filter: blur(8px);
-  }
-}
-
-
-// Go port: the modal is a native <dialog>.
-.leave-message {
-  &:not([open]) {
-    display: none;
-  }
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100dvh;
   max-width: none;
   max-height: none;
   margin: 0;
-  padding: 0;
-  border: none;
+  padding: 30px 20px;
+  overflow-y: auto;
+  color: var(--clr-ink);
   background: transparent;
-  color: inherit;
+  border: none;
+
+  &:not([open]) {
+    display: none;
+  }
+
   &::backdrop {
     background: transparent;
+  }
+
+  .overlay {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-color: color-mix(in srgb, var(--clr-ink) 55%, transparent);
+    backdrop-filter: blur(5px);
+  }
+}
+
+.postcard {
+  position: relative;
+  width: min(100%, 580px);
+  margin: auto;
+  padding: 10px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--clr-rojo) 0 14px,
+    var(--clr-background-secondary) 14px 22px,
+    var(--clr-gualda) 22px 36px,
+    var(--clr-background-secondary) 36px 44px
+  );
+  border: 3px solid var(--clr-ink);
+  box-shadow: 8px 8px 0 var(--clr-ink);
+  animation: postcard-in 0.22s ease-out;
+
+  > .close {
+    position: absolute;
+    z-index: 2;
+    top: -18px;
+    right: -16px;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    padding: 11px;
+    background-color: var(--clr-rojo);
+    @include poster-panel(var(--clr-ink), 3px);
+    @include poster-press(var(--clr-ink), 3px);
+
+    svg {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  .postcard__card {
+    padding: 18px 16px 22px;
+    background-color: var(--clr-background-secondary);
+    border: 2px solid var(--clr-ink);
+
+    @include lt-mobile {
+      padding: 22px 26px 26px;
+    }
+  }
+
+  .postcard__head {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 16px;
+    padding-bottom: 16px;
+    border-bottom: 2px dashed var(--clr-ink);
+  }
+
+  .postcard__address {
+    min-width: 0;
+    padding-right: 26px;
+  }
+
+  .postcard__kicker {
+    @include poster-label(0.66rem);
+    letter-spacing: 0.2em;
+    color: var(--clr-rojo);
+  }
+
+  .postcard__to {
+    margin-top: 10px;
+    @include poster-heading(clamp(1.6rem, 6.5vw, 2.3rem), 1.02);
+    overflow-wrap: anywhere;
+  }
+
+  .postcard__to-label {
+    display: block;
+    margin-bottom: 2px;
+    @include poster-label(0.74rem);
+    color: var(--clr-rojo-deep);
+  }
+
+  // The stamp: perforated edges cut by a mask (10px holes grid, opaque content box), the
+  // shadow on the wrapper so the mask doesn't cut it.
+  .postcard__stamp {
+    filter: drop-shadow(3px 3px 0 var(--clr-ink));
+    transform: rotate(4deg);
+  }
+
+  .postcard__stamp-inner {
+    display: flex;
+    flex-direction: column;
+    width: 80px;
+    height: 100px;
+    padding: 6px;
+    background-color: var(--clr-gualda);
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      radial-gradient(circle 3px, #0000 96%, #000) -5px -5px / 10px 10px;
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      radial-gradient(circle 3px, #0000 96%, #000) -5px -5px / 10px 10px;
+
+    &::after {
+      content: "Alsun · 21";
+      margin-top: auto;
+      font-family: var(--ff-display);
+      font-size: 0.6rem;
+      line-height: 1.6;
+      letter-spacing: 0.06em;
+      text-align: center;
+      text-transform: uppercase;
+      color: var(--clr-ink);
+    }
+  }
+
+  .postcard__stamp-image {
+    border: 1.5px solid var(--clr-ink);
+  }
+
+  .postcard__postmark {
+    position: absolute;
+    top: 76px;
+    right: 66px;
+    display: grid;
+    place-content: center;
+    width: 58px;
+    height: 58px;
+    border: 2px solid var(--clr-rojo-deep);
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 3px transparent, inset 0 0 0 4.5px var(--clr-rojo-deep);
+    opacity: 0.8;
+    transform: rotate(-14deg);
+    pointer-events: none;
+
+    span {
+      @include poster-heading(0.74rem, 1.1);
+      text-align: center;
+      color: var(--clr-rojo-deep);
+    }
+  }
+
+  form {
+    max-width: none;
+    margin-top: 16px;
+    padding: 0;
+    gap: 16px;
+    background: none;
+    border: none;
+    box-shadow: none;
+  }
+
+  // The label is for screen readers: the "To" line says it already.
+  .textarea-field label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .textarea-field__required-patch {
+    display: none;
+  }
+
+  textarea {
+    min-height: 12rem;
+    padding: 2px 6px 0 14px;
+    font-family: var(--ff-main);
+    font-style: italic;
+    font-weight: 600;
+    font-size: 1.12rem;
+    line-height: 2rem;
+    color: var(--clr-ink);
+    background: repeating-linear-gradient(
+      transparent 0 calc(2rem - 1.5px),
+      color-mix(in srgb, var(--clr-rojo) 35%, transparent) calc(2rem - 1.5px) 2rem
+    );
+    background-attachment: local;
+    border: none;
+    border-left: 3px solid var(--clr-gualda);
+    box-shadow: none;
+
+    &:focus {
+      box-shadow: none;
+      outline: 2px dashed var(--clr-ink);
+      outline-offset: 4px;
+    }
+  }
+}
+
+@keyframes postcard-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) rotate(-1deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .postcard {
+    animation: none;
   }
 }

@@ -1,35 +1,65 @@
-// components/Yearbook/InteractionsButtons.vue <style scoped lang="scss">
+// components/Yearbook/InteractionsButtons.vue, rojo y gualda: a row of ticket buttons.
 @use "../mixins" as *;
 
 .interactions-buttons {
-  @include grid($gap: 15px);
-
-  @include w(fit-content);
-  @include mx(auto);
+  display: grid;
+  gap: 14px;
+  width: min(100%, 360px);
+  margin: 50px auto 0;
 
   @include lt-mobile {
-    @include grid-cols(repeat(2, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: min(100%, 580px);
   }
 
   @include lt-desktop {
-    @include grid-cols(repeat(4, auto));
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+    width: auto;
+  }
+
+  // The close-friend form's wrappers don't take part in the layout.
+  > div,
+  form {
+    display: contents;
   }
 
   &__button {
-    @include flex($gap: 10px, $center-v: true);
-    @include clr-bg(primary);
-    @include clr-txt(dark);
-    @include no-underline;
-    @include brdr(none);
-    @include br-lg;
-    @include pa(8px 10px);
-    @include fw-bold;
-    @include w(100%);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 9px 18px 9px 10px;
+    @include poster-heading(1.05rem, 1.15);
+    text-align: left;
+    text-decoration: none;
+    color: var(--clr-ink);
+    background-color: var(--clr-background-secondary);
+    @include poster-panel(var(--clr-ink), 4px);
+    @include poster-press(var(--clr-ink), 4px, var(--clr-gualda));
+    cursor: pointer;
+    @include remove-android-highlight;
+
+    @include lt-desktop {
+      width: auto;
+    }
+
+    &--cta {
+      color: var(--clr-gualda);
+      background-color: var(--clr-rojo);
+
+      &:hover,
+      &:focus-visible {
+        box-shadow: 6px 6px 0 var(--clr-ink);
+      }
+    }
 
     svg {
-      @include size(30px);
       flex: none;
+      width: 34px;
+      height: 34px;
     }
   }
 }
-

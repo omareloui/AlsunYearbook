@@ -165,7 +165,7 @@ type ProfileForm struct {
 templ ProfilePage(p Page, f ProfileForm) {
 	@Layout(p) {
 		@Container("div", "s-page-profile-edit", false) {
-			<h1 class="heading">Update my profile</h1>
+			@PageHeading("My profile", "Username & password", false)
 			<div id="profile-form">
 				@Form("", templ.Attributes{"method": "post", "action": "/profile/edit", "hx-post": "/profile/edit",
 					"hx-target": "#profile-form", "hx-select": "#profile-form", "hx-swap": "outerHTML"}, submitText("Update")) {

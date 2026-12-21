@@ -1,13 +1,12 @@
-// pages/sent-messages/index.vue <style scoped lang="scss">
+// pages/sent-messages/index.vue, rojo y gualda: PageHeading and the letters (DayGroups).
 @use "../mixins" as *;
 
-.heading {
-  @include center-text;
-  @include mb(20px);
+.empty {
+  width: fit-content;
+  margin: 10px auto 40px;
+  padding: 14px 22px;
+  @include poster-label(0.85rem);
+  color: var(--clr-ink);
+  background-color: var(--clr-background-secondary);
+  @include poster-panel(var(--clr-gualda), 4px);
 }
-
-.body {
-  @include grid($gap: 30px);
-  @include pb(30px);
-}
-

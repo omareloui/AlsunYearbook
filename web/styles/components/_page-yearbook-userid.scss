@@ -1,36 +1,143 @@
-// pages/yearbook/[userId].vue <style scoped lang="scss">
+// pages/yearbook/[userId].vue, rojo y gualda: a yearbook spread. The portrait card (Nº and a
+// red caption band) beside the name, nickname sticker, quote, job and social stamps.
 @use "../mixins" as *;
 
 .user {
-  @include pb(40px);
+  padding-top: 30px;
+  padding-bottom: 60px;
 
-  &__image {
-    @include float(2);
-    @include mx(auto);
-    @include w(70%);
-    @include w(max 350px);
+  .user__spread {
+    display: grid;
+    justify-items: center;
+    gap: 40px;
+    max-width: 1040px;
+    margin: 0 auto;
+
+    @include lt-desktop {
+      grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+      align-items: center;
+      justify-items: stretch;
+      gap: 64px;
+    }
   }
 
-  &__name,
-  &__nickname {
-    @include center-text;
+  .user__portrait {
+    width: min(100%, 360px);
+    margin: 0;
+    padding: 10px 10px 0;
+    background-color: var(--clr-background-secondary);
+    border: 3px solid var(--clr-ink);
+    box-shadow: 8px 8px 0 var(--clr-rojo);
+    transform: rotate(-1.5deg);
+
+    @include lt-desktop {
+      width: 100%;
+    }
   }
 
-  &__name,
-  &__nickname {
-    @include capitalize;
+  .user__frame {
+    position: relative;
+    border: 2px solid var(--clr-ink);
+    background-color: var(--clr-gualda-soft);
   }
 
-  &__name,
-  &__nickname,
-  &__nav,
-  &__social-media {
-    @include mt(25px);
+  .user__no {
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 5px 10px 3px;
+    @include poster-heading(1.1rem, 1.2);
+    letter-spacing: 0.06em;
+    color: var(--clr-ink);
+    background-color: var(--clr-gualda);
+    border-right: 2px solid var(--clr-ink);
+    border-bottom: 2px solid var(--clr-ink);
   }
 
-  &__nickname {
-    @include fs-3xl;
-    @include clr-txt(fade);
+  .user__caption {
+    margin: 10px -10px 0;
+    padding: 10px 12px 9px;
+    @include poster-label(0.74rem);
+    letter-spacing: 0.2em;
+    text-align: center;
+    color: var(--clr-gualda);
+    background-color: var(--clr-rojo);
+    border-top: 3px solid var(--clr-ink);
+  }
+
+  .user__details {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    text-align: center;
+
+    @include lt-desktop {
+      align-items: flex-start;
+      text-align: left;
+    }
+  }
+
+  .user__name {
+    display: flex;
+    flex-direction: column;
+    max-width: 100%;
+  }
+
+  .user__first {
+    @include poster-heading(clamp(2.8rem, 12vw, 5.2rem), 0.95);
+    color: var(--clr-ink);
+    overflow-wrap: anywhere;
+  }
+
+  .user__second {
+    @include poster-heading(clamp(1.9rem, 8vw, 3.2rem), 1);
+    color: var(--clr-rojo);
+    overflow-wrap: anywhere;
+  }
+
+  // A gold sticker, slapped on at an angle.
+  .user__nickname {
+    max-width: 100%;
+    margin-top: 20px;
+    padding: 7px 16px 6px;
+    font-family: var(--ff-main);
+    font-weight: 800;
+    font-size: 1.15rem;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+    color: var(--clr-ink);
+    background-color: var(--clr-gualda);
+    border: 3px solid var(--clr-ink);
+    box-shadow: 4px 4px 0 var(--clr-ink);
+    transform: rotate(-3deg);
+
+    &::before {
+      content: "a.k.a. ";
+      font-size: 0.72em;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--clr-rojo-deep);
+    }
+  }
+
+  // The quote and job blocks follow the column on desktop.
+  .user__details .quote-container {
+    width: calc(100% - 24px);
+    margin: 46px 12px 34px;
+
+    @include lt-desktop {
+      margin-left: 0;
+      text-align: left;
+    }
+  }
+
+  .user__details .job {
+    margin: 14px 0 0;
+  }
+
+  .user__details .social-media {
+    margin: 30px 0 0;
   }
 }
-
