@@ -141,6 +141,9 @@ templ yearbookCard(n int, u store.User, closeFriend, hasMessage bool) {
 		<div class="yearbook-card__caption">
 			<span class="yearbook-card__first">{ u.FirstName }</span>
 			<span class="yearbook-card__last">{ u.SecondName }</span>
+			if u.Quote != "" {
+				<q class="yearbook-card__quote">{ u.Quote }</q>
+			}
 		</div>
 	</a>
 }

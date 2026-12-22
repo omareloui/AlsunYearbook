@@ -100,3 +100,39 @@
     overflow-wrap: anywhere;
   }
 }
+
+// Go port: the quote under the name, clamped to four lines (the full one is on the user page).
+.yearbook-card__quote {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: 8px 2px 0;
+  padding-top: 7px;
+  border-top: 2px dashed var(--clr-ink);
+  font-family: var(--ff-main);
+  font-weight: 600;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--clr-ink);
+  overflow-wrap: anywhere;
+
+  &::before,
+  &::after {
+    font-family: var(--ff-display);
+    font-size: 1rem;
+    line-height: 1;
+    color: var(--clr-rojo);
+  }
+
+  &::before {
+    content: "“";
+    margin-right: 2px;
+  }
+
+  &::after {
+    content: "”";
+    margin-left: 2px;
+  }
+}
