@@ -326,3 +326,29 @@ func TestLastLoginAndSeen(t *testing.T) {
 		t.Error("the dashboard users list doesn't show the last login/seen")
 	}
 }
+
+func TestUsersFilter(t *testing.T) {
+	e := newEnv(t)
+	e.user("mod", "mod", "STUDENT", "MODERATOR")
+	e.user("prof", "", "PROFESSOR", "USER")
+	e.user("stud", "", "STUDENT", "USER")
+	mod := e.signIn("mod")
+
+	res, body := e.get(mod, "/dashboard/users?role=PROFESSOR&sort=seen")
+	if res.StatusCode != http.StatusOK {
+		t.Fatalf("status %d", res.StatusCode)
+	}
+	if !strings.Contains(body, "/dashboard/users/prof") || strings.Contains(body, "/dashboard/users/stud") {
+		t.Error("role filter doesn't filter")
+	}
+	if !strings.Contains(body, "1 of 3 users") || !strings.Contains(body, "Clear filters") {
+		t.Error("missing the count or the clear link")
+	}
+	if !strings.Contains(body, `<option value="seen" selected`) {
+		t.Error("the sort select doesn't keep its value")
+	}
+	if _, body := e.get(mod, "/dashboard/users?role=bogus"); !strings.Contains(body, "3 users") ||
+		strings.Contains(body, "Clear filters") {
+		t.Error("unknown values should be ignored")
+	}
+}

@@ -200,3 +200,20 @@ func actionKind(text string) string {
 	}
 	return "other"
 }
+
+// filterOptions are select options for constants such as roles: value, capitalized label.
+func filterOptions(values []string) [][2]string {
+	out := make([][2]string, len(values))
+	for i, v := range values {
+		out[i] = [2]string{v, perm.Capitalize(v)}
+	}
+	return out
+}
+
+// countText is the users list's "12 of 244 users".
+func countText(shown, total int) string {
+	if shown == total {
+		return fmt.Sprintf("%d users", total)
+	}
+	return fmt.Sprintf("%d of %d users", shown, total)
+}

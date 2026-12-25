@@ -25,8 +25,8 @@ func (s *Server) users(w http.ResponseWriter, r *http.Request) {
 		s.serverError(w, r, err)
 		return
 	}
-	q := strings.TrimSpace(r.URL.Query().Get("q"))
-	s.render(w, r, http.StatusOK, templates.UsersPage(s.page(r, "Users | Dashboard"), perm.Search(users, q), q))
+	f := perm.ParseUserFilter(r.URL.Query())
+	s.render(w, r, http.StatusOK, templates.UsersPage(s.page(r, "Users | Dashboard"), f.Apply(users), f, len(users)))
 }
 
 func (s *Server) dashUser(w http.ResponseWriter, r *http.Request) {

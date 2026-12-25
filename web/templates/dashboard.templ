@@ -35,28 +35,69 @@ templ dashboardCard(href, title string) {
 	</a>
 }
 
-templ UsersPage(p Page, users []store.User, query string) {
+templ UsersPage(p Page, users []store.User, f perm.UserFilter, total int) {
 	@Layout(p) {
 		@Container("main", "s-page-dashboard-users users-dashboard", true) {
 			@PageHeading("Users", "Dashboard", true)
-			<div class="users-dashboard__toolbar">
-				@SearchInput("users-dashboard__search", query, "/dashboard/users", "#users-results", templ.Attributes{"aria-label": "Search users"})
-				@LinkButtonWithIcon("/dashboard/users/add", "users-dashboard__add-user-link", false) {
-					@IconMeAddUser("")
-					<span>Add a user</span>
-				}
-			</div>
-			<div id="users-results" class="users-dashboard__cards">
-				for _, u := range users {
-					@UserCard(u)
-				}
-				if len(users) == 0 {
-					<p class="users-dashboard__empty">No users found.</p>
-				}
+			<form class="users-dashboard__toolbar" action="/dashboard/users" method="get"
+				hx-get="/dashboard/users" hx-trigger="input changed delay:300ms from:find input[name=q], search, change"
+				hx-sync="this:replace" hx-target="#users-results" hx-select="#users-results"
+				hx-swap="outerHTML" hx-replace-url="true">
+				<div class="users-dashboard__search-row">
+					<input type="search" name="q" value={ f.Q } placeholder="Type to search..." autocomplete="off"
+						class="s-input-base users-dashboard__search" aria-label="Search users"/>
+					@LinkButtonWithIcon("/dashboard/users/add", "users-dashboard__add-user-link", false) {
+						@IconMeAddUser("")
+						<span>Add a user</span>
+					}
+				</div>
+				<div class="users-dashboard__filters">
+					@filterSelect("role", "Role", f.Role, "All roles", filterOptions(perm.Roles))
+					@filterSelect("authority", "Authority", f.Authority, "All authorities",
+						append([][2]string{{perm.Staff, "Staff (moderator+)"}}, filterOptions(perm.Authorities)...))
+					@filterSelect("status", "Account", f.Status, "Any account",
+						[][2]string{{perm.Registered, "Registered"}, {perm.Unregistered, "Not registered"}})
+					@filterSelect("shown", "Visibility", f.Shown, "Any visibility",
+						[][2]string{{perm.Shown, "Shown"}, {perm.Hidden, "Hidden"}})
+					@filterSelect("gender", "Gender", f.Gender, "Any gender", filterOptions(perm.Genders))
+					@filterSelect("sort", "Sort", f.Sort, "Name, A to Z", [][2]string{
+						{perm.SortNameDesc, "Name, Z to A"}, {perm.SortSeen, "Recently seen"},
+						{perm.SortLogin, "Recent login"}, {perm.SortNewest, "Newest added"}, {perm.SortOldest, "Oldest added"}})
+				</div>
+				<noscript><button type="submit" class="s-button-base users-dashboard__apply">Apply</button></noscript>
+			</form>
+			<div id="users-results" class="users-dashboard__results">
+				<div class="users-dashboard__count">
+					<span>{ countText(len(users), total) }</span>
+					if f.Active() {
+						<a href="/dashboard/users" class="users-dashboard__clear">Clear filters</a>
+					}
+				</div>
+				<div class="users-dashboard__cards">
+					for _, u := range users {
+						@UserCard(u)
+					}
+					if len(users) == 0 {
+						<p class="users-dashboard__empty">No users found.</p>
+					}
+				</div>
 			</div>
 			@ScrollUp()
 		}
 	}
+}
+
+// filterSelect is a users list filter; the first option (value "") is anyLabel.
+templ filterSelect(name, label, current, anyLabel string, options [][2]string) {
+	<label class="users-dashboard__filter">
+		<span class="users-dashboard__filter-label">{ label }</span>
+		<select name={ name } class="users-dashboard__select">
+			<option value="" selected?={ current == "" }>{ anyLabel }</option>
+			for _, o := range options {
+				<option value={ o[0] } selected?={ current == o[0] }>{ o[1] }</option>
+			}
+		</select>
+	</label>
 }
 
 // UserCard is a user in the dashboard's list; its buttons swap it with the updated card.
